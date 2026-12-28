@@ -1,0 +1,82 @@
+[
+  {
+    "id": "L1-001", "level": 1, "concept": "ohms-law", "type": "theory",
+    "question": "A fixed resistor is fed from a steady voltage source. It is replaced with one that has twice the resistance. What happens to the current?",
+    "options": ["It doubles", "It drops to half", "It drops to one quarter", "It stays the same"],
+    "answer": 1,
+    "hint": "This one is theory, not a code article. Start from the formula that ties volts, amps and ohms together.",
+    "explanation": "Current equals voltage divided by resistance. With the voltage unchanged, twice the resistance lets through half the current.",
+    "necSection": "Theory: Ohm's law",
+    "difficulty": 1, "status": "draft", "verifiedBy": null, "verifiedDate": null
+  },
+  {
+    "id": "L1-002", "level": 1, "concept": "series-parallel", "type": "calculation",
+    "question": "Two 12-ohm resistors are connected in parallel. That pair is in series with a 6-ohm resistor, and the whole circuit is fed at 120 volts. What is the total current?",
+    "options": ["4 amps", "20 amps", "40 amps", "10 amps"],
+    "answer": 3,
+    "hint": "This one is theory, not a code article. Reduce the parallel pair to a single resistance first.",
+    "explanation": "Combine the parallel pair, add the series resistor, then use Ohm's law on the total.",
+    "steps": ["Parallel pair: 12 ÷ 2 = 6 ohms", "Total: 6 + 6 = 12 ohms", "Current: 120 ÷ 12 = 10 amps"],
+    "necSection": "Theory: series and parallel circuits",
+    "difficulty": 2, "status": "draft", "verifiedBy": null, "verifiedDate": null
+  },
+  {
+    "id": "L1-003", "level": 1, "concept": "three-phase", "type": "calculation",
+    "question": "A balanced 36 kVA load is supplied at 208 volts, three-phase. What is the line current, to the nearest amp?",
+    "options": ["100 amps", "173 amps", "58 amps", "43 amps"],
+    "answer": 0,
+    "hint": "This one is theory, not a code article. Three-phase current uses the square root of 3 along with the line voltage.",
+    "explanation": "For a balanced three-phase load, divide the volt-amps by the line voltage times 1.732. Leaving out 1.732 gives the single-phase answer, 173 amps.",
+    "steps": ["Volt-amps: 36 × 1,000 = 36,000 VA", "Line voltage × 1.732: 208 × 1.732 = 360.3", "Current: 36,000 ÷ 360.3 = 99.9, or 100 amps"],
+    "necSection": "Theory: three-phase power",
+    "difficulty": 2, "status": "draft", "verifiedBy": null, "verifiedDate": null
+  },
+  {
+    "id": "L1-004", "level": 1, "concept": "definitions", "type": "lookup",
+    "question": "A store's lighting runs at its maximum current without a break. For how long must that current be expected to last before the code calls it a continuous load?",
+    "options": ["1 hour or more", "2 hours or more", "3 hours or more", "8 hours or more"],
+    "answer": 2,
+    "hint": "Look in Article 100.",
+    "explanation": "A load is continuous when its maximum current is expected to last at least 3 hours. This matters later because conductors and breakers are sized up for continuous loads.",
+    "necSection": "Article 100, Continuous Load",
+    "difficulty": 1, "status": "draft", "verifiedBy": null, "verifiedDate": null
+  },
+  {
+    "id": "L1-005", "level": 1, "concept": "code-navigation", "type": "lookup",
+    "question": "You are wiring a hospital. A rule in Article 517 changes a general wiring rule from Chapter 3. Which one do you follow?",
+    "options": [
+      "Chapter 3, because the general chapters always come first",
+      "Article 517, because special-occupancy rules can modify the general ones",
+      "Whichever one costs less to install",
+      "Neither one, until the manufacturer decides"
+    ],
+    "answer": 1,
+    "hint": "Look in Article 90.",
+    "explanation": "Chapters 1 through 4 apply generally. Chapters 5, 6 and 7 cover special situations and can add to or change those general rules. Article 517 is in Chapter 5, so its rule wins where the two differ.",
+    "necSection": "90.3",
+    "difficulty": 2, "status": "draft", "verifiedBy": null, "verifiedDate": null,
+    "reviewNote": "Check how 90.3 words the relationship between Chapters 1 to 4 and Chapters 5 to 7 in the 2017 edition."
+  },
+  {
+    "id": "L1-006", "level": 1, "concept": "plan-reading", "type": "calculation",
+    "question": "A floor plan is drawn at 1/4 inch = 1 foot. A straight conduit run measures 9 1/2 inches on the plan. How long is the actual run?",
+    "options": ["19 feet", "9 feet 6 inches", "76 feet", "38 feet"],
+    "answer": 3,
+    "hint": "This one is plan reading, not a code article. Work out how many feet one inch on the plan stands for.",
+    "explanation": "At this scale every inch on paper is 4 feet on site. An answer of 76 feet comes from reading the plan as 1/8 inch scale.",
+    "steps": ["Feet per plan inch: 1 ÷ 1/4 = 4 feet", "Run: 9.5 × 4 = 38 feet"],
+    "necSection": "Theory: plan reading",
+    "difficulty": 1, "status": "draft", "verifiedBy": null, "verifiedDate": null
+  },
+  {
+    "id": "L1-007", "level": 1, "concept": "installation-basics", "type": "lookup",
+    "question": "A 480Y/277-volt panelboard will need servicing while energized. It faces a bare concrete wall. What is the minimum depth of clear working space in front of it?",
+    "options": ["3 feet", "3 feet 6 inches", "4 feet", "5 feet"],
+    "answer": 1,
+    "hint": "Look in Article 110.",
+    "explanation": "Use the voltage to ground, which is 277 volts, not 480. A concrete wall counts as grounded, so this is Condition 2. The table row covering 277 volts to ground calls for 3 1/2 feet under that condition.",
+    "necSection": "Table 110.26(A)(1)",
+    "difficulty": 3, "status": "draft", "verifiedBy": null, "verifiedDate": null,
+    "reviewNote": "Check the voltage row, the Condition 2 column, and that concrete is treated as grounded."
+  }
+]
