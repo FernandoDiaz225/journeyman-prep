@@ -1,7 +1,7 @@
 {
   "name": "journeyman-prep",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite --host",
@@ -10,12 +10,14 @@
     "test:phone": "playwright test",
     "build": "tsc --noEmit && vite build",
     "build:preview": "vite build --mode preview --outDir dist-preview",
-    "preview": "vite preview --host"
+    "preview": "vite preview --host",
+    "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
     "@fontsource/atkinson-hyperlegible": "^6.0.0",
     "@fontsource/barlow": "^6.0.1",
     "@fontsource/barlow-semi-condensed": "^6.0.1",
+    "dexie": "^4.4.7",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "zod": "^4.6.7"
@@ -28,7 +30,9 @@
     "@vitejs/plugin-react": "^6.4.0",
     "typescript": "^7.1.2",
     "vite": "^8.4.6",
+    "vite-plugin-pwa": "^2.0.0",
     "vite-plugin-singlefile": "^2.3.4",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
   }
 }

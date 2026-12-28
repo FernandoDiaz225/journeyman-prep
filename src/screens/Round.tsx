@@ -1,21 +1,18 @@
 import { useEffect, useRef } from 'react'
-import { BANK } from '../bank'
 import { LEVELS } from '../bank/levels'
 import type { Question } from '../bank/schema'
 import { ROUND_MINUTES } from '../exam'
-import { clock, newRound, total } from '../round'
+import { clock, total } from '../round'
 import { type Result, useApp } from '../store'
 import { T } from '../strings'
 import { Breakers, Icon } from '../ui'
-import { timerText } from './Study'
+import { timerText, useRounds } from './Study'
 
-const byId = new Map(BANK.map((q) => [q.id, q]))
-const find = (ids: string[]) => ids.map((id) => byId.get(id)!)
 export const conceptName = (q: Question) => LEVELS[q.level - 1]!.concepts[q.concept]!
 export const cite = (q: Question) => (q.necSection.startsWith('Theory: ') ? q.necSection : T.codeSection(q.necSection))
 
 export function RoundScreen() {
-  const { s, act } = useApp()
+  const { s, act, bank, byId, openReview } = useApp()
   const r = s.round!
   const q = byId.get(r.ids[r.index]!)!
   const body = useRef<HTMLDivElement>(null)
@@ -74,13 +71,14 @@ export function RoundScreen() {
                   {q.steps && <ol>{q.steps.map((step) => <li key={step}>{step}</li>)}</ol>}
                   <p className="cite">{cite(q)}</p>
                   <p className="meta">{T.clockStopped}</p>
+                  {q.status === 'draft' && <button className="row" onClick={() => openReview(q.id)}><span className="grow">{T.reportIt}<small>{T.reportText}</small></span><Icon name="next" /></button>}
                 </div>
               )}
             </div>
           </div>
           <div className="actions">
             {r.checked
-              ? <button className="main" onClick={() => act({ do: 'next', questions: find(r.ids) })}>{last ? T.finish : T.next}</button>
+              ? <button className="main" onClick={() => act({ do: 'next', questions: r.ids.map((id) => byId.get(id)!), bank })}>{last ? T.finish : T.next}</button>
               : <button className="main" disabled={r.picked === null} onClick={() => act({ do: 'check', question: q })}>{r.picked === null ? T.pickFirst : T.check}</button>}
           </div>
         </>
@@ -90,8 +88,8 @@ export function RoundScreen() {
 }
 
 export function ResultScreen({ result }: { result: Result }) {
-  const { s, act } = useApp()
-  const missed = find(result.ids).filter((_, i) => result.scores[i]! < 2)
+  const { s, act, byId, start } = useRounds()
+  const missed = result.ids.map((id) => byId.get(id)!).filter((_, i) => result.scores[i]! < 2)
   const over = s.settings.timer && result.ms > ROUND_MINUTES * 60_000
   return (
     <div className="round">
@@ -115,7 +113,7 @@ export function ResultScreen({ result }: { result: Result }) {
         ) : <p>{T.cleanRound}</p>}
       </div>
       <div className="actions">
-        <button className="main" onClick={() => act({ do: 'start', round: newRound(BANK, result.level) })}>{T.playAgain}</button>
+        <button className="main" onClick={() => start(result.level)}>{T.playAgain}</button>
         <button className="text" onClick={() => act({ do: 'home' })}>{T.toLevels}</button>
       </div>
     </div>

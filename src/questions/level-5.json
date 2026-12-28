@@ -1,1 +1,458 @@
-[]
+[
+  {
+    "id": "L5-001",
+    "level": 5,
+    "concept": "luminaires",
+    "type": "lookup",
+    "question": "What is the heaviest luminaire that an ordinary ceiling lighting outlet box may support without extra support or a special listing?",
+    "options": [
+      "35 pounds",
+      "70 pounds",
+      "50 pounds",
+      "25 pounds"
+    ],
+    "answer": 2,
+    "hint": "Look in Article 314.",
+    "explanation": "A box made for luminaires may hold up to 50 pounds. A heavier one needs its own support, unless the box is listed for the weight.",
+    "necSection": "314.27(A)(2)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L5-002",
+    "level": 5,
+    "concept": "luminaires",
+    "type": "lookup",
+    "question": "A hanging luminaire is not allowed in a zone around a bathtub. How large is that zone?",
+    "options": [
+      "5 feet out and 12 feet up from the tub rim",
+      "3 feet out and 8 feet up from the tub rim",
+      "6 feet out and 6 feet up from the tub rim",
+      "2 feet out and 7 feet up from the tub rim"
+    ],
+    "answer": 1,
+    "hint": "Look in Article 410.",
+    "explanation": "Cord-, chain- and cable-hung luminaires, track lighting, pendants and paddle fans must stay out of a zone 3 feet out and 8 feet up from the top of the tub rim or shower threshold.",
+    "necSection": "410.10(D)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L5-003",
+    "level": 5,
+    "concept": "recessed-closet",
+    "type": "lookup",
+    "question": "How far must thermal insulation be kept from a recessed luminaire that is not Type IC?",
+    "options": [
+      "1/2 inch",
+      "1 inch",
+      "6 inches",
+      "3 inches"
+    ],
+    "answer": 3,
+    "hint": "Look in Article 410.",
+    "explanation": "Insulation must stay at least 3 inches away and must not trap heat above it. Combustible parts of the building need at least 1/2 inch.",
+    "necSection": "410.116(B)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L5-004",
+    "level": 5,
+    "concept": "recessed-closet",
+    "type": "lookup",
+    "question": "Which type of luminaire is not permitted in a clothes closet?",
+    "options": [
+      "An incandescent type with an open lamp",
+      "A surface LED type with an enclosed light source",
+      "A recessed fluorescent type",
+      "A surface fluorescent type"
+    ],
+    "answer": 0,
+    "hint": "Look in Article 410.",
+    "explanation": "Open or partly enclosed incandescent lamps, and pendants, are banned from closets because hot glass can touch stored clothing.",
+    "necSection": "410.16(B)",
+    "difficulty": 1,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L5-005",
+    "level": 5,
+    "concept": "receptacles",
+    "type": "lookup",
+    "question": "What special type must ordinary 125-volt, 15-amp receptacles in a new house be?",
+    "options": [
+      "Hospital grade",
+      "Tamper-resistant",
+      "Isolated ground",
+      "Twist-lock"
+    ],
+    "answer": 1,
+    "hint": "Look in Article 406.",
+    "explanation": "Dwelling receptacles of 15 and 20 amps, 125 and 250 volts, must be listed tamper-resistant, with a few exceptions.",
+    "necSection": "406.12",
+    "difficulty": 1,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L5-006",
+    "level": 5,
+    "concept": "receptacles",
+    "type": "lookup",
+    "question": "A 20-amp, 125-volt receptacle is outdoors in a wet location. When must its cover be weatherproof?",
+    "options": [
+      "Whether or not a plug is inserted",
+      "Only while no plug is inserted",
+      "Only when it faces north",
+      "Only when it is under 6 feet high"
+    ],
+    "answer": 0,
+    "hint": "Look in Article 406.",
+    "explanation": "For 15- and 20-amp receptacles in wet locations, the enclosure must stay weatherproof with the cord plugged in. This is the \"in-use\" cover.",
+    "necSection": "406.9(B)(1)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L5-007",
+    "level": 5,
+    "concept": "receptacles",
+    "type": "lookup",
+    "question": "An old 2-prong receptacle has no equipment ground in its box. It is replaced with a GFCI receptacle. How must the new one be marked?",
+    "options": [
+      "No Equipment Ground",
+      "Isolated Ground",
+      "GFCI Not Required",
+      "Tested Annually"
+    ],
+    "answer": 0,
+    "hint": "Look in Article 406.",
+    "explanation": "A GFCI may replace a nongrounding receptacle where there is no ground, but it must carry this label so nobody relies on a ground that is not there.",
+    "necSection": "406.4(D)(2)(b)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L5-008",
+    "level": 5,
+    "concept": "switches",
+    "type": "lookup",
+    "question": "What must generally be present at a switch box that controls lighting in a bedroom or bathroom?",
+    "options": [
+      "A second ungrounded conductor",
+      "The grounded circuit conductor",
+      "An isolated equipment ground",
+      "A surge protector"
+    ],
+    "answer": 1,
+    "hint": "Look in Article 404.",
+    "explanation": "A neutral is required at most of these switch locations, so electronic switches do not send current through the equipment ground.",
+    "necSection": "404.2(C)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L5-009",
+    "level": 5,
+    "concept": "switches",
+    "type": "calculation",
+    "question": "What is the largest motor load a 20-amp, 120-volt AC general-use snap switch may control?",
+    "options": [
+      "20 amps",
+      "10 amps",
+      "15 amps",
+      "16 amps"
+    ],
+    "answer": 3,
+    "hint": "Look in Article 404.",
+    "explanation": "For motor loads, this type of switch is limited to 80% of its ampere rating.",
+    "steps": [
+      "20 × 0.80 = 16 amps"
+    ],
+    "necSection": "404.14(A)(3)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L5-010",
+    "level": 5,
+    "concept": "appliances",
+    "type": "lookup",
+    "question": "A kitchen waste disposer is connected with a cord and plug. How long may the cord be?",
+    "options": [
+      "12 to 24 inches",
+      "36 to 48 inches",
+      "36 to 78 inches",
+      "18 to 36 inches"
+    ],
+    "answer": 3,
+    "hint": "Look in Article 422.",
+    "explanation": "A waste disposer cord must be between 18 and 36 inches. Dishwashers have a different, longer range.",
+    "necSection": "422.16(B)(1)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L5-011",
+    "level": 5,
+    "concept": "appliances",
+    "type": "lookup",
+    "question": "Under the 2017 edition, what protection does an outlet for a dishwasher in a house need?",
+    "options": [
+      "Ground-fault protection of equipment",
+      "Leakage-current detection only",
+      "GFCI",
+      "None, if it is hard-wired"
+    ],
+    "answer": 2,
+    "hint": "Look in Article 210.",
+    "explanation": "Outlets that supply dishwashers in dwellings need GFCI protection, whether the dishwasher plugs in or is hard-wired.",
+    "necSection": "210.8(D)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null,
+    "reviewNote": "This rule was moved in later editions. Check the 2017 section."
+  },
+  {
+    "id": "L5-012",
+    "level": 5,
+    "concept": "water-heaters",
+    "type": "lookup",
+    "question": "Up to what tank size must a fixed storage water heater be treated as a continuous load?",
+    "options": [
+      "50 gallons",
+      "80 gallons",
+      "120 gallons",
+      "200 gallons"
+    ],
+    "answer": 2,
+    "hint": "Look in Article 422.",
+    "explanation": "A fixed storage-type water heater of 120 gallons or less counts as a continuous load when sizing the branch circuit.",
+    "necSection": "422.13",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L5-013",
+    "level": 5,
+    "concept": "water-heaters",
+    "type": "calculation",
+    "question": "What is the minimum branch-circuit ampacity for a 4,500-watt, 240-volt, 50-gallon water heater, to the nearest tenth?",
+    "options": [
+      "18.8 amps",
+      "28.1 amps",
+      "23.4 amps",
+      "37.5 amps"
+    ],
+    "answer": 2,
+    "hint": "Look in Article 422.",
+    "explanation": "Find the current, then take 125% because it is treated as a continuous load.",
+    "steps": [
+      "4,500 ÷ 240 = 18.75 amps",
+      "18.75 × 1.25 = 23.4 amps"
+    ],
+    "necSection": "422.13",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L5-014",
+    "level": 5,
+    "concept": "space-heating",
+    "type": "calculation",
+    "question": "A 10-kilowatt, 240-volt, single-phase electric space heater has no motor. What is the minimum branch-circuit ampacity, to the nearest tenth?",
+    "options": [
+      "41.7 amps",
+      "52.1 amps",
+      "62.5 amps",
+      "33.3 amps"
+    ],
+    "answer": 1,
+    "hint": "Look in Article 424.",
+    "explanation": "Fixed electric space heating is treated as a continuous load, so take 125% of its current.",
+    "steps": [
+      "10,000 ÷ 240 = 41.67 amps",
+      "41.67 × 1.25 = 52.1 amps"
+    ],
+    "necSection": "424.3(B)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L5-015",
+    "level": 5,
+    "concept": "space-heating",
+    "type": "lookup",
+    "question": "Resistance heating elements in space-heating equipment must be divided into loads of no more than what size when the total is higher?",
+    "options": [
+      "30 amps",
+      "60 amps",
+      "80 amps",
+      "48 amps"
+    ],
+    "answer": 3,
+    "hint": "Look in Article 424.",
+    "explanation": "Elements over 48 amps are split into loads of 48 amps or less, each protected at no more than 60 amps.",
+    "necSection": "424.22(B)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L5-016",
+    "level": 5,
+    "concept": "air-conditioning",
+    "type": "calculation",
+    "question": "A hermetic compressor is the only load on a branch circuit. Its rated-load current and branch-circuit selection current are both 20 amps. What is the minimum conductor ampacity?",
+    "options": [
+      "25 amps",
+      "20 amps",
+      "30 amps",
+      "35 amps"
+    ],
+    "answer": 0,
+    "hint": "Look in Article 440.",
+    "explanation": "Branch conductors for one motor-compressor must be at least 125% of the larger of the two currents.",
+    "steps": [
+      "20 × 1.25 = 25 amps"
+    ],
+    "necSection": "440.32",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L5-017",
+    "level": 5,
+    "concept": "air-conditioning",
+    "type": "lookup",
+    "question": "A service receptacle is required near rooftop air-conditioning equipment. How close must it be?",
+    "options": [
+      "Within 10 feet",
+      "Within 25 feet",
+      "Within 50 feet",
+      "Within 75 feet"
+    ],
+    "answer": 1,
+    "hint": "Look in Article 210.",
+    "explanation": "A 125-volt, 15- or 20-amp receptacle must be on the same level and within 25 feet, so service workers do not need long cords.",
+    "necSection": "210.63",
+    "difficulty": 1,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L5-018",
+    "level": 5,
+    "concept": "disconnects",
+    "type": "lookup",
+    "question": "Where must the disconnect for a central air conditioner normally be?",
+    "options": [
+      "Within sight of the unit and readily accessible",
+      "At the service panel only",
+      "Inside the unit behind a screwed panel",
+      "Within 100 feet, in any room"
+    ],
+    "answer": 0,
+    "hint": "Look in Article 440.",
+    "explanation": "The disconnect must be within sight of the equipment and readily accessible. It may be on or inside the unit if it can still be reached readily.",
+    "necSection": "440.14",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L5-019",
+    "level": 5,
+    "concept": "disconnects",
+    "type": "lookup",
+    "question": "The code says a disconnect must be \"within sight.\" What does that mean?",
+    "options": [
+      "Visible and no more than 50 feet away",
+      "Visible and no more than 25 feet away",
+      "In the same room at any distance",
+      "Visible and no more than 100 feet away"
+    ],
+    "answer": 0,
+    "hint": "Look in Article 100.",
+    "explanation": "It must be both visible and within 50 feet. Meeting only one of the two is not enough.",
+    "necSection": "Article 100, In Sight From",
+    "difficulty": 1,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L5-020",
+    "level": 5,
+    "concept": "controllers",
+    "type": "theory",
+    "question": "In a three-wire start-stop circuit, what keeps the contactor closed after the Start button is released?",
+    "options": [
+      "A second Start button wired in series",
+      "An auxiliary contact wired across the Start button",
+      "The overload heaters",
+      "A spring inside the Stop button"
+    ],
+    "answer": 1,
+    "hint": "This one is theory, not a code article. Trace the path for the coil once the button opens.",
+    "explanation": "The sealing contact closes with the contactor and carries the coil current around the open Start button. If power fails, it drops out and the motor does not restart by itself.",
+    "necSection": "Theory: motor control",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L5-021",
+    "level": 5,
+    "concept": "controllers",
+    "type": "lookup",
+    "question": "May Class 2 control wiring normally share a raceway with 120-volt power conductors?",
+    "options": [
+      "Yes, whenever both are copper",
+      "Yes, if the raceway is metal",
+      "Yes, if the power circuit is 20 amps or less",
+      "No, unless a specific exception applies"
+    ],
+    "answer": 3,
+    "hint": "Look in Article 725.",
+    "explanation": "Class 2 and 3 circuits must generally be kept apart from power and lighting conductors, so a fault cannot put line voltage on them.",
+    "necSection": "725.136(A)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  }
+]

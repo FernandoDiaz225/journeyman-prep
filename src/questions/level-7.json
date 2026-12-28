@@ -1,1 +1,452 @@
-[]
+[
+  {
+    "id": "L7-001",
+    "level": 7,
+    "concept": "hazardous-locations",
+    "type": "lookup",
+    "question": "What makes a location Class I?",
+    "options": [
+      "Combustible dust",
+      "Easily ignited fibers",
+      "Flammable gases or vapors in the air",
+      "Corrosive liquids"
+    ],
+    "answer": 2,
+    "hint": "Look in Article 500.",
+    "explanation": "Class I is gases and vapors, Class II is combustible dust and Class III is ignitible fibers.",
+    "necSection": "500.5(B)",
+    "difficulty": 1,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L7-002",
+    "level": 7,
+    "concept": "hazardous-locations",
+    "type": "lookup",
+    "question": "A grain elevator has combustible dust in the air. Which class is it?",
+    "options": [
+      "Class I",
+      "Class III",
+      "Class II",
+      "Class IV"
+    ],
+    "answer": 2,
+    "hint": "Look in Article 500.",
+    "explanation": "Combustible dust is Class II. There is no Class IV.",
+    "necSection": "500.5(C)",
+    "difficulty": 1,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L7-003",
+    "level": 7,
+    "concept": "hazardous-locations",
+    "type": "lookup",
+    "question": "Flammable liquid is stored in a room in closed containers. Vapor would escape only if one broke. How is the room usually classified?",
+    "options": [
+      "Class I, Division 1",
+      "Class II, Division 1",
+      "Class I, Division 2",
+      "Class III, Division 2"
+    ],
+    "answer": 2,
+    "hint": "Look in Article 500.",
+    "explanation": "Division 1 means the hazard is there in normal operation. Division 2 means it appears only when something goes wrong.",
+    "necSection": "500.5(B)(2)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L7-004",
+    "level": 7,
+    "concept": "hazardous-wiring",
+    "type": "lookup",
+    "question": "In a Class I, Division 1 location, how close to an explosionproof enclosure with a switch must the conduit seal be?",
+    "options": [
+      "Within 6 inches",
+      "Within 18 inches",
+      "Within 24 inches",
+      "Within 36 inches"
+    ],
+    "answer": 1,
+    "hint": "Look in Article 501.",
+    "explanation": "The seal must be no more than 18 inches from the enclosure, so an explosion inside cannot build pressure along the conduit.",
+    "necSection": "501.15(A)(1)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L7-005",
+    "level": 7,
+    "concept": "hazardous-wiring",
+    "type": "lookup",
+    "question": "What is the least thickness of sealing compound allowed in a seal on 1/2-inch conduit?",
+    "options": [
+      "1/4 inch",
+      "3/8 inch",
+      "1/2 inch",
+      "5/8 inch"
+    ],
+    "answer": 3,
+    "hint": "Look in Article 501.",
+    "explanation": "The compound must be at least as thick as the trade size of the seal, but never less than 5/8 inch.",
+    "necSection": "501.15(C)(3)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L7-006",
+    "level": 7,
+    "concept": "health-care",
+    "type": "lookup",
+    "question": "How many receptacles are required at a patient bed in a general care (Category 2) space?",
+    "options": [
+      "8",
+      "4",
+      "6",
+      "14"
+    ],
+    "answer": 0,
+    "hint": "Look in Article 517.",
+    "explanation": "General care beds need at least eight receptacles. Critical care beds need more.",
+    "necSection": "517.18(B)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L7-007",
+    "level": 7,
+    "concept": "health-care",
+    "type": "lookup",
+    "question": "How many receptacles are required at a patient bed in a critical care (Category 1) space?",
+    "options": [
+      "6",
+      "14",
+      "8",
+      "36"
+    ],
+    "answer": 1,
+    "hint": "Look in Article 517.",
+    "explanation": "Critical care beds need at least 14 receptacles. Operating rooms need at least 36.",
+    "necSection": "517.19(B)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L7-008",
+    "level": 7,
+    "concept": "garages",
+    "type": "lookup",
+    "question": "Under the 2017 edition, where must the emergency shutoff for fuel dispensers be?",
+    "options": [
+      "At least 20 feet and no more than 100 feet from them",
+      "At least 5 feet and no more than 50 feet from them",
+      "No more than 20 feet from them",
+      "At least 100 feet from them"
+    ],
+    "answer": 0,
+    "hint": "Look in Article 514.",
+    "explanation": "It must be close enough to reach fast but far enough to be safe in a fire. The 2017 edition uses the same distances for attended and unattended stations.",
+    "necSection": "514.11(A)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null,
+    "reviewNote": "Reworded for 2017. Older books give different limits for attended stations."
+  },
+  {
+    "id": "L7-009",
+    "level": 7,
+    "concept": "garages",
+    "type": "lookup",
+    "question": "In a repair garage, a 125-volt, 20-amp receptacle is in an area where hand tools and diagnostic equipment are used. What protection does it need?",
+    "options": [
+      "GFCI",
+      "AFCI",
+      "Surge protection",
+      "An explosionproof cover in every case"
+    ],
+    "answer": 0,
+    "hint": "Look in Article 511.",
+    "explanation": "Receptacles where diagnostic equipment, hand tools or portable lights are used need GFCI protection for people.",
+    "necSection": "511.12",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L7-010",
+    "level": 7,
+    "concept": "pools",
+    "type": "lookup",
+    "question": "What is the closest a receptacle may be to the inside wall of a permanent swimming pool under the 2017 edition?",
+    "options": [
+      "5 feet",
+      "6 feet",
+      "10 feet",
+      "20 feet"
+    ],
+    "answer": 1,
+    "hint": "Look in Article 680.",
+    "explanation": "Receptacles must be at least 6 feet from the inside walls of the pool. The 2017 edition also brought the pool pump receptacle to this distance.",
+    "necSection": "680.22(A)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L7-011",
+    "level": 7,
+    "concept": "pools",
+    "type": "lookup",
+    "question": "What conductor is required for the equipotential bonding of a pool?",
+    "options": [
+      "Stranded copper, 10 AWG or larger",
+      "Solid aluminum, 6 AWG or larger",
+      "Bare steel, 8 AWG or larger",
+      "Solid copper, 8 AWG or larger"
+    ],
+    "answer": 3,
+    "hint": "Look in Article 680.",
+    "explanation": "Bonding ties the metal parts, the water and the deck together so there is no voltage between them. It takes solid copper no smaller than 8 AWG.",
+    "necSection": "680.26(B)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L7-012",
+    "level": 7,
+    "concept": "mobile-rv",
+    "type": "lookup",
+    "question": "What is the smallest rating allowed for mobile home service equipment, at 120/240 volts?",
+    "options": [
+      "50 amps",
+      "60 amps",
+      "200 amps",
+      "100 amps"
+    ],
+    "answer": 3,
+    "hint": "Look in Article 550.",
+    "explanation": "Mobile home service equipment must be rated at least 100 amps at 120/240 volts.",
+    "necSection": "550.32(C)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L7-013",
+    "level": 7,
+    "concept": "mobile-rv",
+    "type": "lookup",
+    "question": "What receptacle must every RV site with electric power have?",
+    "options": [
+      "At least one 15-amp, 125-volt",
+      "At least one 50-amp, 125/250-volt",
+      "At least one 20-amp, 125-volt",
+      "At least one 60-amp, 250-volt"
+    ],
+    "answer": 2,
+    "hint": "Look in Article 551.",
+    "explanation": "Every powered site needs a 20-amp, 125-volt receptacle. Only a share of the sites need the 30- and 50-amp types.",
+    "necSection": "551.71(A)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L7-014",
+    "level": 7,
+    "concept": "signs-it",
+    "type": "lookup",
+    "question": "A ground-floor store has an entrance for customers. What does the code require there for a sign?",
+    "options": [
+      "At least one outlet on a 15-amp lighting circuit",
+      "Two outlets on separate 20-amp circuits",
+      "At least one outlet on a 20-amp circuit that serves no other loads",
+      "No outlet unless a sign is planned"
+    ],
+    "answer": 2,
+    "hint": "Look in Article 600.",
+    "explanation": "Each commercial space open to pedestrians needs a sign outlet at every tenant entrance, on a circuit of at least 20 amps with no other loads.",
+    "necSection": "600.5(A)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L7-015",
+    "level": 7,
+    "concept": "signs-it",
+    "type": "calculation",
+    "question": "Information technology equipment has a connected load of 40 amps on one branch circuit. What is the minimum ampacity of the branch-circuit conductors?",
+    "options": [
+      "40 amps",
+      "46 amps",
+      "50 amps",
+      "60 amps"
+    ],
+    "answer": 2,
+    "hint": "Look in Article 645.",
+    "explanation": "Branch-circuit conductors for this equipment need at least 125% of the total connected load.",
+    "steps": [
+      "40 × 1.25 = 50 amps"
+    ],
+    "necSection": "645.5(A)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L7-016",
+    "level": 7,
+    "concept": "solar",
+    "type": "calculation",
+    "question": "A PV source circuit has a rated short-circuit current of 10 amps. Before correction factors, what is the minimum conductor ampacity, using both 125% steps?",
+    "options": [
+      "12.5 amps",
+      "15.6 amps",
+      "10 amps",
+      "20 amps"
+    ],
+    "answer": 1,
+    "hint": "Look in Article 690.",
+    "explanation": "One 125% covers bright sun above the rating. The second covers continuous current. Together they make 156%.",
+    "steps": [
+      "Maximum current: 10 × 1.25 = 12.5 amps",
+      "12.5 × 1.25 = 15.6 amps"
+    ],
+    "necSection": "690.8(A)(1) and 690.8(B)(1)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L7-017",
+    "level": 7,
+    "concept": "solar",
+    "type": "lookup",
+    "question": "After rapid shutdown starts on a rooftop PV system, controlled conductors outside the array boundary must drop to what level under the 2017 edition?",
+    "options": [
+      "30 volts within 10 seconds",
+      "80 volts within 30 seconds",
+      "120 volts within 60 seconds",
+      "30 volts within 30 seconds"
+    ],
+    "answer": 3,
+    "hint": "Look in Article 690.",
+    "explanation": "Outside the boundary, which is 1 foot from the array, the limit is 30 volts within 30 seconds. The 80-volt limit is for inside the boundary.",
+    "necSection": "690.12(B)(1)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null,
+    "reviewNote": "The time and distance both changed in 2017. Check them."
+  },
+  {
+    "id": "L7-018",
+    "level": 7,
+    "concept": "emergency",
+    "type": "lookup",
+    "question": "How soon after normal power fails must an emergency system supply its loads?",
+    "options": [
+      "Within 10 seconds",
+      "Within 30 seconds",
+      "Within 60 seconds",
+      "Within 2 minutes"
+    ],
+    "answer": 0,
+    "hint": "Look in Article 700.",
+    "explanation": "Emergency systems protect life, so power must be back within 10 seconds.",
+    "necSection": "700.12",
+    "difficulty": 1,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L7-019",
+    "level": 7,
+    "concept": "emergency",
+    "type": "lookup",
+    "question": "How soon must a legally required standby system supply its loads after normal power fails?",
+    "options": [
+      "Within 10 seconds",
+      "Within 60 seconds",
+      "Within 2 minutes",
+      "Within 5 minutes"
+    ],
+    "answer": 1,
+    "hint": "Look in Article 701.",
+    "explanation": "Legally required standby systems have up to 60 seconds. Only emergency systems have the 10-second limit.",
+    "necSection": "701.12",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L7-020",
+    "level": 7,
+    "concept": "fire-alarm",
+    "type": "lookup",
+    "question": "What must not protect the branch circuit that supplies a fire alarm control unit?",
+    "options": [
+      "A GFCI or AFCI device",
+      "A circuit breaker",
+      "A fuse",
+      "A lockable breaker"
+    ],
+    "answer": 0,
+    "hint": "Look in Article 760.",
+    "explanation": "A nuisance trip could silently shut the alarm system off, so these circuits cannot be fed through GFCI or AFCI devices.",
+    "necSection": "760.41(B) and 760.121(B)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L7-021",
+    "level": 7,
+    "concept": "fire-alarm",
+    "type": "lookup",
+    "question": "Where must fire alarm circuits be identified?",
+    "options": [
+      "At terminal and junction locations",
+      "Every 10 feet along the raceway",
+      "Only at the control unit",
+      "Only at the service equipment"
+    ],
+    "answer": 0,
+    "hint": "Look in Article 760.",
+    "explanation": "They are marked at terminals and junctions so nobody working on other systems disturbs them by mistake.",
+    "necSection": "760.30",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  }
+]

@@ -1,1 +1,468 @@
-[]
+[
+  {
+    "id": "L4-001",
+    "level": 4,
+    "concept": "raceway-fill",
+    "type": "lookup",
+    "question": "What percentage of a conduit may be filled when it holds three or more conductors?",
+    "options": [
+      "31%",
+      "40%",
+      "53%",
+      "60%"
+    ],
+    "answer": 1,
+    "hint": "Look in Chapter 9.",
+    "explanation": "The limits are 53% for one conductor, 31% for two and 40% for three or more.",
+    "necSection": "Chapter 9, Table 1",
+    "difficulty": 1,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L4-002",
+    "level": 4,
+    "concept": "raceway-fill",
+    "type": "calculation",
+    "question": "A 3/4-inch EMT has 0.213 square inch available at 40% fill. A 12 AWG THHN conductor takes up 0.0133 square inch. How many of these conductors fit?",
+    "options": [
+      "17",
+      "12",
+      "22",
+      "16"
+    ],
+    "answer": 3,
+    "hint": "Look in Chapter 9.",
+    "explanation": "Divide the usable area by the area of one conductor, then drop the fraction. Annex C gives the same count without the math.",
+    "steps": [
+      "0.213 ÷ 0.0133 = 16.02",
+      "Round down to 16"
+    ],
+    "necSection": "Chapter 9, Tables 1, 4 and 5",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L4-003",
+    "level": 4,
+    "concept": "metal-raceways",
+    "type": "lookup",
+    "question": "How far from a box must EMT first be fastened, and how often after that?",
+    "options": [
+      "Within 1 foot, then every 10 feet",
+      "Within 3 feet, then every 6 feet",
+      "Within 5 feet, then every 20 feet",
+      "Within 3 feet, then every 10 feet"
+    ],
+    "answer": 3,
+    "hint": "Look in Article 358.",
+    "explanation": "EMT must be secured within 3 feet of each box or fitting and at least every 10 feet.",
+    "necSection": "358.30(A)",
+    "difficulty": 1,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L4-004",
+    "level": 4,
+    "concept": "metal-raceways",
+    "type": "lookup",
+    "question": "What is the greatest total of bends allowed in one run of EMT between pull points?",
+    "options": [
+      "270 degrees",
+      "180 degrees",
+      "360 degrees",
+      "450 degrees"
+    ],
+    "answer": 2,
+    "hint": "Look in Article 358.",
+    "explanation": "The limit is the equal of four quarter bends, or 360 degrees. Offsets and kicks count toward it.",
+    "necSection": "358.26",
+    "difficulty": 1,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L4-005",
+    "level": 4,
+    "concept": "nonmetallic-raceways",
+    "type": "lookup",
+    "question": "What is the greatest distance between supports for 1-inch rigid PVC conduit?",
+    "options": [
+      "5 feet",
+      "6 feet",
+      "3 feet",
+      "10 feet"
+    ],
+    "answer": 2,
+    "hint": "Look in Article 352.",
+    "explanation": "PVC sags more than metal conduit. Sizes from 1/2 through 1 inch need support every 3 feet.",
+    "necSection": "Table 352.30",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L4-006",
+    "level": 4,
+    "concept": "nonmetallic-raceways",
+    "type": "lookup",
+    "question": "Expansion fittings are needed on a straight run of PVC conduit when its expected length change reaches what amount?",
+    "options": [
+      "1/8 inch or more",
+      "1 inch or more",
+      "1/4 inch or more",
+      "2 inches or more"
+    ],
+    "answer": 2,
+    "hint": "Look in Article 352.",
+    "explanation": "PVC grows and shrinks a lot with temperature. An expansion fitting is required when the expected change between fixed points is 1/4 inch or greater.",
+    "necSection": "352.44",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L4-007",
+    "level": 4,
+    "concept": "cable-assemblies",
+    "type": "lookup",
+    "question": "How often must NM cable be supported, and how close to a box with clamps?",
+    "options": [
+      "Every 6 feet and within 12 inches",
+      "Every 4 1/2 feet and within 12 inches",
+      "Every 3 feet and within 6 inches",
+      "Every 10 feet and within 3 feet"
+    ],
+    "answer": 1,
+    "hint": "Look in Article 334.",
+    "explanation": "NM cable needs support at least every 4 1/2 feet and within 12 inches of each box, cabinet or fitting.",
+    "necSection": "334.30",
+    "difficulty": 1,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L4-008",
+    "level": 4,
+    "concept": "cable-assemblies",
+    "type": "lookup",
+    "question": "What is the greatest spacing between supports for ordinary MC cable run along a surface?",
+    "options": [
+      "3 feet",
+      "4 1/2 feet",
+      "10 feet",
+      "6 feet"
+    ],
+    "answer": 3,
+    "hint": "Look in Article 330.",
+    "explanation": "MC cable must be secured at least every 6 feet unless the code allows otherwise for that use.",
+    "necSection": "330.30(B)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L4-009",
+    "level": 4,
+    "concept": "physical-protection",
+    "type": "lookup",
+    "question": "A hole for NM cable is bored through a wood stud. How far must its edge be from the edge of the stud to avoid a steel plate?",
+    "options": [
+      "1 1/4 inches",
+      "3/4 inch",
+      "1 inch",
+      "2 inches"
+    ],
+    "answer": 0,
+    "hint": "Look in Article 300.",
+    "explanation": "Holes must be at least 1 1/4 inches from the nearest edge. Closer than that, a steel plate or bushing at least 1/16 inch thick must protect the cable.",
+    "necSection": "300.4(A)(1)",
+    "difficulty": 1,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L4-010",
+    "level": 4,
+    "concept": "physical-protection",
+    "type": "lookup",
+    "question": "Starting at what conductor size does a raceway entering a box need an insulated bushing or similar smooth protection?",
+    "options": [
+      "6 AWG",
+      "4 AWG",
+      "2 AWG",
+      "1/0 AWG"
+    ],
+    "answer": 1,
+    "hint": "Look in Article 300.",
+    "explanation": "Insulated conductors of 4 AWG or larger need protection from the edge where the raceway enters.",
+    "necSection": "300.4(G)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L4-011",
+    "level": 4,
+    "concept": "underground",
+    "type": "lookup",
+    "question": "What is the minimum cover for PVC conduit under a lawn, for an ordinary 240-volt circuit?",
+    "options": [
+      "18 inches",
+      "6 inches",
+      "12 inches",
+      "24 inches"
+    ],
+    "answer": 0,
+    "hint": "Look in Article 300.",
+    "explanation": "PVC conduit needs 18 inches in ordinary ground. Rigid metal conduit needs only 6, and direct-burial cable needs 24.",
+    "necSection": "Table 300.5",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L4-012",
+    "level": 4,
+    "concept": "underground",
+    "type": "lookup",
+    "question": "What is the minimum cover for direct-burial cable, such as UF, under a yard when no special reduction applies?",
+    "options": [
+      "24 inches",
+      "18 inches",
+      "12 inches",
+      "36 inches"
+    ],
+    "answer": 0,
+    "hint": "Look in Article 300.",
+    "explanation": "Cable buried without a raceway has the least protection, so it needs 24 inches.",
+    "necSection": "Table 300.5",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L4-013",
+    "level": 4,
+    "concept": "underground",
+    "type": "lookup",
+    "question": "A 120-volt, 20-amp circuit to a house post light has GFCI protection ahead of the buried cable. What is the minimum cover in the yard?",
+    "options": [
+      "6 inches",
+      "12 inches",
+      "18 inches",
+      "24 inches"
+    ],
+    "answer": 1,
+    "hint": "Look in Article 300.",
+    "explanation": "Residential branch circuits of 120 volts or less, with GFCI protection and no more than 20 amps, may be 12 inches deep.",
+    "necSection": "Table 300.5, Column 4",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L4-014",
+    "level": 4,
+    "concept": "box-fill",
+    "type": "calculation",
+    "question": "A box has internal clamps, one duplex receptacle and two 12/2 NM cables with grounds. Each 12 AWG conductor counts as 2.25 cubic inches. What is the minimum box volume?",
+    "options": [
+      "15.75 cubic inches",
+      "20.25 cubic inches",
+      "13.5 cubic inches",
+      "18.0 cubic inches"
+    ],
+    "answer": 3,
+    "hint": "Look in Article 314.",
+    "explanation": "Count each insulated conductor once, all grounds together as one, all clamps together as one and the device as two.",
+    "steps": [
+      "Insulated conductors: 4",
+      "Grounds: 1, clamps: 1, device: 2",
+      "Total: 8",
+      "8 × 2.25 = 18.0 cubic inches"
+    ],
+    "necSection": "314.16(B)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L4-015",
+    "level": 4,
+    "concept": "box-fill",
+    "type": "calculation",
+    "question": "A box has internal clamps, one switch and three 14/2 NM cables with grounds. Each 14 AWG conductor counts as 2.00 cubic inches. What is the minimum box volume?",
+    "options": [
+      "18 cubic inches",
+      "16 cubic inches",
+      "24 cubic inches",
+      "20 cubic inches"
+    ],
+    "answer": 3,
+    "hint": "Look in Article 314.",
+    "explanation": "Count each insulated conductor once, all grounds together as one, all clamps together as one and the device as two.",
+    "steps": [
+      "Insulated conductors: 6",
+      "Grounds: 1, clamps: 1, device: 2",
+      "Total: 10",
+      "10 × 2.00 = 20 cubic inches"
+    ],
+    "necSection": "314.16(B)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L4-016",
+    "level": 4,
+    "concept": "pull-boxes",
+    "type": "calculation",
+    "question": "A 3-inch conduit goes straight through a pull box holding 4/0 AWG conductors. What is the minimum length of the box?",
+    "options": [
+      "18 inches",
+      "30 inches",
+      "24 inches",
+      "12 inches"
+    ],
+    "answer": 2,
+    "hint": "Look in Article 314.",
+    "explanation": "For a straight pull, the box must be at least eight times the trade size of the largest raceway.",
+    "steps": [
+      "8 × 3 = 24 inches"
+    ],
+    "necSection": "314.28(A)(1)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L4-017",
+    "level": 4,
+    "concept": "pull-boxes",
+    "type": "calculation",
+    "question": "A box is used for an angle pull with 4/0 AWG conductors. One wall has a single row with one 3-inch and two 2-inch conduits. What is the minimum distance to the opposite wall?",
+    "options": [
+      "18 inches",
+      "42 inches",
+      "22 inches",
+      "28 inches"
+    ],
+    "answer": 2,
+    "hint": "Look in Article 314.",
+    "explanation": "For an angle pull, take six times the largest raceway and add the sizes of the others in the same row.",
+    "steps": [
+      "6 × 3 = 18 inches",
+      "Others: 2 + 2 = 4 inches",
+      "18 + 4 = 22 inches"
+    ],
+    "necSection": "314.28(A)(2)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L4-018",
+    "level": 4,
+    "concept": "panelboards",
+    "type": "lookup",
+    "question": "Which of these circuit descriptions is not allowed on a panelboard directory?",
+    "options": [
+      "Northeast bedroom",
+      "Kitchen counter, left side",
+      "Maria's bedroom",
+      "Water heater"
+    ],
+    "answer": 2,
+    "hint": "Look in Article 408.",
+    "explanation": "Each circuit must be described clearly, and not in a way that depends on who is using the space. People move, and the label stops making sense.",
+    "necSection": "408.4(A)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L4-019",
+    "level": 4,
+    "concept": "panelboards",
+    "type": "lookup",
+    "question": "A metal cabinet is surface-mounted on a wall in a wet location. How much air space must be behind it?",
+    "options": [
+      "1/8 inch",
+      "1/4 inch",
+      "1/2 inch",
+      "1 inch"
+    ],
+    "answer": 1,
+    "hint": "Look in Article 312.",
+    "explanation": "Surface-mounted enclosures in damp or wet locations need at least 1/4 inch of air space so moisture does not collect behind them.",
+    "necSection": "312.2",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L4-020",
+    "level": 4,
+    "concept": "flexible-cords",
+    "type": "lookup",
+    "question": "Which use of flexible cord is not permitted?",
+    "options": [
+      "Connecting a portable lamp",
+      "Hanging a pendant light",
+      "Connecting an appliance that is often swapped out",
+      "Running through a hole in a wall as permanent wiring"
+    ],
+    "answer": 3,
+    "hint": "Look in Article 400.",
+    "explanation": "Flexible cord cannot stand in for fixed wiring, and it cannot run through holes in walls, ceilings or floors.",
+    "necSection": "400.12",
+    "difficulty": 1,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null,
+    "reviewNote": "Article 400 was renumbered for 2017. This was 400.8 before."
+  },
+  {
+    "id": "L4-021",
+    "level": 4,
+    "concept": "flexible-cords",
+    "type": "lookup",
+    "question": "What must be true where a flexible cord connects to a device or fitting?",
+    "options": [
+      "No pull on the cord reaches the joints or terminals",
+      "The cord is soldered before it goes under the screw",
+      "The cord is at least 6 feet long",
+      "The conductors are spliced inside the plug"
+    ],
+    "answer": 0,
+    "hint": "Look in Article 400.",
+    "explanation": "Strain relief keeps tension off the connections. Knots, winding with tape and special fittings are examples.",
+    "necSection": "400.14",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  }
+]

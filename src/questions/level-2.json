@@ -1,1 +1,463 @@
-[]
+[
+  {
+    "id": "L2-001",
+    "level": 2,
+    "concept": "service-conductors",
+    "type": "calculation",
+    "question": "A house has a 200-amp, 120/240-volt single-phase service that carries the whole dwelling load. No correction factors apply. What is the lowest ampacity allowed for the service conductors?",
+    "options": [
+      "200 amps",
+      "160 amps",
+      "175 amps",
+      "166 amps"
+    ],
+    "answer": 3,
+    "hint": "Look in Article 310.",
+    "explanation": "Conductors that carry the entire load of a one-family dwelling may be sized at 83% of the service rating.",
+    "steps": [
+      "200 × 0.83 = 166 amps"
+    ],
+    "necSection": "310.15(B)(7)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null,
+    "reviewNote": "This rule was relocated in later editions. Check the 2017 number."
+  },
+  {
+    "id": "L2-002",
+    "level": 2,
+    "concept": "service-conductors",
+    "type": "lookup",
+    "question": "What is the smallest service disconnect rating allowed for a one-family house?",
+    "options": [
+      "60 amps, 3-wire",
+      "150 amps, 3-wire",
+      "100 amps, 3-wire",
+      "200 amps, 3-wire"
+    ],
+    "answer": 2,
+    "hint": "Look in Article 230.",
+    "explanation": "A one-family dwelling needs a service disconnect of at least 100 amps, 3-wire.",
+    "necSection": "230.79(C)",
+    "difficulty": 1,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L2-003",
+    "level": 2,
+    "concept": "service-clearances",
+    "type": "lookup",
+    "question": "A 120/240-volt overhead service drop crosses a residential driveway that trucks do not use. What is the minimum clearance above it?",
+    "options": [
+      "10 feet",
+      "15 feet",
+      "12 feet",
+      "18 feet"
+    ],
+    "answer": 2,
+    "hint": "Look in Article 230.",
+    "explanation": "Residential property and driveways need 12 feet when the voltage is not over 300 volts to ground.",
+    "necSection": "230.24(B)(2)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L2-004",
+    "level": 2,
+    "concept": "service-clearances",
+    "type": "lookup",
+    "question": "What is the minimum clearance for a 120/240-volt service drop over a public street with truck traffic?",
+    "options": [
+      "12 feet",
+      "15 feet",
+      "18 feet",
+      "22 feet"
+    ],
+    "answer": 2,
+    "hint": "Look in Article 230.",
+    "explanation": "Public streets, alleys, roads and parking areas with truck traffic need 18 feet.",
+    "necSection": "230.24(B)(4)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L2-005",
+    "level": 2,
+    "concept": "service-disconnect",
+    "type": "lookup",
+    "question": "What is the largest number of switches or breakers that may serve as the disconnecting means for one service?",
+    "options": [
+      "Two",
+      "Six",
+      "Four",
+      "Eight"
+    ],
+    "answer": 1,
+    "hint": "Look in Article 230.",
+    "explanation": "All of the service must be able to be shut off with no more than six operations of the hand. In the 2017 edition they may be in one enclosure or grouped.",
+    "necSection": "230.71(A)",
+    "difficulty": 1,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null,
+    "reviewNote": "Later editions changed how these may be arranged. Check the 2017 wording."
+  },
+  {
+    "id": "L2-006",
+    "level": 2,
+    "concept": "service-disconnect",
+    "type": "lookup",
+    "question": "In which room may a service disconnect never be installed?",
+    "options": [
+      "A basement",
+      "A garage",
+      "A utility room",
+      "A bathroom"
+    ],
+    "answer": 3,
+    "hint": "Look in Article 230.",
+    "explanation": "Service disconnects are not allowed in bathrooms.",
+    "necSection": "230.70(A)(2)",
+    "difficulty": 1,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L2-007",
+    "level": 2,
+    "concept": "service-disconnect",
+    "type": "lookup",
+    "question": "A breaker is used as a service disconnect. How high may the center of its handle be above the floor, in its highest position?",
+    "options": [
+      "6 feet 7 inches",
+      "5 feet 6 inches",
+      "6 feet",
+      "7 feet 6 inches"
+    ],
+    "answer": 0,
+    "hint": "Look in Article 404.",
+    "explanation": "The center of the operating handle can be no more than 6 feet 7 inches above the floor or working platform.",
+    "necSection": "404.8(A)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L2-008",
+    "level": 2,
+    "concept": "service-load",
+    "type": "calculation",
+    "question": "With the optional dwelling calculation, the general loads add up to 30,000 volt-amps before demand factors. What is the general load after they are applied?",
+    "options": [
+      "12,000 volt-amps",
+      "18,000 volt-amps",
+      "30,000 volt-amps",
+      "20,000 volt-amps"
+    ],
+    "answer": 1,
+    "hint": "Look in Article 220.",
+    "explanation": "Count the first 10 kVA in full and the rest at 40%. Heating or air conditioning is added separately.",
+    "steps": [
+      "First 10,000 at 100% = 10,000",
+      "Remaining 20,000 × 0.40 = 8,000",
+      "Total: 18,000 VA"
+    ],
+    "necSection": "220.82(B)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L2-009",
+    "level": 2,
+    "concept": "service-load",
+    "type": "calculation",
+    "question": "With the standard calculation, a dwelling has 12,000 volt-amps of lighting, small-appliance and laundry load. What is it after demand factors?",
+    "options": [
+      "6,150 volt-amps",
+      "4,200 volt-amps",
+      "12,000 volt-amps",
+      "7,200 volt-amps"
+    ],
+    "answer": 0,
+    "hint": "Look in Article 220.",
+    "explanation": "The first 3,000 VA counts in full. From 3,001 to 120,000 VA counts at 35%.",
+    "steps": [
+      "First 3,000 at 100% = 3,000",
+      "Remaining 9,000 × 0.35 = 3,150",
+      "Total: 6,150 VA"
+    ],
+    "necSection": "Table 220.42",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L2-010",
+    "level": 2,
+    "concept": "fault-current",
+    "type": "lookup",
+    "question": "What must the interrupting rating of a service breaker be at least equal to?",
+    "options": [
+      "The fault current available at its line terminals",
+      "Its own handle rating",
+      "125% of the continuous load",
+      "The utility transformer rating in kVA"
+    ],
+    "answer": 0,
+    "hint": "Look in Article 110.",
+    "explanation": "A breaker must be able to safely open the highest fault current that can reach it. Otherwise it can burst when it trips.",
+    "necSection": "110.9",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L2-011",
+    "level": 2,
+    "concept": "fault-current",
+    "type": "lookup",
+    "question": "What must be marked in the field on service equipment at a store?",
+    "options": [
+      "The name of the installer and the permit number",
+      "The maximum available fault current and the date it was calculated",
+      "The size and length of the service conductors",
+      "The serving utility and the transformer impedance"
+    ],
+    "answer": 1,
+    "hint": "Look in Article 110.",
+    "explanation": "Service equipment in places other than dwellings must show the maximum available fault current and the calculation date. If changes raise the fault current, it must be updated.",
+    "necSection": "110.24(A)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L2-012",
+    "level": 2,
+    "concept": "electrode-system",
+    "type": "lookup",
+    "question": "How much of a ground rod must be in contact with the soil?",
+    "options": [
+      "6 feet",
+      "10 feet",
+      "4 feet",
+      "8 feet"
+    ],
+    "answer": 3,
+    "hint": "Look in Article 250.",
+    "explanation": "A rod must be driven so at least 8 feet of its length touches the soil. If rock is in the way, it can be angled or buried in a trench.",
+    "necSection": "250.53(G)",
+    "difficulty": 1,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L2-013",
+    "level": 2,
+    "concept": "electrode-system",
+    "type": "lookup",
+    "question": "A single ground rod does not need a second electrode if its resistance to earth is no more than what?",
+    "options": [
+      "5 ohms",
+      "50 ohms",
+      "100 ohms",
+      "25 ohms"
+    ],
+    "answer": 3,
+    "hint": "Look in Article 250.",
+    "explanation": "A lone rod, pipe or plate needs a supplemental electrode unless it measures 25 ohms or less.",
+    "necSection": "250.53(A)(2), Exception",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L2-014",
+    "level": 2,
+    "concept": "electrode-conductor",
+    "type": "lookup",
+    "question": "A service uses 3/0 AWG copper conductors. What is the minimum copper grounding electrode conductor to a metal water pipe electrode?",
+    "options": [
+      "6 AWG",
+      "2 AWG",
+      "4 AWG",
+      "8 AWG"
+    ],
+    "answer": 2,
+    "hint": "Look in Article 250.",
+    "explanation": "Size it from the largest ungrounded service conductor. For 2/0 or 3/0 copper, the table gives 4 AWG copper.",
+    "necSection": "Table 250.66",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L2-015",
+    "level": 2,
+    "concept": "electrode-conductor",
+    "type": "lookup",
+    "question": "A grounding electrode conductor goes only to ground rods. What is the largest copper size the code ever requires for that part?",
+    "options": [
+      "4 AWG",
+      "2 AWG",
+      "6 AWG",
+      "8 AWG"
+    ],
+    "answer": 2,
+    "hint": "Look in Article 250.",
+    "explanation": "A rod can only pass so much current into the soil, so the part that runs only to rods never has to be larger than 6 AWG copper.",
+    "necSection": "250.66(A)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L2-016",
+    "level": 2,
+    "concept": "service-bonding",
+    "type": "lookup",
+    "question": "A subpanel is in the same building as the service. How must its neutral bar and equipment grounding bar be arranged?",
+    "options": [
+      "Joined with a main bonding jumper",
+      "Joined only when the feeder is in metal conduit",
+      "Kept separate, with the neutral isolated from the enclosure",
+      "Joined only when the subpanel is over 100 amps"
+    ],
+    "answer": 2,
+    "hint": "Look in Article 250.",
+    "explanation": "Neutral and ground connect at the service. If they are joined again downstream, normal neutral current flows on metal parts and equipment grounds.",
+    "necSection": "250.142(B)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L2-017",
+    "level": 2,
+    "concept": "service-bonding",
+    "type": "lookup",
+    "question": "A service has one 500 kcmil copper conductor per phase. What is the minimum copper main bonding jumper?",
+    "options": [
+      "2 AWG",
+      "1/0 AWG",
+      "4 AWG",
+      "3/0 AWG"
+    ],
+    "answer": 1,
+    "hint": "Look in Article 250.",
+    "explanation": "For ungrounded copper conductors over 350 through 600 kcmil, the table gives 1/0 AWG copper.",
+    "necSection": "Table 250.102(C)(1)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L2-018",
+    "level": 2,
+    "concept": "transformers",
+    "type": "calculation",
+    "question": "What is the full-load primary current of a 75 kVA, three-phase transformer with a 480-volt primary, to the nearest amp?",
+    "options": [
+      "156 amps",
+      "208 amps",
+      "52 amps",
+      "90 amps"
+    ],
+    "answer": 3,
+    "hint": "This one is theory, not a code article. Three-phase current uses the square root of 3.",
+    "explanation": "Divide the volt-amps by the line voltage times 1.732.",
+    "steps": [
+      "75 × 1,000 = 75,000 VA",
+      "480 × 1.732 = 831.4",
+      "75,000 ÷ 831.4 = 90.2, or 90 amps"
+    ],
+    "necSection": "Theory: transformers",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L2-019",
+    "level": 2,
+    "concept": "transformers",
+    "type": "lookup",
+    "question": "A 480-volt transformer has overcurrent protection on the primary only. Its primary current is over 9 amps. What percentage is the basic limit for that device?",
+    "options": [
+      "125%",
+      "167%",
+      "250%",
+      "300%"
+    ],
+    "answer": 0,
+    "hint": "Look in Article 450.",
+    "explanation": "Primary-only protection is limited to 125% of the primary current. When that does not match a standard size, the next higher standard size is allowed.",
+    "necSection": "Table 450.3(B)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L2-020",
+    "level": 2,
+    "concept": "temporary-service",
+    "type": "lookup",
+    "question": "How long may temporary wiring for holiday decorative lighting stay up?",
+    "options": [
+      "30 days",
+      "90 days",
+      "60 days",
+      "180 days"
+    ],
+    "answer": 1,
+    "hint": "Look in Article 590.",
+    "explanation": "Temporary holiday lighting and similar uses are limited to 90 days.",
+    "necSection": "590.3(B)",
+    "difficulty": 1,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L2-021",
+    "level": 2,
+    "concept": "temporary-service",
+    "type": "lookup",
+    "question": "A crew plugs tools into 125-volt, 20-amp temporary receptacles at a construction site. What protection do those receptacles need?",
+    "options": [
+      "GFCI protection for people",
+      "AFCI protection only",
+      "Ground-fault protection of equipment only",
+      "None, if the cords have a ground pin"
+    ],
+    "answer": 0,
+    "hint": "Look in Article 590.",
+    "explanation": "Temporary 125-volt, 15-, 20- and 30-amp receptacles used by workers on construction sites need GFCI protection.",
+    "necSection": "590.6(A)(1)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  }
+]

@@ -1,37 +1,48 @@
 # Journeyman Prep
 
-Offline study app for the ICC G17 journeyman electrician exam, based on the 2017 NEC.
+An offline study app for the ICC G17 National Standard Journeyman Electrician exam, based on the 2017 NEC. Built for a friend who is getting ready to take it.
+
+![Home, a question, an answer and the exam](docs/screens.png)
+
+## What it does
+
+- **Short rounds.** 7 questions in 20 minutes, close to the pace of the real exam. A hint names the article to look in and costs a point.
+- **Picks what you need next.** Each round mixes new concepts, ones you missed (oldest first) and a review of something you already know. A concept is mastered after two clean rounds, and a miss takes that away.
+- **A real final.** 80 questions in ICC's published mix, as 4 hours straight or 12 blocks with breaks.
+- **Works offline.** It installs on a phone, keeps progress on the device and needs no account.
+- **Built-in checking.** Every question starts as a draft, labeled Unchecked. A person compares it with the code book, then approves, edits or rejects it in the app and exports the updated file.
+
+## How it is built
+
+React, TypeScript, Vite, Dexie (IndexedDB), Zod, a Workbox service worker and Cloudflare Workers static assets. There is no backend.
+
+- `src/round.ts` and `src/exam.ts` pick questions, score them and keep time. They are plain functions, tested without a browser.
+- `src/store.ts` is one reducer that holds the whole app state.
+- `src/bank/schema.ts` defines a question. The build stops if any question breaks it.
+- `src/theme.ts` holds every color and `src/strings.ts` every word. Tests check contrast (WCAG AA) and unused words.
+- Every calculation question is worked out again in `tests/calculations.test.ts` and compared with its marked answer.
+- Phone tests run in Chromium and WebKit: full rounds, the exam, review, backups, largest text size, 44px tap areas and offline use (Chromium).
+
+## Run it
 
     npm install
     npm run dev            # open the app
-    npm test               # question format, calculations, exam split
-    npm run test:phone     # taps through the app in phone-size Chrome and Safari (first: npx playwright install)
-    npm run build          # stops if any question file is not valid
-    npm run build:preview  # one HTML file, for a quick look on a phone
+    npm test               # logic, questions, contrast
+    npx playwright install # once, before the phone tests
+    npm run test:phone
+    npm run build
+    npm run deploy         # build and send to Cloudflare
 
 ## Questions
 
-One file per level in `src/questions`. The format is in `src/bank/schema.ts` and the concepts in `src/bank/levels.ts`.
+147 so far, 21 per level, one JSON file per level in `src/questions`. The goal is 70 per level.
 
-- `answer` is the position of the right option, 0 to 3.
-- `necSection` is a 2017 NEC section or table, or `Theory: ...` where no section applies.
-- `steps` holds the worked steps, required for calculations.
-- `reviewNote` (optional) tells the checker what to look at most closely.
-- Every new question is a `draft`. Only a person with the 2017 code book can mark it `verified`, with a name and date.
-- Every calculation needs a matching entry in `tests/calculations.test.ts`.
+They are original questions that paraphrase the code and cite the section. They were drafted with AI help. Rules that changed in the 2017 edition were compared with published summaries, but **nobody has checked these drafts against the code book itself yet**. Only a person with the 2017 NEC can mark one verified, with a name and date.
 
-## Interface
+To add checked questions: in the app, open Settings, then Review questions. Export, and replace the matching files in `src/questions`.
 
-Phone only for now. Colors live in `src/theme.ts`, words in `src/strings.ts`. Unit tests check contrast and unused words.
-Progress is kept in localStorage in this preview and moves to Dexie later.
+When a level reaches 70 usable questions, every fourth one is kept for the final.
 
-## Decisions
+## Notes
 
-- A round is 7 questions. Timer mode gives it 20 minutes; the real exam allows 3 minutes a question.
-- The round clock stops while an explanation is on screen, on pause, and when the app is left.
-- If time runs out, the round can still be finished and is marked as over time.
-- The final is 80 questions in 4 hours. Timer mode splits it into 12 blocks of 20 minutes, 8 with 7 questions and 4 with 6.
-- Final by level: 5, 9, 18, 21, 13, 5, 9.
-- The first round of any level is 7 untested concepts. The usual mix starts with the second round.
-- Approved questions work right away on the device where they were approved. Exporting updates everyone else.
-- The final may reuse practice questions until each level has 70. Then some are held back for the final.
+Independent study aid. Not affiliated with or endorsed by NFPA or ICC. Always follow the code adopted by your local authority.

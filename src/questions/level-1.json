@@ -1,48 +1,103 @@
 [
   {
-    "id": "L1-001", "level": 1, "concept": "ohms-law", "type": "theory",
+    "id": "L1-001",
+    "level": 1,
+    "concept": "ohms-law",
+    "type": "theory",
     "question": "A fixed resistor is fed from a steady voltage source. It is replaced with one that has twice the resistance. What happens to the current?",
-    "options": ["It doubles", "It drops to half", "It drops to one quarter", "It stays the same"],
+    "options": [
+      "It doubles",
+      "It drops to half",
+      "It drops to one quarter",
+      "It stays the same"
+    ],
     "answer": 1,
     "hint": "This one is theory, not a code article. Start from the formula that ties volts, amps and ohms together.",
     "explanation": "Current equals voltage divided by resistance. With the voltage unchanged, twice the resistance lets through half the current.",
     "necSection": "Theory: Ohm's law",
-    "difficulty": 1, "status": "draft", "verifiedBy": null, "verifiedDate": null
+    "difficulty": 1,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
   },
   {
-    "id": "L1-002", "level": 1, "concept": "series-parallel", "type": "calculation",
+    "id": "L1-002",
+    "level": 1,
+    "concept": "series-parallel",
+    "type": "calculation",
     "question": "Two 12-ohm resistors are connected in parallel. That pair is in series with a 6-ohm resistor, and the whole circuit is fed at 120 volts. What is the total current?",
-    "options": ["4 amps", "20 amps", "40 amps", "10 amps"],
+    "options": [
+      "4 amps",
+      "20 amps",
+      "40 amps",
+      "10 amps"
+    ],
     "answer": 3,
     "hint": "This one is theory, not a code article. Reduce the parallel pair to a single resistance first.",
     "explanation": "Combine the parallel pair, add the series resistor, then use Ohm's law on the total.",
-    "steps": ["Parallel pair: 12 ÷ 2 = 6 ohms", "Total: 6 + 6 = 12 ohms", "Current: 120 ÷ 12 = 10 amps"],
+    "steps": [
+      "Parallel pair: 12 ÷ 2 = 6 ohms",
+      "Total: 6 + 6 = 12 ohms",
+      "Current: 120 ÷ 12 = 10 amps"
+    ],
     "necSection": "Theory: series and parallel circuits",
-    "difficulty": 2, "status": "draft", "verifiedBy": null, "verifiedDate": null
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
   },
   {
-    "id": "L1-003", "level": 1, "concept": "three-phase", "type": "calculation",
+    "id": "L1-003",
+    "level": 1,
+    "concept": "three-phase",
+    "type": "calculation",
     "question": "A balanced 36 kVA load is supplied at 208 volts, three-phase. What is the line current, to the nearest amp?",
-    "options": ["100 amps", "173 amps", "58 amps", "43 amps"],
+    "options": [
+      "100 amps",
+      "173 amps",
+      "58 amps",
+      "43 amps"
+    ],
     "answer": 0,
     "hint": "This one is theory, not a code article. Three-phase current uses the square root of 3 along with the line voltage.",
     "explanation": "For a balanced three-phase load, divide the volt-amps by the line voltage times 1.732. Leaving out 1.732 gives the single-phase answer, 173 amps.",
-    "steps": ["Volt-amps: 36 × 1,000 = 36,000 VA", "Line voltage × 1.732: 208 × 1.732 = 360.3", "Current: 36,000 ÷ 360.3 = 99.9, or 100 amps"],
+    "steps": [
+      "Volt-amps: 36 × 1,000 = 36,000 VA",
+      "Line voltage × 1.732: 208 × 1.732 = 360.3",
+      "Current: 36,000 ÷ 360.3 = 99.9, or 100 amps"
+    ],
     "necSection": "Theory: three-phase power",
-    "difficulty": 2, "status": "draft", "verifiedBy": null, "verifiedDate": null
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
   },
   {
-    "id": "L1-004", "level": 1, "concept": "definitions", "type": "lookup",
+    "id": "L1-004",
+    "level": 1,
+    "concept": "definitions",
+    "type": "lookup",
     "question": "A store's lighting runs at its maximum current without a break. For how long must that current be expected to last before the code calls it a continuous load?",
-    "options": ["1 hour or more", "2 hours or more", "3 hours or more", "8 hours or more"],
+    "options": [
+      "1 hour or more",
+      "2 hours or more",
+      "3 hours or more",
+      "8 hours or more"
+    ],
     "answer": 2,
     "hint": "Look in Article 100.",
     "explanation": "A load is continuous when its maximum current is expected to last at least 3 hours. This matters later because conductors and breakers are sized up for continuous loads.",
     "necSection": "Article 100, Continuous Load",
-    "difficulty": 1, "status": "draft", "verifiedBy": null, "verifiedDate": null
+    "difficulty": 1,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
   },
   {
-    "id": "L1-005", "level": 1, "concept": "code-navigation", "type": "lookup",
+    "id": "L1-005",
+    "level": 1,
+    "concept": "code-navigation",
+    "type": "lookup",
     "question": "You are wiring a hospital. A rule in Article 517 changes a general wiring rule from Chapter 3. Which one do you follow?",
     "options": [
       "Chapter 3, because the general chapters always come first",
@@ -54,29 +109,380 @@
     "hint": "Look in Article 90.",
     "explanation": "Chapters 1 through 4 apply generally. Chapters 5, 6 and 7 cover special situations and can add to or change those general rules. Article 517 is in Chapter 5, so its rule wins where the two differ.",
     "necSection": "90.3",
-    "difficulty": 2, "status": "draft", "verifiedBy": null, "verifiedDate": null,
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null,
     "reviewNote": "Check how 90.3 words the relationship between Chapters 1 to 4 and Chapters 5 to 7 in the 2017 edition."
   },
   {
-    "id": "L1-006", "level": 1, "concept": "plan-reading", "type": "calculation",
+    "id": "L1-006",
+    "level": 1,
+    "concept": "plan-reading",
+    "type": "calculation",
     "question": "A floor plan is drawn at 1/4 inch = 1 foot. A straight conduit run measures 9 1/2 inches on the plan. How long is the actual run?",
-    "options": ["19 feet", "9 feet 6 inches", "76 feet", "38 feet"],
+    "options": [
+      "19 feet",
+      "9 feet 6 inches",
+      "76 feet",
+      "38 feet"
+    ],
     "answer": 3,
     "hint": "This one is plan reading, not a code article. Work out how many feet one inch on the plan stands for.",
     "explanation": "At this scale every inch on paper is 4 feet on site. An answer of 76 feet comes from reading the plan as 1/8 inch scale.",
-    "steps": ["Feet per plan inch: 1 ÷ 1/4 = 4 feet", "Run: 9.5 × 4 = 38 feet"],
+    "steps": [
+      "Feet per plan inch: 1 ÷ 1/4 = 4 feet",
+      "Run: 9.5 × 4 = 38 feet"
+    ],
     "necSection": "Theory: plan reading",
-    "difficulty": 1, "status": "draft", "verifiedBy": null, "verifiedDate": null
+    "difficulty": 1,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
   },
   {
-    "id": "L1-007", "level": 1, "concept": "installation-basics", "type": "lookup",
+    "id": "L1-007",
+    "level": 1,
+    "concept": "installation-basics",
+    "type": "lookup",
     "question": "A 480Y/277-volt panelboard will need servicing while energized. It faces a bare concrete wall. What is the minimum depth of clear working space in front of it?",
-    "options": ["3 feet", "3 feet 6 inches", "4 feet", "5 feet"],
+    "options": [
+      "3 feet",
+      "3 feet 6 inches",
+      "4 feet",
+      "5 feet"
+    ],
     "answer": 1,
     "hint": "Look in Article 110.",
     "explanation": "Use the voltage to ground, which is 277 volts, not 480. A concrete wall counts as grounded, so this is Condition 2. The table row covering 277 volts to ground calls for 3 1/2 feet under that condition.",
     "necSection": "Table 110.26(A)(1)",
-    "difficulty": 3, "status": "draft", "verifiedBy": null, "verifiedDate": null,
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null,
     "reviewNote": "Check the voltage row, the Condition 2 column, and that concrete is treated as grounded."
+  },
+  {
+    "id": "L1-008",
+    "level": 1,
+    "concept": "ohms-law",
+    "type": "calculation",
+    "question": "A 240-volt heating element draws 12.5 amps. What is its resistance?",
+    "options": [
+      "30 ohms",
+      "3,000 ohms",
+      "19.2 ohms",
+      "0.052 ohms"
+    ],
+    "answer": 2,
+    "hint": "This one is theory, not a code article. Rearrange the volts, amps and ohms formula.",
+    "explanation": "Resistance is voltage divided by current. Multiplying them instead gives watts, which is where 3,000 comes from.",
+    "steps": [
+      "240 ÷ 12.5 = 19.2 ohms"
+    ],
+    "necSection": "Theory: Ohm's law",
+    "difficulty": 1,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L1-009",
+    "level": 1,
+    "concept": "power-energy",
+    "type": "calculation",
+    "question": "How much current does a 1,500-watt, 120-volt portable heater draw?",
+    "options": [
+      "8 amps",
+      "15 amps",
+      "12.5 amps",
+      "18 amps"
+    ],
+    "answer": 2,
+    "hint": "This one is theory, not a code article. Watts, volts and amps are tied together by one formula.",
+    "explanation": "For a resistive load, current is power divided by voltage.",
+    "steps": [
+      "1,500 ÷ 120 = 12.5 amps"
+    ],
+    "necSection": "Theory: power",
+    "difficulty": 1,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L1-010",
+    "level": 1,
+    "concept": "power-energy",
+    "type": "calculation",
+    "question": "A 4.5-kilowatt water heater runs 3 hours a day for 30 days. Power costs $0.12 per kilowatt-hour. What does it cost to run?",
+    "options": [
+      "$16.20",
+      "$48.60",
+      "$1.62",
+      "$145.80"
+    ],
+    "answer": 1,
+    "hint": "This one is theory, not a code article. Find the total kilowatt-hours first.",
+    "explanation": "Energy is power multiplied by time. Multiply the energy by the rate to get the cost.",
+    "steps": [
+      "Hours: 3 × 30 = 90",
+      "Energy: 4.5 × 90 = 405 kWh",
+      "Cost: 405 × $0.12 = $48.60"
+    ],
+    "necSection": "Theory: energy",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L1-011",
+    "level": 1,
+    "concept": "series-parallel",
+    "type": "theory",
+    "question": "Two equal resistors are in series across 240 volts. One of them burns open. What is the current in the circuit?",
+    "options": [
+      "Half of what it was",
+      "Twice what it was",
+      "The same as before",
+      "Zero"
+    ],
+    "answer": 3,
+    "hint": "This one is theory, not a code article. Think about how many paths the current has.",
+    "explanation": "A series circuit has only one path. Once it opens anywhere, no current flows.",
+    "necSection": "Theory: series circuits",
+    "difficulty": 1,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L1-012",
+    "level": 1,
+    "concept": "three-phase",
+    "type": "calculation",
+    "question": "A single-phase motor draws 10 amps at 240 volts, and a wattmeter reads 1,920 watts. What is the power factor?",
+    "options": [
+      "80%",
+      "125%",
+      "20%",
+      "92%"
+    ],
+    "answer": 0,
+    "hint": "This one is theory, not a code article. Compare true power with apparent power.",
+    "explanation": "Power factor is true power (watts) divided by apparent power (volt-amps). It can never be more than 100%.",
+    "steps": [
+      "Apparent power: 240 × 10 = 2,400 VA",
+      "Power factor: 1,920 ÷ 2,400 = 0.80, or 80%"
+    ],
+    "necSection": "Theory: power factor",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L1-013",
+    "level": 1,
+    "concept": "load-basics",
+    "type": "calculation",
+    "question": "What general lighting load must be figured for a 2,000 square foot house?",
+    "options": [
+      "4,000 volt-amps",
+      "6,000 volt-amps",
+      "7,000 volt-amps",
+      "2,000 volt-amps"
+    ],
+    "answer": 1,
+    "hint": "Look in Article 220.",
+    "explanation": "Dwellings are figured at 3 volt-amps for each square foot. That amount already includes the ordinary receptacles.",
+    "steps": [
+      "2,000 × 3 = 6,000 VA"
+    ],
+    "necSection": "Table 220.12",
+    "difficulty": 1,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L1-014",
+    "level": 1,
+    "concept": "load-basics",
+    "type": "calculation",
+    "question": "A branch circuit supplies 16 amps of continuous load and nothing else. What is the smallest standard breaker allowed, if it is not a 100%-rated type?",
+    "options": [
+      "20 amps",
+      "15 amps",
+      "25 amps",
+      "30 amps"
+    ],
+    "answer": 0,
+    "hint": "Look in Article 210.",
+    "explanation": "The breaker must be at least 125% of the continuous load.",
+    "steps": [
+      "16 × 1.25 = 20 amps",
+      "20 amps is a standard size"
+    ],
+    "necSection": "210.20(A)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L1-015",
+    "level": 1,
+    "concept": "voltage-drop",
+    "type": "calculation",
+    "question": "A 240-volt, single-phase load draws 20 amps at the end of a 100-foot run of 10 AWG copper. Use K = 12.9 and 10,380 circular mils. What is the voltage drop, to the nearest tenth?",
+    "options": [
+      "5.0 volts",
+      "2.5 volts",
+      "4.3 volts",
+      "10.0 volts"
+    ],
+    "answer": 0,
+    "hint": "This one is theory, not a code article. Current travels out and back, so the length counts twice.",
+    "explanation": "Voltage drop for single-phase is 2 × K × amps × one-way feet ÷ circular mils. Forgetting the 2 gives half the answer.",
+    "steps": [
+      "Top: 2 × 12.9 × 20 × 100 = 51,600",
+      "51,600 ÷ 10,380 = 4.97, or 5.0 volts"
+    ],
+    "necSection": "Theory: voltage drop",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L1-016",
+    "level": 1,
+    "concept": "voltage-drop",
+    "type": "calculation",
+    "question": "An informational note recommends a limit on voltage drop for branch circuits. At 120 volts, how many volts is that limit?",
+    "options": [
+      "6 volts",
+      "3.6 volts",
+      "2.4 volts",
+      "12 volts"
+    ],
+    "answer": 1,
+    "hint": "Look in Article 210. It is in a note, not a rule.",
+    "explanation": "The recommended limit is 3% on the branch circuit, with 5% for the feeder and branch circuit together. It is advice, not a requirement.",
+    "steps": [
+      "120 × 0.03 = 3.6 volts"
+    ],
+    "necSection": "210.19(A), Informational Notes",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L1-017",
+    "level": 1,
+    "concept": "definitions",
+    "type": "lookup",
+    "question": "A disconnect sits above a ceiling and can only be reached by setting up a portable ladder. How does the code describe it?",
+    "options": [
+      "It is readily accessible",
+      "It is guarded",
+      "It is isolated from its source",
+      "It is not readily accessible"
+    ],
+    "answer": 3,
+    "hint": "Look in Article 100.",
+    "explanation": "Readily accessible means a person can get to it quickly without climbing over things or bringing a portable ladder.",
+    "necSection": "Article 100, Accessible, Readily",
+    "difficulty": 1,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L1-018",
+    "level": 1,
+    "concept": "plan-reading",
+    "type": "theory",
+    "question": "On an electrical plan, what does an arrow at the end of a circuit line usually show?",
+    "options": [
+      "A wire that goes up to the next floor",
+      "A circuit that is being removed",
+      "The direction of the voltage drop",
+      "A home run to the panelboard"
+    ],
+    "answer": 3,
+    "hint": "This one is plan reading, not a code article. Think about where every branch circuit starts.",
+    "explanation": "The arrow is a home run: from that point the circuit goes back to the panelboard, usually with the circuit number written beside it.",
+    "necSection": "Theory: plan reading",
+    "difficulty": 1,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L1-019",
+    "level": 1,
+    "concept": "code-navigation",
+    "type": "lookup",
+    "question": "What is the status of an Informational Note in the code?",
+    "options": [
+      "It is mandatory, like the rule above it",
+      "It is mandatory only in dwellings",
+      "It explains but cannot be enforced",
+      "It overrides the rule it follows"
+    ],
+    "answer": 2,
+    "hint": "Look in Article 90.",
+    "explanation": "Informational Notes give background or point to other standards. They are not enforceable as requirements.",
+    "necSection": "90.5(C)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L1-020",
+    "level": 1,
+    "concept": "installation-basics",
+    "type": "lookup",
+    "question": "A 120/240-volt panelboard is 20 inches wide. How wide must its working space be?",
+    "options": [
+      "20 inches",
+      "24 inches",
+      "30 inches",
+      "36 inches"
+    ],
+    "answer": 2,
+    "hint": "Look in Article 110.",
+    "explanation": "The working space must be at least 30 inches wide or the width of the equipment, whichever is greater.",
+    "necSection": "110.26(A)(2)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L1-021",
+    "level": 1,
+    "concept": "installation-basics",
+    "type": "lookup",
+    "question": "A 60-amp circuit ends at terminals with no temperature marking. Which ampacity column normally applies to its conductors?",
+    "options": [
+      "75°C",
+      "90°C",
+      "60°C",
+      "105°C"
+    ],
+    "answer": 2,
+    "hint": "Look in Article 110.",
+    "explanation": "For circuits of 100 amps or less, unmarked terminals are treated as 60°C. Wire with a higher rating can be used, but its ampacity is read from that lower column.",
+    "necSection": "110.14(C)(1)(a)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
   }
 ]

@@ -1,27 +1,54 @@
-import { type ReactNode, useEffect, useLayoutEffect, useReducer, useRef, useState } from 'react'
+import { type ReactNode, Suspense, lazy, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState } from 'react'
 import { BANK } from './bank'
-import { Exam } from './screens/Exam'
+import { save, today } from './db'
+import { isLastBlock } from './exam'
+import { startOffline } from './pwa'
+import { applyReview, playable } from './review'
+import { clock } from './round'
+import { ExamHome, ExamResultScreen, ExamRunScreen } from './screens/Exam'
 import { Progress } from './screens/Progress'
 import { ResultScreen, RoundScreen } from './screens/Round'
 import { Settings } from './screens/Settings'
 import { Home, timerText } from './screens/Study'
-import { Ctx, type Tab, load, reduce, save } from './store'
+import { Ctx, type State, type Tab, type Toast, reduce } from './store'
 import { T } from './strings'
 import { applyTheme } from './theme'
-import { Icon, Sheet } from './ui'
+import { Icon } from './ui'
+
+const Review = lazy(() => import('./screens/Review'))
 
 const TABS: [Tab, string][] = [['study', T.tabStudy], ['progress', T.tabProgress], ['exam', T.tabExam]]
 
-export function App() {
-  const [s, act] = useReducer(reduce, new Set(BANK.map((q) => q.id)), load)
+export function App({ initial }: { initial: State }) {
+  const [s, act] = useReducer(reduce, initial)
   const [settings, setSettings] = useState(false)
-  const [soon, setSoon] = useState<[string, string] | null>(null)
-  const [toast, setToast] = useState<{ text: string; undo?: () => void } | null>(null)
+  const [review, setReview] = useState<{ id: string | null } | null>(null)
+  const [toast, setToast] = useState<Toast | null>(null)
+  const [now, setNow] = useState(Date.now)
+  const byId = useMemo(() => new Map(BANK.map((q) => [q.id, applyReview(q, s.reviews[q.id])])), [s.reviews])
+  const bank = useMemo(() => playable(BANK, s.reviews, s.settings.drafts), [s.reviews, s.settings.drafts])
   const bar = useBarHeight()
   const r = s.round
+  const e = s.exam
   const ticking = !!r && !r.paused && !r.checked && s.view === 'round'
+  const finishExam = () => act({ do: 'examFinish', now: Date.now(), date: today(), answers: new Map([...byId].map(([id, q]) => [id, q.answer])) })
 
-  useEffect(() => save(s), [s])
+  useEffect(() => void save(s), [s])
+
+  useEffect(() => startOffline((update) => setToast({ text: T.updateReady, label: T.updateNow, run: update, stay: true })), [])
+
+  // The exam uses the real clock, so it keeps counting while the app is closed.
+  useEffect(() => {
+    if (!e) return
+    setNow(Date.now())
+    const id = setInterval(() => setNow(Date.now()), 500)
+    return () => clearInterval(id)
+  }, [!e])
+  useEffect(() => {
+    if (!e || e.breakUntil !== null || now < e.endsAt) return
+    if (isLastBlock(e)) finishExam()
+    else act({ do: 'examEndBlock', now: e.endsAt })
+  }, [e, now])
 
   useLayoutEffect(() => {
     const root = document.documentElement
@@ -52,39 +79,46 @@ export function App() {
   }, [])
 
   useEffect(() => {
-    if (!toast) return
+    if (!toast || toast.stay) return
     const id = setTimeout(() => setToast(null), 6000)
     return () => clearTimeout(id)
   }, [toast])
 
   return (
-    <Ctx.Provider value={{ s, act, toast: (text, undo) => setToast({ text, undo }), soon: (title, text) => setSoon([title, text]) }}>
+    <Ctx.Provider value={{ s, act, bank, byId, toast: setToast, openReview: (id) => { act({ do: 'pause' }); setReview({ id }) } }}>
       <div className="app">
         <Pane name="study" on={s.tab === 'study' && s.view === 'home'} title={T.appName} onSettings={() => setSettings(true)}><Home /></Pane>
         {s.tab === 'study' && s.view === 'round' && r && <RoundScreen />}
         {s.tab === 'study' && s.view === 'result' && s.result && <ResultScreen result={s.result} />}
         <Pane name="progress" on={s.tab === 'progress'} title={T.tabProgress} onSettings={() => setSettings(true)}><Progress /></Pane>
-        <Pane name="exam" on={s.tab === 'exam'} title={T.tabExam} onSettings={() => setSettings(true)}><Exam /></Pane>
+        <Pane name="exam" on={s.tab === 'exam' && !e && !s.examShown} title={T.tabExam} onSettings={() => setSettings(true)}><ExamHome /></Pane>
+        {s.tab === 'exam' && e && <ExamRunScreen exam={e} now={now} onFinish={finishExam} />}
+        {s.tab === 'exam' && !e && s.examShown && <ExamResultScreen result={s.examShown} />}
+        {review && <Suspense><Review startId={review.id} onClose={() => setReview(null)} /></Suspense>}
         <div className="bar" ref={bar}>
-          {r && s.tab !== 'study' && (
+          {e && s.tab !== 'exam' && (
+            <button className="mini" onClick={() => act({ do: 'tab', tab: 'exam' })}>
+              <span className="grow">{T.examRunning}<small>{T.timeLeft(clock((e.breakUntil ?? e.endsAt) - now))}</small></span><b>{T.resume}</b>
+            </button>
+          )}
+          {r && !e && s.tab !== 'study' && (
             <button className="mini" onClick={() => act({ do: 'resume' })}>
               <span className="grow">{T.questionOf(r.index + 1, r.ids.length)}<small>{timerText(r.elapsedMs, s.settings.timer)}</small></span><b>{T.resume}</b>
             </button>
           )}
           <nav>
             {TABS.map(([tab, name]) => (
-              <button key={tab} aria-current={s.tab === tab ? 'page' : undefined} onClick={() => act(tab === s.tab && tab === 'study' ? { do: 'home' } : { do: 'tab', tab })}>
+              <button key={tab} aria-current={s.tab === tab ? 'page' : undefined} onClick={() => { setReview(null); act(tab === s.tab && tab === 'study' ? { do: 'home' } : { do: 'tab', tab }) }}>
                 <span><Icon name={tab} filled={s.tab === tab} /></span>{name}
               </button>
             ))}
           </nav>
         </div>
         <div className="toast-area" role="status">
-          {toast && <div className="toast"><span className="grow">{toast.text}</span>{toast.undo && <button onClick={() => { toast.undo?.(); setToast(null) }}>{T.undo}</button>}</div>}
+          {toast && <div className="toast"><span className="grow">{toast.text}</span>{toast.run && <button onClick={() => { toast.run?.(); setToast(null) }}>{toast.label}</button>}</div>}
         </div>
       </div>
       {settings && <Settings onClose={() => setSettings(false)} />}
-      {soon && <Sheet title={soon[0]} onClose={() => setSoon(null)}><p>{soon[1]}</p><p className="meta">{T.comingSoon}</p></Sheet>}
     </Ctx.Provider>
   )
 }

@@ -1,1 +1,469 @@
-[]
+[
+  {
+    "id": "L3-001",
+    "level": 3,
+    "concept": "feeder-load",
+    "type": "calculation",
+    "question": "A feeder supplies 80 amps of continuous load and 100 amps of noncontinuous load. What is the minimum standard rating for its overcurrent device, if it is not 100%-rated?",
+    "options": [
+      "175 amps",
+      "180 amps",
+      "225 amps",
+      "200 amps"
+    ],
+    "answer": 3,
+    "hint": "Look in Article 215.",
+    "explanation": "Take 125% of the continuous load and add the noncontinuous load.",
+    "steps": [
+      "80 × 1.25 = 100 amps",
+      "100 + 100 = 200 amps"
+    ],
+    "necSection": "215.3",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L3-002",
+    "level": 3,
+    "concept": "feeder-load",
+    "type": "calculation",
+    "question": "A house has one electric dryer with a 4,500-watt nameplate. What load must be used for it in the feeder calculation?",
+    "options": [
+      "5,000 volt-amps",
+      "4,500 volt-amps",
+      "5,625 volt-amps",
+      "3,375 volt-amps"
+    ],
+    "answer": 0,
+    "hint": "Look in Article 220.",
+    "explanation": "Use 5,000 watts (volt-amps) or the nameplate, whichever is larger.",
+    "steps": [
+      "The larger of 5,000 and 4,500 is 5,000 VA"
+    ],
+    "necSection": "220.54",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L3-003",
+    "level": 3,
+    "concept": "branch-load",
+    "type": "calculation",
+    "question": "A house has the minimum two small-appliance circuits and one laundry circuit. What total load is figured for these three circuits before demand factors?",
+    "options": [
+      "3,000 volt-amps",
+      "4,500 volt-amps",
+      "5,400 volt-amps",
+      "7,200 volt-amps"
+    ],
+    "answer": 1,
+    "hint": "Look in Article 220.",
+    "explanation": "Each small-appliance circuit and the laundry circuit is figured at 1,500 VA.",
+    "steps": [
+      "3 × 1,500 = 4,500 VA"
+    ],
+    "necSection": "220.52",
+    "difficulty": 1,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L3-004",
+    "level": 3,
+    "concept": "branch-load",
+    "type": "calculation",
+    "question": "What is the demand load for one household electric range rated 16 kilowatts?",
+    "options": [
+      "9.6 kilowatts",
+      "8 kilowatts",
+      "16 kilowatts",
+      "12.8 kilowatts"
+    ],
+    "answer": 0,
+    "hint": "Look in Article 220.",
+    "explanation": "One range up to 12 kW counts as 8 kW. Add 5% for each kilowatt over 12.",
+    "steps": [
+      "16 − 12 = 4 kW over",
+      "4 × 5% = 20% more",
+      "8 × 1.20 = 9.6 kW"
+    ],
+    "necSection": "Table 220.55, Note 1",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L3-005",
+    "level": 3,
+    "concept": "branch-ratings",
+    "type": "lookup",
+    "question": "An individual 20-amp branch circuit has one single receptacle on it. What rating must the receptacle have?",
+    "options": [
+      "At least 20 amps",
+      "At least 15 amps",
+      "Exactly 25 amps",
+      "At least 30 amps"
+    ],
+    "answer": 0,
+    "hint": "Look in Article 210.",
+    "explanation": "A single receptacle on an individual circuit must be rated no less than the circuit. A 15-amp type is allowed only where a 20-amp circuit has two or more receptacles, and a duplex counts as two.",
+    "necSection": "210.21(B)(1)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L3-006",
+    "level": 3,
+    "concept": "branch-ratings",
+    "type": "calculation",
+    "question": "A 20-amp circuit supplies several receptacles. What is the most that one cord-and-plug appliance on it may draw, if the appliance is not fastened in place?",
+    "options": [
+      "20 amps",
+      "16 amps",
+      "10 amps",
+      "15 amps"
+    ],
+    "answer": 1,
+    "hint": "Look in Article 210.",
+    "explanation": "One cord-and-plug appliance that is not fastened in place may use no more than 80% of a 15- or 20-amp circuit.",
+    "steps": [
+      "20 × 0.80 = 16 amps"
+    ],
+    "necSection": "210.23(A)(1)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L3-007",
+    "level": 3,
+    "concept": "required-outlets",
+    "type": "lookup",
+    "question": "In a living room, no point along the floor line of a wall may be farther than how many feet from a receptacle?",
+    "options": [
+      "4 feet",
+      "8 feet",
+      "12 feet",
+      "6 feet"
+    ],
+    "answer": 3,
+    "hint": "Look in Article 210.",
+    "explanation": "Every point must be within 6 feet of an outlet. That is why receptacles on a long wall can be up to 12 feet apart.",
+    "necSection": "210.52(A)(1)",
+    "difficulty": 1,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L3-008",
+    "level": 3,
+    "concept": "required-outlets",
+    "type": "lookup",
+    "question": "Along a kitchen countertop wall, no point may be more than what distance from a receptacle?",
+    "options": [
+      "12 inches",
+      "36 inches",
+      "48 inches",
+      "24 inches"
+    ],
+    "answer": 3,
+    "hint": "Look in Article 210.",
+    "explanation": "Every point on the wall line of the counter must be within 24 inches of a receptacle, so they can be up to 48 inches apart.",
+    "necSection": "210.52(C)(1)",
+    "difficulty": 1,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L3-009",
+    "level": 3,
+    "concept": "required-outlets",
+    "type": "lookup",
+    "question": "What is the minimum number of 20-amp small-appliance branch circuits in a house?",
+    "options": [
+      "One",
+      "Three",
+      "Two",
+      "Four"
+    ],
+    "answer": 2,
+    "hint": "Look in Article 210.",
+    "explanation": "The kitchen, dining and similar areas need at least two 20-amp small-appliance circuits.",
+    "necSection": "210.11(C)(1)",
+    "difficulty": 1,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L3-010",
+    "level": 3,
+    "concept": "gfci",
+    "type": "lookup",
+    "question": "In a house, a 125-volt, 20-amp receptacle needs GFCI protection when it is within what distance of the top inside edge of a sink bowl?",
+    "options": [
+      "3 feet",
+      "4 feet",
+      "6 feet",
+      "10 feet"
+    ],
+    "answer": 2,
+    "hint": "Look in Article 210.",
+    "explanation": "Receptacles within 6 feet of the top inside edge of a sink bowl need GFCI protection.",
+    "necSection": "210.8(A)(7)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L3-011",
+    "level": 3,
+    "concept": "gfci",
+    "type": "lookup",
+    "question": "A restaurant kitchen has a 208-volt, single-phase, 50-amp receptacle, with 120 volts to ground. Under the 2017 edition, does it need GFCI protection?",
+    "options": [
+      "No, because only 125-volt receptacles need it",
+      "No, because only 15- and 20-amp receptacles need it",
+      "Yes, because it is 150 volts or less to ground and 50 amps or less",
+      "Yes, but only if it is within 6 feet of a sink"
+    ],
+    "answer": 2,
+    "hint": "Look in Article 210.",
+    "explanation": "The 2017 edition widened the rule outside dwellings. It covers single-phase receptacles up to 150 volts to ground and 50 amps in the listed locations, and commercial kitchens are on the list.",
+    "necSection": "210.8(B)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null,
+    "reviewNote": "This rule was new in 2017 and changed again later. Check the ratings."
+  },
+  {
+    "id": "L3-012",
+    "level": 3,
+    "concept": "afci",
+    "type": "lookup",
+    "question": "In a new house, which area is not on the list that needs AFCI protection for its 120-volt, 20-amp outlets?",
+    "options": [
+      "Bedroom",
+      "Garage",
+      "Hallway",
+      "Laundry area"
+    ],
+    "answer": 1,
+    "hint": "Look in Article 210.",
+    "explanation": "The list covers living and sleeping spaces along with kitchens, hallways, closets and laundry areas. Garages and bathrooms are not on it.",
+    "necSection": "210.12(A)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L3-013",
+    "level": 3,
+    "concept": "afci",
+    "type": "lookup",
+    "question": "Which of these also needs AFCI protection on its 120-volt, 15- and 20-amp branch circuits under the 2017 edition?",
+    "options": [
+      "Retail sales floors",
+      "Office meeting rooms",
+      "Warehouse aisles",
+      "Hotel guest rooms"
+    ],
+    "answer": 3,
+    "hint": "Look in Article 210.",
+    "explanation": "The 2017 edition added guest rooms and guest suites of hotels and motels.",
+    "necSection": "210.12(C)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null,
+    "reviewNote": "New in the 2017 edition. Check the section letter."
+  },
+  {
+    "id": "L3-014",
+    "level": 3,
+    "concept": "ampacity",
+    "type": "lookup",
+    "question": "Using the 75°C column, what is the smallest copper conductor with an ampacity of at least 200 amps? Assume no more than three current-carrying conductors and no correction factors.",
+    "options": [
+      "3/0 AWG",
+      "2/0 AWG",
+      "4/0 AWG",
+      "1/0 AWG"
+    ],
+    "answer": 0,
+    "hint": "Look in Article 310.",
+    "explanation": "In the 75°C copper column, 3/0 AWG is good for 200 amps. 2/0 AWG stops at 175.",
+    "necSection": "Table 310.15(B)(16)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L3-015",
+    "level": 3,
+    "concept": "ampacity",
+    "type": "lookup",
+    "question": "What is the ampacity of 6 AWG copper in the 75°C column?",
+    "options": [
+      "55 amps",
+      "65 amps",
+      "75 amps",
+      "50 amps"
+    ],
+    "answer": 1,
+    "hint": "Look in Article 310.",
+    "explanation": "6 AWG copper is 55 amps at 60°C, 65 at 75°C and 75 at 90°C.",
+    "necSection": "Table 310.15(B)(16)",
+    "difficulty": 1,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L3-016",
+    "level": 3,
+    "concept": "ampacity-adjustment",
+    "type": "calculation",
+    "question": "Eight current-carrying 10 AWG copper THHN conductors share one conduit. The 90°C ampacity is 40 amps each. What is the adjusted ampacity?",
+    "options": [
+      "28 amps",
+      "32 amps",
+      "20 amps",
+      "40 amps"
+    ],
+    "answer": 0,
+    "hint": "Look in Article 310.",
+    "explanation": "Seven to nine current-carrying conductors are reduced to 70%. The overcurrent device and terminals may limit the circuit further.",
+    "steps": [
+      "40 × 0.70 = 28 amps"
+    ],
+    "necSection": "Table 310.15(B)(3)(a)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L3-017",
+    "level": 3,
+    "concept": "ampacity-adjustment",
+    "type": "calculation",
+    "question": "An 8 AWG copper THHN conductor has a 90°C ampacity of 55 amps. It runs through a space at 110°F, where the 90°C correction factor is 0.87. What is the corrected ampacity, to the nearest tenth?",
+    "options": [
+      "47.9 amps",
+      "63.2 amps",
+      "41.3 amps",
+      "55.0 amps"
+    ],
+    "answer": 0,
+    "hint": "Look in Article 310.",
+    "explanation": "Multiply the 90°C ampacity by the ambient correction factor.",
+    "steps": [
+      "55 × 0.87 = 47.85, or 47.9 amps"
+    ],
+    "necSection": "Table 310.15(B)(2)(a)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L3-018",
+    "level": 3,
+    "concept": "overcurrent",
+    "type": "lookup",
+    "question": "With a few listed exceptions, what is the largest overcurrent device allowed for 10 AWG copper?",
+    "options": [
+      "20 amps",
+      "30 amps",
+      "25 amps",
+      "40 amps"
+    ],
+    "answer": 1,
+    "hint": "Look in Article 240.",
+    "explanation": "Small conductors have fixed limits: 15 amps for 14 AWG copper, 20 for 12 AWG and 30 for 10 AWG.",
+    "necSection": "240.4(D)(7)",
+    "difficulty": 1,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L3-019",
+    "level": 3,
+    "concept": "overcurrent",
+    "type": "lookup",
+    "question": "A feeder conductor has an ampacity of 130 amps. It does not supply a multi-outlet receptacle circuit. What is the largest standard breaker that may protect it?",
+    "options": [
+      "125 amps",
+      "130 amps",
+      "175 amps",
+      "150 amps"
+    ],
+    "answer": 3,
+    "hint": "Look in Article 240.",
+    "explanation": "When the ampacity falls between standard sizes, the next larger standard size is allowed up to 800 amps. After 125 comes 150.",
+    "necSection": "240.4(B) and Table 240.6(A)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L3-020",
+    "level": 3,
+    "concept": "equipment-grounding",
+    "type": "lookup",
+    "question": "What is the minimum copper equipment grounding conductor for a 200-amp circuit?",
+    "options": [
+      "8 AWG",
+      "4 AWG",
+      "10 AWG",
+      "6 AWG"
+    ],
+    "answer": 3,
+    "hint": "Look in Article 250.",
+    "explanation": "Size it by the rating of the overcurrent device ahead of the equipment. For 200 amps, the table gives 6 AWG copper.",
+    "necSection": "Table 250.122",
+    "difficulty": 1,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L3-021",
+    "level": 3,
+    "concept": "equipment-grounding",
+    "type": "lookup",
+    "question": "The hot conductors of a circuit are made larger to reduce voltage drop. What must happen to a wire-type equipment grounding conductor?",
+    "options": [
+      "It stays the size in the table",
+      "It must match the hot conductors in every case",
+      "It must grow by the same proportion, based on circular mils",
+      "It may be made one size smaller"
+    ],
+    "answer": 2,
+    "hint": "Look in Article 250.",
+    "explanation": "If the ungrounded conductors are increased above the minimum that has enough ampacity, the equipment ground must be increased in proportion.",
+    "necSection": "250.122(B)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  }
+]

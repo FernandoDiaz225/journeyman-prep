@@ -139,3 +139,29 @@ dialog::backdrop { background: var(--scrim, #000000a0); }
 .toast { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 4px 0 16px; border-radius: 12px; background: var(--hero); color: var(--onHero); border: 1px solid var(--line); }
 .toast button { min-height: 44px; padding: 0 14px; color: var(--accent); font-weight: 600; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+.hero .under { margin: 12px 0 0; }
+.hero .main:disabled { background: transparent; color: var(--heroDim); border: 2px solid var(--line); }
+.gap { margin-top: 12px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.actions .main + .pair { margin-top: 10px; }
+.second { min-height: 52px; padding: 10px; border: 2px solid var(--line); border-radius: 12px; text-align: center; font-weight: 600; }
+.second:disabled { color: var(--dim); border-color: var(--raised); }
+.link { min-height: 44px; min-width: 44px; padding: 0 10px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.numbers { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 8px; margin-bottom: 16px; }
+.numbers button { min-height: 52px; border: 2px solid var(--line); border-radius: 10px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 2px; }
+.numbers .icon { width: 14px; height: 14px; }
+.numbers .done { background: var(--accent); color: var(--onAccent); border-color: var(--accent); }
+.numbers [aria-current] { outline: 3px solid var(--ink); outline-offset: 1px; }
+.mix .meter { grid-column: 1 / -1; margin: 2px 0; }
+.mix .meter i { height: 100%; border: 0; border-radius: 0; }
+.steps { list-style: decimal; padding-inline-start: 24px; margin-bottom: 12px; display: grid; gap: 6px; }
+details { border-top: 1px solid var(--line); }
+summary { padding: 14px 0; font-weight: 600; line-height: 1.35; cursor: pointer; }
+.over { z-index: 1; }
+ul.options li { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border: 2px solid var(--line); border-radius: 12px; font-weight: 600; }
+.field { display: block; margin: 14px 0; font-weight: 600; }
+.field input:not([type='radio']), .field textarea { display: block; width: 100%; min-height: 48px; margin-top: 4px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font: inherit; font-weight: 400; font-size: max(1rem, 16px); }
+.radio { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 400; }
+.radio input { width: 22px; height: 22px; accent-color: var(--accent); }
+.error { color: var(--warn); font-weight: 600; }

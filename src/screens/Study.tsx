@@ -1,13 +1,20 @@
 import { useState } from 'react'
-import { BANK } from '../bank'
 import { LEVELS, type Level } from '../bank/levels'
-import { ROUND_MINUTES, examQuestionsPerLevel } from '../exam'
-import { clock, newRound } from '../round'
+import { ROUND_MINUTES, examQuestionsPerLevel, heldBack } from '../exam'
+import { clock, isReady, newRound } from '../round'
 import { isOpen, useApp } from '../store'
 import { T } from '../strings'
 import { Breakers, Icon, Sheet } from '../ui'
 
-export const hasQuestions = (level: number) => BANK.some((q) => q.level === level)
+/** The questions rounds may use, and a way to start one. */
+export function useRounds() {
+  const app = useApp()
+  const { bank, s, act } = app
+  const held = heldBack(bank)
+  const roundBank = bank.filter((q) => !held.has(q.id))
+  const open = LEVELS.map((l) => l.number).filter((n) => isOpen(s, n))
+  return { ...app, roundBank, start: (level: number) => act({ do: 'start', round: newRound(roundBank, level, open, s) }) }
+}
 
 export function timerText(ms: number, timer: boolean) {
   if (!timer) return T.timeSpent(clock(ms))
@@ -16,13 +23,15 @@ export function timerText(ms: number, timer: boolean) {
 }
 
 export function Home() {
-  const { s, act, toast } = useApp()
+  const { s, act, toast, bank, roundBank, start } = useRounds()
   const [shown, setShown] = useState<Level | null>(null)
+  const hasQuestions = (level: number) => isReady(roundBank, level)
   const r = s.round
   const counts = examQuestionsPerLevel()
   // The furthest open level that has questions.
   const upNext = LEVELS.findLast((l) => isOpen(s, l.number) && hasQuestions(l.number)) ?? LEVELS[0]!
-  const start = (level: number) => act({ do: 'start', round: newRound(BANK, level) })
+  const canStart = hasQuestions(upNext.number)
+  const checked = bank.filter((q) => q.status === 'verified').length
   return (
     <>
       <section className="hero">
@@ -33,14 +42,14 @@ export function Home() {
             <Breakers scores={r.scores} count={r.ids.length} />
             <p>{timerText(r.elapsedMs, s.settings.timer)}</p>
             <button className="main" onClick={() => act({ do: 'resume' })}>{T.resume}</button>
-            <button className="text" onClick={() => { const before = s; act({ do: 'discard' }); toast(T.discarded, () => act({ do: 'restore', state: before })) }}>{T.discard}</button>
+            <button className="text" onClick={() => { const before = s; act({ do: 'discard' }); toast({ text: T.discarded, label: T.undo, run: () => act({ do: 'restore', state: before }) }) }}>{T.discard}</button>
           </>
         ) : (
           <>
             <h2>{s.settings.timer ? T.startTitle : T.startTitleNoTimer}</h2>
-            <p>{T.startText(upNext.title)}</p>
+            <p>{canStart ? T.startText(upNext.title) : T.noQuestions}</p>
             <Breakers scores={[]} />
-            <button className="main" onClick={() => start(upNext.number)}>{T.startRound}</button>
+            <button className="main" disabled={!canStart} onClick={() => start(upNext.number)}>{T.startRound}</button>
           </>
         )}
       </section>
@@ -62,7 +71,7 @@ export function Home() {
           )
         })}
       </ul>
-      <p className="note">{T.previewNote}</p>
+      {s.settings.drafts && checked < bank.length && <p className="note">{T.uncheckedNote(checked, bank.length)}</p>}
       <footer>{T.footer}</footer>
       {shown && (
         <Sheet title={shown.title} onClose={() => setShown(null)}>
