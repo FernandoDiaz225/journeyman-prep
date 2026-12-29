@@ -10,7 +10,7 @@
   },
   // "npm run setup:sync" creates the database and fills in database_id. The id is not a secret.
   "d1_databases": [
-    { "binding": "DB", "database_name": "journeyman-prep", "database_id": "ae28dca6-2057-457a-af87-b7ae4426d61e" }
+    { "binding": "DB", "database_name": "journeyman-prep", "database_id": "2fc65e72-5353-4687-8ad9-f0638401b52d" }
   ],
   // At most 120 sync requests a minute from one address.
   "ratelimits": [
