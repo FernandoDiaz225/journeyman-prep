@@ -34,7 +34,7 @@ export default defineConfig(({ mode }) => ({
       disable: mode === 'preview',
       registerType: 'prompt',
       includeAssets: ['apple-touch-icon.png', 'favicon.svg'],
-      workbox: { navigateFallbackDenylist: [/^\/api\//], globPatterns: ['**/*.{js,css,html,woff2,svg,png}'] },
+      workbox: { importScripts: ['sw-heal.js'], globIgnores: ['sw-heal.js'], navigateFallbackDenylist: [/^\/api\//], globPatterns: ['**/*.{js,css,html,woff2,svg,png}'] },
       manifest: {
         name: 'Journeyman Prep', short_name: 'Journeyman',
         description: 'Practice for the journeyman electrician exam on the 2017 NEC.',
