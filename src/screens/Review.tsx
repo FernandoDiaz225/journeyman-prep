@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { BANK } from '../bank'
 import { type Question, questionSchema } from '../bank/schema'
 import { download, today } from '../db'
-import { exportFiles } from '../review'
+import { exportFiles, hasReview } from '../review'
 import { useApp } from '../store'
 import { T } from '../strings'
 import { Icon, Segments, Sheet } from '../ui'
@@ -27,8 +27,8 @@ export default function Review({ startId, onClose }: { startId: string | null; o
     if (!q) return
     if (choice === 'approved' && !s.reviewer.trim()) return toast({ text: T.nameNeeded })
     const before = s.reviews[q.id] ?? null
-    act({ do: 'review', id: q.id, review: { ...before, verdict: choice, by: s.reviewer.trim() || null, date: today() } })
-    toast({ text: choice === 'approved' ? T.approved : T.rejected, label: T.undo, run: () => act({ do: 'review', id: q.id, review: before }) })
+    act({ do: 'review', id: q.id, review: { ...before, verdict: choice, by: s.reviewer.trim() || null, date: today() }, at: Date.now() })
+    toast({ text: choice === 'approved' ? T.approved : T.rejected, label: T.undo, run: () => act({ do: 'review', id: q.id, review: before, at: Date.now() }) })
     if (startId) return onClose()
     setId(matches[matches.findIndex((x) => x.id === q.id) + 1]?.id ?? null)
   }
@@ -51,7 +51,7 @@ export default function Review({ startId, onClose }: { startId: string | null; o
           </ul>
         </div>
       ) : editing ? (
-        <Editor q={q} onCancel={() => setEditing(false)} onSave={(edited) => { act({ do: 'review', id: q.id, review: { verdict: null, by: null, date: null, edited } }); setEditing(false) }} />
+        <Editor q={q} onCancel={() => setEditing(false)} onSave={(edited) => { act({ do: 'review', id: q.id, review: { verdict: null, by: null, date: null, edited }, at: Date.now() }); setEditing(false) }} />
       ) : (
         <>
           <div className="round-body" key={q.id}>
@@ -64,8 +64,8 @@ export default function Review({ startId, onClose }: { startId: string | null; o
             {q.steps && <ol className="steps">{q.steps.map((x) => <li key={x}>{x}</li>)}</ol>}
             <h3>{T.hint}</h3><p>{q.hint}</p>
             {q.status === 'verified' && <p className="note">{T.approvedBy(q.verifiedBy ?? '', q.verifiedDate ?? '')}</p>}
-            {s.reviews[q.id]
-              ? <button className="text" onClick={() => act({ do: 'review', id: q.id, review: null })}>{T.undoVerdict}</button>
+            {hasReview(s.reviews[q.id])
+              ? <button className="text" onClick={() => act({ do: 'review', id: q.id, review: null, at: Date.now() })}>{T.undoVerdict}</button>
               : <label className="field">{T.yourName}<input id="reviewer" value={s.reviewer} autoComplete="name" onChange={(e) => act({ do: 'reviewer', name: e.target.value })} /></label>}
           </div>
           <div className="actions">

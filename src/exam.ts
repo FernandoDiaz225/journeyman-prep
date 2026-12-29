@@ -65,7 +65,6 @@ export interface ExamRun {
   breakUntil: number | null
   usedMs: number
 }
-export interface ExamResult { date: string; mode: ExamMode; ids: string[]; answers: (number | null)[]; correct: number; ms: number; pass: number }
 
 const minutes = (n: number) => n * 60_000
 const allotted = (mode: ExamMode) => minutes(mode === 'straight' ? EXAM_MINUTES : ROUND_MINUTES)

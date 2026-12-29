@@ -1,8 +1,11 @@
 import type { Question } from './bank/schema'
+import type { Review } from './progress'
 
-/** A person's decision about one draft, kept on this device until it is exported. */
-export interface Review { verdict: 'approved' | 'rejected' | null; by: string | null; date: string | null; edited?: Question }
+/** People's decisions about drafts, by question id, kept until they are exported. */
 export type Reviews = Record<string, Review>
+
+/** A cleared decision stays in the list, empty, so that clearing it also reaches the other phones. */
+export const hasReview = (r: Review | undefined): r is Review => !!r && (r.verdict !== null || !!r.edited)
 
 /** The question as this device sees it, with any edit and approval applied. */
 export function applyReview(q: Question, review: Review | undefined): Question {
@@ -21,7 +24,7 @@ export function playable(bank: readonly Question[], reviews: Reviews, drafts: bo
 /** The new contents of each level file that changed, plus the rejected questions. */
 export function exportFiles(bank: readonly Question[], reviews: Reviews): { name: string; text: string }[] {
   const json = (x: unknown) => `${JSON.stringify(x, null, 2)}\n`
-  const changed = bank.filter((q) => q.status !== 'verified' && reviews[q.id])
+  const changed = bank.filter((q) => q.status !== 'verified' && hasReview(reviews[q.id]))
   const levels = [...new Set(changed.map((q) => q.level))].sort()
   const files = levels.map((level) => ({ name: `level-${level}.json`, text: json(playable(bank.filter((q) => q.level === level), reviews, true)) }))
   const rejected = changed.filter((q) => reviews[q.id]!.verdict === 'rejected')

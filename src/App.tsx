@@ -1,6 +1,6 @@
 import { type ReactNode, Suspense, lazy, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState } from 'react'
 import { BANK } from './bank'
-import { save, today } from './db'
+import { type Saved, save, today } from './db'
 import { isLastBlock } from './exam'
 import { startOffline } from './pwa'
 import { applyReview, playable } from './review'
@@ -10,8 +10,9 @@ import { Progress } from './screens/Progress'
 import { ResultScreen, RoundScreen } from './screens/Round'
 import { Settings } from './screens/Settings'
 import { Home, timerText } from './screens/Study'
-import { Ctx, type State, type Tab, type Toast, reduce } from './store'
+import { Ctx, type State, type Tab, type Toast, progressOf, reduce } from './store'
 import { T } from './strings'
+import { useSync } from './sync'
 import { applyTheme } from './theme'
 import { Icon } from './ui'
 
@@ -19,7 +20,7 @@ const Review = lazy(() => import('./screens/Review'))
 
 const TABS: [Tab, string][] = [['study', T.tabStudy], ['progress', T.tabProgress], ['exam', T.tabExam]]
 
-export function App({ initial }: { initial: State }) {
+export function App({ initial, savedSync }: { initial: State; savedSync: Saved }) {
   const [s, act] = useReducer(reduce, initial)
   const [settings, setSettings] = useState(false)
   const [review, setReview] = useState<{ id: string | null } | null>(null)
@@ -27,11 +28,13 @@ export function App({ initial }: { initial: State }) {
   const [now, setNow] = useState(Date.now)
   const byId = useMemo(() => new Map(BANK.map((q) => [q.id, applyReview(q, s.reviews[q.id])])), [s.reviews])
   const bank = useMemo(() => playable(BANK, s.reviews, s.settings.drafts), [s.reviews, s.settings.drafts])
+  const progress = useMemo(() => progressOf(s), [s.log, s.exams, s.reviews, s.erasedAt])
+  const sync = useSync(savedSync, progress, (merged) => act({ do: 'merge', progress: merged }))
   const bar = useBarHeight()
   const r = s.round
   const e = s.exam
   const ticking = !!r && !r.paused && !r.checked && s.view === 'round'
-  const finishExam = () => act({ do: 'examFinish', now: Date.now(), date: today(), answers: new Map([...byId].map(([id, q]) => [id, q.answer])) })
+  const finishExam = () => act({ do: 'examFinish', id: crypto.randomUUID(), now: Date.now(), date: today(), answers: new Map([...byId].map(([id, q]) => [id, q.answer])) })
 
   useEffect(() => void save(s), [s])
 
@@ -85,7 +88,7 @@ export function App({ initial }: { initial: State }) {
   }, [toast])
 
   return (
-    <Ctx.Provider value={{ s, act, bank, byId, toast: setToast, openReview: (id) => { act({ do: 'pause' }); setReview({ id }) } }}>
+    <Ctx.Provider value={{ s, act, bank, byId, sync, toast: setToast, openReview: (id) => { act({ do: 'pause' }); setReview({ id }) } }}>
       <div className="app">
         <Pane name="study" on={s.tab === 'study' && s.view === 'home'} title={T.appName} onSettings={() => setSettings(true)}><Home /></Pane>
         {s.tab === 'study' && s.view === 'round' && r && <RoundScreen />}

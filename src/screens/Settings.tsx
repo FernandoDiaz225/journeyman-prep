@@ -4,10 +4,12 @@ import { backupText, download, readBackup, today } from '../db'
 import { checkForUpdate } from '../pwa'
 import { type Settings as Values, useApp } from '../store'
 import { T } from '../strings'
+import { SyncSheet, syncText } from './Sync'
 import { Icon, Segments, Sheet, Switch } from '../ui'
 
 export function Settings({ onClose }: { onClose: () => void }) {
-  const { s, act, toast, openReview } = useApp()
+  const { s, act, toast, openReview, sync } = useApp()
+  const [syncing, setSyncing] = useState(false)
   const [install, setInstall] = useState(false)
   const file = useRef<HTMLInputElement>(null)
   const v = s.settings
@@ -31,6 +33,7 @@ export function Settings({ onClose }: { onClose: () => void }) {
   ]
   return (
     <Sheet title={T.settings} onClose={onClose}>
+      <button className="row" onClick={() => setSyncing(true)}><span className="grow">{T.sync}<small>{syncText(sync.status, sync.at)}</small></span><Icon name="next" /></button>
       <Switch label={T.timerMode} text={T.timerModeText} on={v.timer} onFlip={() => set({ timer: !v.timer })} />
       <Switch label={T.unlockAll} text={T.unlockAllText} on={v.unlockAll} onFlip={() => set({ unlockAll: !v.unlockAll })} />
       <Switch label={T.draftsOn} text={T.draftsText} on={v.drafts} onFlip={() => set({ drafts: !v.drafts })} />
@@ -46,8 +49,9 @@ export function Settings({ onClose }: { onClose: () => void }) {
       <input ref={file} type="file" accept="application/json,.json" hidden aria-label={T.restore} onChange={(e) => { void load(e.target.files?.[0]); e.target.value = '' }} />
       <ul className="rows">
         {more.map(([title, text, run]) => <li key={title}><button className="row" onClick={run}><span className="grow">{title}<small>{text}</small></span><Icon name="next" /></button></li>)}
-        <li><button className="row warn" onClick={() => { const before = s; act({ do: 'erase' }); onClose(); toast({ text: T.erased, label: T.undo, run: () => act({ do: 'restore', state: before }) }) }}>{T.erase}</button></li>
+        <li><button className="row warn" onClick={() => { const before = s; act({ do: 'erase', at: Date.now() }); onClose(); toast({ text: T.erased, label: T.undo, run: () => act({ do: 'restore', state: before }) }) }}>{T.erase}</button></li>
       </ul>
+      {syncing && <SyncSheet onClose={() => setSyncing(false)} />}
       {install && (
         <Sheet title={T.install} onClose={() => setInstall(false)}>
           <h3>{T.installIphone}</h3>

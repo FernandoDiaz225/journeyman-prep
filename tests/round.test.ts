@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import { BANK } from '../src/bank'
 import type { Question } from '../src/bank/schema'
-import { type Attempt, type History, beats, clock, conceptStatus, fold, isReady, keyOf, markUsed, newRound, pickConcepts, pickQuestion, scoreAnswer } from '../src/round'
+import { type Attempt, type History, beats, clock, conceptStatus, fold, isReady, keyOf, markUsed, newRound, pickConcepts, pickQuestion, scoreAnswer, usedFrom } from '../src/round'
 import { INITIAL, type State, isOpen, reduce, repair } from '../src/store'
 
 const LEVELS = [1, 2, 3, 4, 5, 6, 7]
 const attempts = (...list: [number, number][]) => list.map(([s, r]) => ({ s, r }) as Attempt)
-const history = (concepts: History['concepts'], rounds: History['rounds']): History => ({ concepts, rounds, used: {} })
+const history = (concepts: History['concepts'], rounds: History['rounds']): History => ({ concepts, rounds, asked: {} })
 const keys = (level: number) => [...new Set(BANK.filter((q) => q.level === level).map(keyOf))]
 
 it('scores 2, 1 and 0', () => expect([scoreAnswer(true, false), scoreAnswer(true, true), scoreAnswer(false, false), scoreAnswer(false, true)]).toEqual([2, 1, 0, 0]))
@@ -74,6 +74,11 @@ describe('picking questions', () => {
     for (let i = 0; i < 9; i += 3) expect(new Set(asked.slice(i, i + 3)).size).toBe(3)
     for (let i = 1; i < 9; i++) expect(asked[i]).not.toBe(asked[i - 1])
   })
+  it('works out what was used from everything asked, ignoring questions that are gone', () => {
+    const [a, b, c] = three.map((q) => q.id)
+    expect(usedFrom(three, [a!, 'L9-999', b!])).toEqual([a, b])
+    expect(usedFrom(three, [a!, b!, c!, b!])).toEqual([b])
+  })
   it('shuffles all four options', () => {
     const round = newRound(BANK, 1, [1], INITIAL)
     for (const order of round.optionOrder) expect([...order].sort()).toEqual([0, 1, 2, 3])
@@ -91,7 +96,7 @@ function play(s: State, misses: number, level = 1): State {
   questions.forEach((q, i) => {
     out = reduce(out, { do: 'pick', option: i < misses ? (q.answer + 1) % 4 : q.answer })
     out = reduce(out, { do: 'check', question: q })
-    out = reduce(out, { do: 'next', questions, bank: BANK })
+    out = reduce(out, { do: 'next', questions, id: crypto.randomUUID(), at: Date.now() })
   })
   return out
 }

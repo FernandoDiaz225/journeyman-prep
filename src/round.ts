@@ -26,8 +26,8 @@ export type Status = 'untested' | 'needsWork' | 'oneClean' | 'mastered'
 export interface History {
   /** "level/concept" -> attempts, oldest first */
   concepts: Record<string, Attempt[]>
-  /** "level/concept" -> question ids already asked since that concept's questions last ran out */
-  used: Record<string, string[]>
+  /** "level/concept" -> every question id asked, oldest first */
+  asked: Record<string, string[]>
   /** Finished rounds per level */
   rounds: Record<number, number>
 }
@@ -114,9 +114,15 @@ export function markUsed(q: Question, questions: readonly Question[], used: read
   return questions.every((x) => used.includes(x.id)) ? [q.id] : [...used.filter((id) => id !== q.id), q.id]
 }
 
+/** Works out the "used" list from everything asked so far, for the questions that can be asked now. */
+export function usedFrom(questions: readonly Question[], asked: readonly string[] = []): string[] {
+  const byId = new Map(questions.map((q) => [q.id, q]))
+  return asked.reduce<string[]>((used, id) => (byId.has(id) ? markUsed(byId.get(id)!, questions, used) : used), [])
+}
+
 export function newRound(bank: readonly Question[], level: number, openLevels: readonly number[], h: History, random = Math.random): Round {
   const groups = groupByConcept(bank)
-  const chosen = shuffle(pickConcepts(bank, level, openLevels, h, random), random).map((key) => pickQuestion(groups.get(key)!, h.used[key], random))
+  const chosen = shuffle(pickConcepts(bank, level, openLevels, h, random), random).map((key) => pickQuestion(groups.get(key)!, usedFrom(groups.get(key)!, h.asked[key]), random))
   return {
     level, ids: chosen.map((q) => q.id), optionOrder: chosen.map(() => shuffle([0, 1, 2, 3], random)),
     index: 0, picked: null, hint: false, checked: false, scores: [], elapsedMs: 0, paused: false,

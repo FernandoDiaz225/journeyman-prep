@@ -24,6 +24,8 @@ function validateQuestionBank(): Plugin {
 
 export default defineConfig(({ mode }) => ({
   build: { target: 'es2022' },
+  // "npm run dev" serves the app only. Run "npm run dev:api" beside it to try sync.
+  server: { proxy: { '/api': 'http://localhost:8787' } },
   plugins: [
     react(),
     validateQuestionBank(),
@@ -32,7 +34,7 @@ export default defineConfig(({ mode }) => ({
       disable: mode === 'preview',
       registerType: 'prompt',
       includeAssets: ['apple-touch-icon.png', 'favicon.svg'],
-      workbox: { globPatterns: ['**/*.{js,css,html,woff2,svg,png}'] },
+      workbox: { navigateFallbackDenylist: [/^\/api\//], globPatterns: ['**/*.{js,css,html,woff2,svg,png}'] },
       manifest: {
         name: 'Journeyman Prep', short_name: 'Journeyman',
         description: 'Practice for the journeyman electrician exam on the 2017 NEC.',

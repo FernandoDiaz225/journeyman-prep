@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { LEVELS } from '../bank/levels'
-import { EXAM_BLOCKS, type ExamResult, type ExamRun, canTakeExam, examBlocks, examQuestionsPerLevel, examRange, isLastBlock, passCount, startExam } from '../exam'
+import { EXAM_BLOCKS, type ExamRun, canTakeExam, examBlocks, examQuestionsPerLevel, examRange, isLastBlock, passCount, startExam } from '../exam'
+import type { ExamResult } from '../progress'
 import { clock } from '../round'
 import { useApp } from '../store'
 import { T } from '../strings'
@@ -8,7 +9,9 @@ import { Icon, Segments, Sheet } from '../ui'
 import { cite } from './Round'
 
 export function ExamHome() {
-  const { s, act, bank } = useApp()
+  const { s, act, bank, byId } = useApp()
+  // Newest first. An exam from a newer version of the app may have questions this one does not know yet.
+  const past = s.exams.filter((x) => x.ids.every((id) => byId.has(id))).toReversed()
   const { examMode, pass } = s.settings
   const counts = examQuestionsPerLevel()
   const most = Math.max(...counts)
@@ -26,10 +29,10 @@ export function ExamHome() {
       {examMode === 'blocks' && <ol className="blocks" aria-label={T.blockSizes}>{examBlocks().map((n, i) => <li key={i}>{n}</li>)}</ol>}
       <p className="meta gap">{T.examNoEffect}</p>
       <h2>{T.pastExams}</h2>
-      {s.exams.length === 0 && <p>{T.noPastExams}</p>}
+      {past.length === 0 && <p>{T.noPastExams}</p>}
       <ul className="rows">
-        {s.exams.map((x, i) => (
-          <li key={i}>
+        {past.map((x) => (
+          <li key={x.id}>
             <button className="row" onClick={() => act({ do: 'examShow', result: x })}>
               <span className="grow">{x.correct >= passCount(x.pass) ? T.passed : T.notPassed}<small>{T.examScore(x.correct, x.ids.length)}, {x.date}</small></span><Icon name="next" />
             </button>

@@ -5,9 +5,9 @@ import { type Reviews, exportFiles, playable } from '../src/review'
 
 const [a, b, c] = BANK as [Question, Question, Question]
 const reviews: Reviews = {
-  [a.id]: { verdict: 'approved', by: 'A. Checker', date: '2027-01-05' },
-  [b.id]: { verdict: 'rejected', by: null, date: '2027-01-05' },
-  [c.id]: { verdict: null, by: null, date: null, edited: { ...c, hint: 'A better hint.' } },
+  [a.id]: { verdict: 'approved', by: 'A. Checker', date: '2027-01-05', at: 1 },
+  [b.id]: { verdict: 'rejected', by: null, date: '2027-01-05', at: 1 },
+  [c.id]: { verdict: null, by: null, date: null, edited: { ...c, hint: 'A better hint.' }, at: 1 },
 }
 
 it('ships no question already marked verified without a person behind it', () => {
@@ -27,4 +27,5 @@ it('exports valid files for changed levels, with rejected questions apart', () =
   expect(level[0]).toMatchObject({ status: 'verified', verifiedBy: 'A. Checker', verifiedDate: '2027-01-05' })
   for (const q of level) expect(questionSchema.safeParse(q).success).toBe(true)
   expect(exportFiles(BANK, {})).toEqual([])
+  expect(exportFiles(BANK, { [a.id]: { verdict: null, by: null, date: null, at: 2 } })).toEqual([])
 })

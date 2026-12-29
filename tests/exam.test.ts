@@ -60,7 +60,7 @@ it('scores the exam and leaves study progress alone', () => {
   const answers = new Map(BANK.map((q) => [q.id, q.answer]))
   let s = reduce(INITIAL, { do: 'examStart', exam: startExam(BANK, 'straight', 0) })
   for (let i = 0; i < 60; i++) s = reduce(reduce(s, { do: 'examGo', index: i }), { do: 'examPick', option: answers.get(s.exam!.ids[i]!)! })
-  s = reduce(s, { do: 'examFinish', now: 100 * MIN, date: '2027-01-01', answers })
+  s = reduce(s, { do: 'examFinish', id: 'x', now: 100 * MIN, date: '2027-01-01', answers })
   expect(s.exams[0]).toMatchObject({ correct: 60, ms: 100 * MIN })
   expect(s.exam).toBeNull()
   expect(s.concepts).toEqual({})

@@ -12,7 +12,7 @@ export const conceptName = (q: Question) => LEVELS[q.level - 1]!.concepts[q.conc
 export const cite = (q: Question) => (q.necSection.startsWith('Theory: ') ? q.necSection : T.codeSection(q.necSection))
 
 export function RoundScreen() {
-  const { s, act, bank, byId, openReview } = useApp()
+  const { s, act, byId, openReview } = useApp()
   const r = s.round!
   const q = byId.get(r.ids[r.index]!)!
   const body = useRef<HTMLDivElement>(null)
@@ -78,7 +78,7 @@ export function RoundScreen() {
           </div>
           <div className="actions">
             {r.checked
-              ? <button className="main" onClick={() => act({ do: 'next', questions: r.ids.map((id) => byId.get(id)!), bank })}>{last ? T.finish : T.next}</button>
+              ? <button className="main" onClick={() => act({ do: 'next', questions: r.ids.map((id) => byId.get(id)!), id: crypto.randomUUID(), at: Date.now() })}>{last ? T.finish : T.next}</button>
               : <button className="main" disabled={r.picked === null} onClick={() => act({ do: 'check', question: q })}>{r.picked === null ? T.pickFirst : T.check}</button>}
           </div>
         </>

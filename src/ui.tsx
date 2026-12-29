@@ -59,7 +59,7 @@ export function Sheet({ title, onClose, children }: { title: string; onClose: ()
   useEffect(() => { const d = ref.current; if (d && !d.open) d.showModal() }, [])
   const drag = (y: number) => { if (ref.current) ref.current.style.transform = y > 0 ? `translateY(${y}px)` : '' }
   return (
-    <dialog ref={ref} aria-label={title} onClose={onClose} onClick={(e) => e.target === ref.current && ref.current.close()}>
+    <dialog ref={ref} aria-label={title} onClose={(e) => e.target === e.currentTarget && onClose() /* React also passes up a nested sheet's close */} onClick={(e) => e.target === ref.current && ref.current.close()}>
       <div className="sheet">
         <div
           className="sheet-top"

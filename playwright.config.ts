@@ -3,8 +3,8 @@ import { defineConfig, devices } from '@playwright/test'
 const size = { viewport: { width: 390, height: 844 } }
 export default defineConfig({
   testDir: 'e2e',
-  // Tests run against the built app, so offline support is tested too.
-  webServer: { command: 'npm run build && npm run preview -- --port 5199', port: 5199, reuseExistingServer: false },
+  // The built app with the real sync API and a local database, so offline use and sync are tested too.
+  webServer: { command: 'npm run serve', port: 5199, reuseExistingServer: false, timeout: 120_000 },
   use: { baseURL: 'http://localhost:5199' },
   projects: [
     { name: 'phone', use: { ...devices['Pixel 7'], ...size, launchOptions: { executablePath: process.env.CHROME_PATH } } },
