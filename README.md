@@ -37,7 +37,9 @@ React, TypeScript, Vite, Dexie (IndexedDB), Zod, a Workbox service worker, and a
     npm run test:phone
     npm run build
     npm run setup:sync     # once: creates the database on Cloudflare
-    npm run deploy         # build and send to Cloudflare
+    npm run deploy         # only if GitHub is not connected to Cloudflare
+
+Pushing to `main` deploys the app when the repo is connected in Cloudflare. Use that or `npm run deploy`, not both.
 
 ## Questions
 

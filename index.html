@@ -5,6 +5,26 @@
     <title>Journeyman Prep</title>
     <meta name="claude:search" content="Study app for the journeyman electrician exam on the 2017 NEC. Play a 7-question round with a 20-minute timer, hints and worked answers, see progress by concept, and take a timed 80-question final exam. Phone app layout with bottom tabs, black and yellow, light and dark mode." />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <script>
+      // If a file of the app cannot load, for example while a new version is going live, reload. After 3 tries, say so.
+      {
+        let tries = 0
+        try { tries = Number(sessionStorage.getItem('reloads')) || 0 } catch {}
+        const remember = (n) => { try { sessionStorage.setItem('reloads', n); return true } catch { return false } }
+        let handled = false
+        const recover = () => {
+          if (handled) return
+          handled = true
+          if (tries < 3 && remember(tries + 1)) return setTimeout(() => location.reload(), 1000 * (tries + 1))
+          remember(0)
+          const show = () => { document.getElementById('root').innerHTML = '<p style="padding:24px;font:18px/1.5 system-ui">The app could not load. Check your internet, then refresh this page. Your progress is safe.</p>' }
+          document.body ? show() : addEventListener('DOMContentLoaded', show)
+        }
+        addEventListener('error', (e) => { if (e.target instanceof HTMLScriptElement) recover() }, true)
+        addEventListener('vite:preloadError', (e) => { e.preventDefault(); recover() })
+        addEventListener('app-ready', () => remember(0))
+      }
+    </script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#ffffff" />

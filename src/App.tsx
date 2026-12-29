@@ -38,6 +38,9 @@ export function App({ initial, savedSync }: { initial: State; savedSync: Saved }
 
   useEffect(() => void save(s), [s])
 
+  // Tells the script in index.html that every file loaded.
+  useEffect(() => { window.dispatchEvent(new Event('app-ready')) }, [])
+
   useEffect(() => startOffline((update) => setToast({ text: T.updateReady, label: T.updateNow, run: update, stay: true })), [])
 
   // The exam uses the real clock, so it keeps counting while the app is closed.

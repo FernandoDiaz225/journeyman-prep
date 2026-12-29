@@ -5,7 +5,8 @@
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "single-page-application",
+    // A missing file must be a 404. Sending index.html in its place left a blank page while a new version went live.
+    "not_found_handling": "none",
     "run_worker_first": ["/api/*"]
   },
   // "npm run setup:sync" creates the database and fills in database_id. The id is not a secret.
