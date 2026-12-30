@@ -23,7 +23,7 @@ it('exports valid files for changed levels, with rejected questions apart', () =
   const files = exportFiles(BANK, reviews)
   expect(files.map((f) => f.name)).toEqual(['level-1.json', 'rejected.json'])
   const level = JSON.parse(files[0]!.text) as Question[]
-  expect(level).toHaveLength(20)
+  expect(level).toHaveLength(BANK.filter((q) => q.level === 1).length - 1)
   expect(level[0]).toMatchObject({ status: 'verified', verifiedBy: 'A. Checker', verifiedDate: '2027-01-05' })
   for (const q of level) expect(questionSchema.safeParse(q).success).toBe(true)
   expect(exportFiles(BANK, {})).toEqual([])

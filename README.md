@@ -6,12 +6,15 @@ An offline study app for the ICC G17 National Standard Journeyman Electrician ex
 
 ## What it does
 
-- **Short rounds.** 7 questions in 20 minutes, close to the pace of the real exam. A hint names the article to look in and costs a point.
-- **Picks what you need next.** Each round mixes new concepts, ones you missed (oldest first) and a review of something you already know. A concept is mastered after two clean rounds, and a miss takes that away.
-- **A real final.** 80 questions in ICC's published mix, as 4 hours straight or 12 blocks with breaks.
+- **Rounds at exam pace.** One round is one study session: 14 questions in 42 minutes, the same 3 minutes each that the exam gives, or no clock. A hint names the article to look in and costs a point. Then a 5 minute break.
+- **Picks what you need next.** Each round mixes new concepts, ones you missed (oldest first) and a review of something you already know. Later rounds go back to earlier levels too. A concept is mastered after two clean rounds, and a miss takes that away.
+- **A real final.** 80 questions in ICC's published mix, as 4 hours straight or 6 blocks with breaks.
 - **Works offline.** It installs on a phone and keeps progress on the device.
 - **Syncs without accounts.** A private code links phones. Two phones can both study offline and nothing is lost when they sync.
-- **Built-in checking.** Every question starts as a draft, labeled Unchecked. A person compares it with the code book, then approves, edits or rejects it in the app and exports the updated file.
+- **Built-in checking.** Every question starts as a draft, labeled Unchecked. After each answer, one tap says whether the code book agrees. The checks go out as a text message, and only a person's approval marks a question verified. If a question changes later, the old check no longer counts.
+- **Short practice.** Go over only the questions you missed, or take a quick drill of 7 questions in 5 minutes. Neither one opens levels.
+- **Streak.** Counts days in a row with a finished round. It can be turned off.
+- **Links to the code books.** Opens the 2017, 2020, 2023 and 2026 NEC on NFPA's free access site. The book is copyrighted, so none of it is copied here.
 
 ## How it is built
 
@@ -43,11 +46,11 @@ Pushing to `main` deploys the app when the repo is connected in Cloudflare. Use 
 
 ## Questions
 
-147 so far, 21 per level, one JSON file per level in `src/questions`. The goal is 70 per level.
+287 so far, 41 per level, one JSON file per level in `src/questions`. The goal is 70 per level.
 
 They are original questions that paraphrase the code and cite the section. They were drafted with AI help. Rules that changed in the 2017 edition were compared with published summaries, but **nobody has checked these drafts against the code book itself yet**. Only a person with the 2017 NEC can mark one verified, with a name and date.
 
-To add checked questions: in the app, open Settings, then Review questions. Export, and replace the matching files in `src/questions`.
+To add checks someone sent: save the message as `checks.txt` and run `npm run checks -- checks.txt`. It marks the approved questions with the name and date, and lists what was marked as off. Files exported from Settings, Review questions also work: replace the matching ones in `src/questions`.
 
 When a level reaches 70 usable questions, every fourth one is kept for the final.
 

@@ -448,5 +448,437 @@
     "status": "draft",
     "verifiedBy": null,
     "verifiedDate": null
+  },
+  {
+    "id": "L7-022",
+    "level": 7,
+    "concept": "hazardous-locations",
+    "type": "lookup",
+    "question": "Lint and flying fibers that can catch fire are handled in a textile mill. Which class of location is that?",
+    "options": [
+      "Class III",
+      "Class I",
+      "Class II",
+      "It is unclassified"
+    ],
+    "answer": 0,
+    "hint": "Gas, dust, and then?",
+    "explanation": "Class I is gas or vapor, Class II is dust, and Class III is fibers and flyings.",
+    "necSection": "500.5(D)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L7-023",
+    "level": 7,
+    "concept": "hazardous-locations",
+    "type": "lookup",
+    "question": "In which gas group is acetylene?",
+    "options": [
+      "Group B",
+      "Group C",
+      "Group D",
+      "Group A"
+    ],
+    "answer": 3,
+    "hint": "The material groups are in 500.6.",
+    "explanation": "Acetylene is alone in Group A. Hydrogen is in B, ethylene in C and propane in D.",
+    "necSection": "500.6(A)(1)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L7-024",
+    "level": 7,
+    "concept": "hazardous-wiring",
+    "type": "lookup",
+    "question": "Threaded rigid conduit enters an explosionproof enclosure that is not listed with factory threads. How many full threads must engage?",
+    "options": [
+      "Three",
+      "Four",
+      "Five",
+      "Seven"
+    ],
+    "answer": 2,
+    "hint": "Look at threading in 500.8.",
+    "explanation": "Hot gas cools as it escapes through the threads. Listed fittings may have 4 1/2.",
+    "necSection": "500.8(E)(1)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L7-025",
+    "level": 7,
+    "concept": "hazardous-wiring",
+    "type": "lookup",
+    "question": "A conduit leaves a Class I, Division 1 location. How close to the boundary must the seal be, on either side of it?",
+    "options": [
+      "Within 18 inches",
+      "Within 10 feet",
+      "Within 5 feet",
+      "Within 25 feet"
+    ],
+    "answer": 1,
+    "hint": "Boundary seals and enclosure seals have different distances.",
+    "explanation": "The 18-inch rule is for enclosures. At a boundary, the seal may be on either side within 10 feet.",
+    "necSection": "501.15(A)(4)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L7-026",
+    "level": 7,
+    "concept": "health-care",
+    "type": "lookup",
+    "question": "What grounding does a branch circuit in a patient care space need?",
+    "options": [
+      "A metal raceway alone, if it is listed for hospitals",
+      "An insulated copper wire alone, one size larger",
+      "A metal raceway or cable, and an insulated copper wire",
+      "A ground rod for every patient bed"
+    ],
+    "answer": 2,
+    "hint": "The rule asks for two paths.",
+    "explanation": "Two separate paths keep the patient safe if one fails.",
+    "necSection": "517.13",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L7-027",
+    "level": 7,
+    "concept": "health-care",
+    "type": "lookup",
+    "question": "Into which three branches is a hospital's essential electrical system divided?",
+    "options": [
+      "Life safety, critical and equipment",
+      "Lighting, power and signaling",
+      "Emergency, standby and normal",
+      "Surgical, general and support"
+    ],
+    "answer": 0,
+    "hint": "Look at Part III of Article 517.",
+    "explanation": "Life safety covers things like exit lights, critical covers patient care, and equipment covers large machinery.",
+    "necSection": "517.31",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null,
+    "reviewNote": "Section numbers in this part moved between editions. Confirm it."
+  },
+  {
+    "id": "L7-028",
+    "level": 7,
+    "concept": "garages",
+    "type": "lookup",
+    "question": "A major repair garage has no mechanical ventilation. Up to what height above the floor is the area classified for gasoline vapors?",
+    "options": [
+      "18 inches",
+      "12 inches",
+      "24 inches",
+      "36 inches"
+    ],
+    "answer": 0,
+    "hint": "Look at classified areas in Article 511.",
+    "explanation": "Gasoline vapor is heavier than air and collects near the floor.",
+    "necSection": "511.3(C)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null,
+    "reviewNote": "Confirm the rule for floors without ventilation."
+  },
+  {
+    "id": "L7-029",
+    "level": 7,
+    "concept": "garages",
+    "type": "lookup",
+    "question": "Around an outdoor gasoline dispenser, the area up to 18 inches above grade is classified. How far out does it reach?",
+    "options": [
+      "5 feet",
+      "10 feet",
+      "25 feet",
+      "20 feet"
+    ],
+    "answer": 3,
+    "hint": "There is a large table in Article 514.",
+    "explanation": "The low zone goes 20 feet out in all directions from the dispenser.",
+    "necSection": "Table 514.3(B)(1)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L7-030",
+    "level": 7,
+    "concept": "pools",
+    "type": "lookup",
+    "question": "A luminaire hangs over a new outdoor pool and has no GFCI protection. What is the lowest it may be above the highest water level?",
+    "options": [
+      "5 feet",
+      "12 feet",
+      "7 1/2 feet",
+      "10 feet"
+    ],
+    "answer": 1,
+    "hint": "Look at luminaires and paddle fans in 680.22.",
+    "explanation": "The 12 feet also apply to the area 5 feet out from the edge of the pool.",
+    "necSection": "680.22(B)(1)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L7-031",
+    "level": 7,
+    "concept": "pools",
+    "type": "lookup",
+    "question": "At least one 125-volt receptacle is required near a permanent pool at a house. How far from the inside wall must it be?",
+    "options": [
+      "Between 5 and 10 feet",
+      "Between 6 and 20 feet",
+      "Between 10 and 25 feet",
+      "Between 3 and 12 feet"
+    ],
+    "answer": 1,
+    "hint": "Look at required receptacles in 680.22.",
+    "explanation": "It is close enough to avoid long extension cords and far enough from the water.",
+    "necSection": "680.22(A)(1)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L7-032",
+    "level": 7,
+    "concept": "mobile-rv",
+    "type": "calculation",
+    "question": "An RV park has 100 sites, and all of them have 50-amp, 120/240-volt supplies. What is the calculated service load?",
+    "options": [
+      "960,000 volt-amps",
+      "432,000 volt-amps",
+      "393,600 volt-amps",
+      "369,000 volt-amps"
+    ],
+    "answer": 2,
+    "hint": "Find the load for one site, then the demand factor for the number of sites.",
+    "explanation": "Each site with a 50-amp supply counts as 9,600 volt-amps. From 36 sites up, the demand factor is 41%.",
+    "steps": [
+      "100 × 9,600 = 960,000",
+      "960,000 × 0.41 = 393,600"
+    ],
+    "necSection": "551.73(A) and Table 551.73(A)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L7-033",
+    "level": 7,
+    "concept": "mobile-rv",
+    "type": "lookup",
+    "question": "How many insulated conductors must a 120/240-volt feeder to a mobile home have?",
+    "options": [
+      "Three, with a bare grounding wire",
+      "Two, and the neutral grounded at the home",
+      "Five, two of them for equipment grounding",
+      "Four, one of them for equipment grounding"
+    ],
+    "answer": 3,
+    "hint": "Look at feeders in Article 550.",
+    "explanation": "Two hots, a neutral and an equipment grounding conductor. The neutral stays insulated from the frame.",
+    "necSection": "550.33(A)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L7-034",
+    "level": 7,
+    "concept": "signs-it",
+    "type": "lookup",
+    "question": "A sign hangs over an area where vehicles drive, and it is not protected from damage. How high must it be?",
+    "options": [
+      "10 feet",
+      "12 feet",
+      "14 feet",
+      "18 feet"
+    ],
+    "answer": 2,
+    "hint": "Look for location in Article 600.",
+    "explanation": "Trucks need the space. Lower signs must be protected from physical damage.",
+    "necSection": "600.9(A)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L7-035",
+    "level": 7,
+    "concept": "signs-it",
+    "type": "lookup",
+    "question": "In an information technology equipment room, how long may a listed power supply cord be?",
+    "options": [
+      "15 feet",
+      "6 feet",
+      "10 feet",
+      "25 feet"
+    ],
+    "answer": 0,
+    "hint": "Look at supply circuits in Article 645.",
+    "explanation": "Cords to equipment may be up to 15 feet long and must be listed for it.",
+    "necSection": "645.5(B)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L7-036",
+    "level": 7,
+    "concept": "solar",
+    "type": "lookup",
+    "question": "What is the highest PV system DC voltage allowed on a one-family house under the 2017 edition?",
+    "options": [
+      "600 volts",
+      "300 volts",
+      "1,000 volts",
+      "1,500 volts"
+    ],
+    "answer": 0,
+    "hint": "Look for maximum voltage in Article 690.",
+    "explanation": "Other buildings may go to 1,000 volts, and systems not on buildings to 1,500.",
+    "necSection": "690.7",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null,
+    "reviewNote": "Rewritten in 2017. Confirm the three limits."
+  },
+  {
+    "id": "L7-037",
+    "level": 7,
+    "concept": "solar",
+    "type": "calculation",
+    "question": "Twelve modules are in series. Each has an open-circuit voltage of 40 volts. The lowest expected temperature is 20°F. Using the code's table for crystalline silicon, what is the maximum system voltage?",
+    "options": [
+      "480 volts",
+      "528 volts",
+      "547.2 volts",
+      "600 volts"
+    ],
+    "answer": 2,
+    "hint": "Cold makes the voltage rise. Find the correction factor.",
+    "explanation": "At 20°F the table factor is 1.14.",
+    "steps": [
+      "12 × 40 = 480 volts",
+      "480 × 1.14 = 547.2 volts"
+    ],
+    "necSection": "690.7(A) and Table 690.7(A)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null,
+    "reviewNote": "Confirm the factor for 20°F."
+  },
+  {
+    "id": "L7-038",
+    "level": 7,
+    "concept": "emergency",
+    "type": "lookup",
+    "question": "May emergency circuit wiring normally share a raceway with other circuits?",
+    "options": [
+      "Yes, if the insulation is 600 volts",
+      "No, it must be kept separate",
+      "Yes, if the wires are marked red",
+      "Yes, for up to 10 feet"
+    ],
+    "answer": 1,
+    "hint": "Look at wiring in Article 700.",
+    "explanation": "A fault in a normal circuit must not take the emergency circuit with it. A few exceptions, like transfer equipment, are listed.",
+    "necSection": "700.10(B)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L7-039",
+    "level": 7,
+    "concept": "emergency",
+    "type": "lookup",
+    "question": "For how long must a battery unit for emergency lighting carry its load when the power fails?",
+    "options": [
+      "At least 30 minutes",
+      "At least 60 minutes",
+      "At least 2 hours",
+      "At least 90 minutes"
+    ],
+    "answer": 3,
+    "hint": "Look at unit equipment in 700.12.",
+    "explanation": "It must keep at least 60% of the light, or 87 1/2% of the battery voltage, for 1 1/2 hours.",
+    "necSection": "700.12(F)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L7-040",
+    "level": 7,
+    "concept": "fire-alarm",
+    "type": "lookup",
+    "question": "How must the breaker that feeds a fire alarm panel be marked?",
+    "options": [
+      "In orange, as a critical circuit",
+      "In yellow, with the panel's voltage",
+      "In green, as an emergency circuit",
+      "In red, as a fire alarm circuit"
+    ],
+    "answer": 3,
+    "hint": "Look at the power source rules in Article 760.",
+    "explanation": "It needs red identification, the words FIRE ALARM CIRCUIT, and access only for qualified people.",
+    "necSection": "760.41(B) and 760.121(B)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L7-041",
+    "level": 7,
+    "concept": "fire-alarm",
+    "type": "lookup",
+    "question": "Power-limited fire alarm cable is run in a duct space used for air handling, without conduit. Which type is made for that?",
+    "options": [
+      "FPL",
+      "FPLP",
+      "FPLR",
+      "PLTC"
+    ],
+    "answer": 1,
+    "hint": "The last letter names the place.",
+    "explanation": "P is for plenum, R for riser. Plenum cable gives off little smoke.",
+    "necSection": "760.179(D)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
   }
 ]

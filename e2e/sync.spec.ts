@@ -4,11 +4,11 @@ const main = (page: Page, name: string) => page.getByRole('button', { name, exac
 
 async function playRound(page: Page) {
   await main(page, 'Start round').click()
-  for (let i = 0; i < 7; i++) {
-    await expect(page.locator('.round .meta').first()).toContainText(`Question ${i + 1} of 7`)
+  for (let i = 0; i < 14; i++) {
+    await expect(page.locator('.round .meta').first()).toContainText(`Question ${i + 1} of 14`)
     await page.locator('.options button').first().click()
     await main(page, 'Check answer').click()
-    await main(page, i < 6 ? 'Next question' : 'See results').click()
+    await main(page, i < 13 ? 'Next question' : 'See results').click()
   }
   await main(page, 'Back to levels').last().click()
 }
@@ -53,7 +53,7 @@ test('a second phone picks up the first one, and both stay in step', async ({ br
   await main(b, 'Use this code').click()
   await expect(b.getByText('Synced with your other phone')).toBeVisible()
   await main(b, 'Close').last().click()
-  expect(await tested(b)).toBe(7)
+  expect(await tested(b)).toBe(10)
 
   // The second phone plays offline, then comes back.
   await b.context().setOffline(true)
@@ -66,8 +66,14 @@ test('a second phone picks up the first one, and both stay in step', async ({ br
   await main(a, 'Sync now').click()
   await expect(a.getByText(/^Saved online/).last()).toBeVisible()
   await closeAll(a)
-  // The second round adds the 3 concepts the first one left out.
-  await expect.poll(() => tested(a)).toBe(10)
+  // The first phone now has the same questions to go over as the second one, which played last.
+  const toGoOver = async (page: Page) => {
+    await page.getByRole('button', { name: 'Progress', exact: true }).click()
+    return page.getByRole('button', { name: /Practice your misses/ }).textContent()
+  }
+  await closeAll(b)
+  const second = await toGoOver(b)
+  await expect.poll(() => toGoOver(a)).toBe(second)
 })
 
 test('the API protects and checks what it saves', async ({ request }) => {

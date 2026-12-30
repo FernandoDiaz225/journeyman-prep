@@ -465,5 +465,472 @@
     "status": "draft",
     "verifiedBy": null,
     "verifiedDate": null
+  },
+  {
+    "id": "L3-022",
+    "level": 3,
+    "concept": "feeder-load",
+    "type": "calculation",
+    "question": "A small apartment building has five household dryers rated 5,500 watts each. What demand load goes into the feeder calculation for them?",
+    "options": [
+      "23,375 volt-amps",
+      "27,500 volt-amps",
+      "20,625 volt-amps",
+      "25,000 volt-amps"
+    ],
+    "answer": 0,
+    "hint": "Find the demand factor for five dryers.",
+    "explanation": "Five dryers get a demand factor of 85%.",
+    "steps": [
+      "5 × 5,500 = 27,500",
+      "27,500 × 0.85 = 23,375"
+    ],
+    "necSection": "220.54 and Table 220.54",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L3-023",
+    "level": 3,
+    "concept": "feeder-load",
+    "type": "calculation",
+    "question": "An office building has 150 general-use duplex receptacles. What is the feeder load for them after demand factors?",
+    "options": [
+      "27,000 volt-amps",
+      "13,500 volt-amps",
+      "18,500 volt-amps",
+      "23,500 volt-amps"
+    ],
+    "answer": 2,
+    "hint": "Find the load for one receptacle, then the demand table for nondwelling receptacles.",
+    "explanation": "Each one counts as 180 volt-amps. The first 10 kVA count in full and the rest at half.",
+    "steps": [
+      "150 × 180 = 27,000",
+      "10,000 + 0.50 × 17,000 = 18,500"
+    ],
+    "necSection": "220.14(I) and Table 220.44",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L3-024",
+    "level": 3,
+    "concept": "branch-load",
+    "type": "calculation",
+    "question": "One branch circuit feeds a 7 kW cooktop and an 8 kW wall oven in the same kitchen. What is the demand load for this branch circuit?",
+    "options": [
+      "8 kilowatts",
+      "15 kilowatts",
+      "12 kilowatts",
+      "9.2 kilowatts"
+    ],
+    "answer": 3,
+    "hint": "The notes under the range table say how to treat them.",
+    "explanation": "They are added and treated as one 15 kW range. That is 3 kW over 12, at 5% for each.",
+    "steps": [
+      "7 + 8 = 15 kilowatts",
+      "8 kilowatts from Column C",
+      "8 × 1.15 = 9.2 kilowatts"
+    ],
+    "necSection": "Table 220.55, Notes 1 and 4",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L3-025",
+    "level": 3,
+    "concept": "branch-load",
+    "type": "calculation",
+    "question": "A fixed multioutlet assembly is 20 feet long. The appliances on it are unlikely to be used at the same time. What load is figured for it?",
+    "options": [
+      "3,600 volt-amps",
+      "1,800 volt-amps",
+      "900 volt-amps",
+      "720 volt-amps"
+    ],
+    "answer": 3,
+    "hint": "The rule depends on whether the loads run together.",
+    "explanation": "Every 5 feet counts as one outlet of 180 volt-amps. If the loads could run together, every foot would.",
+    "steps": [
+      "20 ÷ 5 = 4 outlets",
+      "4 × 180 = 720"
+    ],
+    "necSection": "220.14(H)(1)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L3-026",
+    "level": 3,
+    "concept": "branch-ratings",
+    "type": "lookup",
+    "question": "A 30-amp branch circuit may supply fixed lighting only with what kind of lampholders, and where?",
+    "options": [
+      "Medium-base ones, in any building",
+      "Heavy-duty ones, in dwellings only",
+      "Heavy-duty ones, not in a dwelling",
+      "Any listed ones, outdoors only"
+    ],
+    "answer": 2,
+    "hint": "Permissible loads are in 210.23.",
+    "explanation": "Circuits of 25 and 30 amps may feed heavy-duty lampholders in buildings that are not dwelling units, or appliances in any building.",
+    "necSection": "210.23(B)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L3-027",
+    "level": 3,
+    "concept": "branch-ratings",
+    "type": "calculation",
+    "question": "A 20-amp circuit supplies lights and one appliance that is fastened in place. How much may that appliance draw at most?",
+    "options": [
+      "10 amps",
+      "16 amps",
+      "12 amps",
+      "20 amps"
+    ],
+    "answer": 0,
+    "hint": "There is a special limit when lights or cord-connected loads share the circuit.",
+    "explanation": "An appliance fastened in place may use only half of a circuit it shares with lighting.",
+    "steps": [
+      "20 × 0.50 = 10 amps"
+    ],
+    "necSection": "210.23(A)(2)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L3-028",
+    "level": 3,
+    "concept": "required-outlets",
+    "type": "lookup",
+    "question": "A house has a 90 square foot foyer that is not part of a hallway. Which wall spaces in it need a receptacle?",
+    "options": [
+      "Each one that is 2 feet or wider",
+      "Each one that is 6 feet or wider",
+      "None, because foyers are exempt",
+      "Each one that is 3 feet or wider"
+    ],
+    "answer": 3,
+    "hint": "Foyers have their own rule in 210.52.",
+    "explanation": "The rule applies to foyers larger than 60 square feet.",
+    "necSection": "210.52(I)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L3-029",
+    "level": 3,
+    "concept": "required-outlets",
+    "type": "lookup",
+    "question": "From what length does a hallway in a house need at least one receptacle?",
+    "options": [
+      "10 feet",
+      "6 feet",
+      "12 feet",
+      "15 feet"
+    ],
+    "answer": 0,
+    "hint": "Look through the lettered parts of 210.52.",
+    "explanation": "A hall of 10 feet or more needs one. The length is measured along the center line without passing through a doorway.",
+    "necSection": "210.52(H)",
+    "difficulty": 1,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L3-030",
+    "level": 3,
+    "concept": "gfci",
+    "type": "lookup",
+    "question": "Under the 2017 edition, which 120-volt lighting outlet in a house needs GFCI protection?",
+    "options": [
+      "One in an attic",
+      "One in a hallway",
+      "One in a crawl space",
+      "One in a clothes closet"
+    ],
+    "answer": 2,
+    "hint": "It was added to 210.8 in this edition.",
+    "explanation": "The 2017 edition added GFCI protection for lighting outlets in crawl spaces that are not over 120 volts.",
+    "necSection": "210.8(E)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null,
+    "reviewNote": "This was new in 2017. Confirm the wording."
+  },
+  {
+    "id": "L3-031",
+    "level": 3,
+    "concept": "gfci",
+    "type": "lookup",
+    "question": "An outlet at a house supplies a 240-volt boat hoist. What protection does it need?",
+    "options": [
+      "AFCI protection only",
+      "Ground-fault protection of equipment only",
+      "None, because it is over 150 volts",
+      "GFCI protection for people"
+    ],
+    "answer": 3,
+    "hint": "Boat hoists have their own part of 210.8.",
+    "explanation": "Outlets not over 240 volts that supply boat hoists at dwellings need GFCI protection.",
+    "necSection": "210.8(C)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L3-032",
+    "level": 3,
+    "concept": "afci",
+    "type": "lookup",
+    "question": "A new house has a 120-volt, 20-amp kitchen counter circuit. Which protection does the 2017 edition call for?",
+    "options": [
+      "GFCI only",
+      "AFCI only",
+      "Both GFCI and AFCI",
+      "Neither one"
+    ],
+    "answer": 2,
+    "hint": "Check two sections of Article 210.",
+    "explanation": "Kitchens are on the AFCI list, and kitchen counter receptacles are on the GFCI list.",
+    "necSection": "210.8(A)(6) and 210.12(A)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L3-033",
+    "level": 3,
+    "concept": "afci",
+    "type": "lookup",
+    "question": "An existing bedroom circuit without AFCI protection is extended. No outlets or devices are added. How long may the extension be before AFCI protection is needed?",
+    "options": [
+      "3 feet",
+      "10 feet",
+      "6 feet",
+      "25 feet"
+    ],
+    "answer": 2,
+    "hint": "Look at the exception for modified circuits.",
+    "explanation": "A short extension of not more than 6 feet with no added outlets or devices is exempt.",
+    "necSection": "210.12(D), Exception",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L3-034",
+    "level": 3,
+    "concept": "ampacity",
+    "type": "calculation",
+    "question": "A 240-amp noncontinuous load is fed by two copper conductors in parallel per phase, each set in its own raceway. With 75°C ratings, what is the smallest size allowed?",
+    "options": [
+      "1 AWG",
+      "1/0 AWG",
+      "2 AWG",
+      "3/0 AWG"
+    ],
+    "answer": 1,
+    "hint": "The table is not the only limit. Check the rules for parallel conductors.",
+    "explanation": "1 AWG would carry the current, but conductors in parallel generally cannot be smaller than 1/0.",
+    "steps": [
+      "240 ÷ 2 = 120 amps each",
+      "1 AWG is 130 amps, but too small to parallel",
+      "1/0 AWG is the smallest allowed"
+    ],
+    "necSection": "310.10(H)(1)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L3-035",
+    "level": 3,
+    "concept": "ampacity",
+    "type": "lookup",
+    "question": "A 100-amp circuit has 75°C terminals. What is the smallest aluminum conductor with enough ampacity? No correction factors apply.",
+    "options": [
+      "1 AWG",
+      "2 AWG",
+      "3 AWG",
+      "1/0 AWG"
+    ],
+    "answer": 0,
+    "hint": "Use the aluminum side of the 75°C columns.",
+    "explanation": "1 AWG aluminum is exactly 100 amps at 75°C. 2 AWG is only 90.",
+    "necSection": "Table 310.15(B)(16)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L3-036",
+    "level": 3,
+    "concept": "ampacity-adjustment",
+    "type": "calculation",
+    "question": "Twelve current-carrying 12 AWG copper THHN conductors share one conduit where it is 100°F. What is the ampacity of each, to the nearest tenth?",
+    "options": [
+      "27.3 amps",
+      "13.7 amps",
+      "15.0 amps",
+      "19.1 amps"
+    ],
+    "answer": 1,
+    "hint": "Two factors apply. Start from the 90°C column.",
+    "explanation": "The temperature factor is 0.91 and ten to twenty conductors are limited to 50%.",
+    "steps": [
+      "30 amps at 90°C",
+      "30 × 0.91 = 27.3",
+      "27.3 × 0.50 = 13.65, or 13.7 amps"
+    ],
+    "necSection": "Table 310.15(B)(2)(a) and Table 310.15(B)(3)(a)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L3-037",
+    "level": 3,
+    "concept": "ampacity-adjustment",
+    "type": "calculation",
+    "question": "Six current-carrying 8 AWG copper THHN conductors are in one conduit where it is 120°F. What is the ampacity of each, to the nearest tenth?",
+    "options": [
+      "44.0 amps",
+      "36.1 amps",
+      "45.1 amps",
+      "31.6 amps"
+    ],
+    "answer": 1,
+    "hint": "Two factors apply. Start from the 90°C column.",
+    "explanation": "The temperature factor is 0.82 and four to six conductors are limited to 80%.",
+    "steps": [
+      "55 amps at 90°C",
+      "55 × 0.82 = 45.1",
+      "45.1 × 0.80 = 36.1 amps"
+    ],
+    "necSection": "Table 310.15(B)(2)(a) and Table 310.15(B)(3)(a)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L3-038",
+    "level": 3,
+    "concept": "overcurrent",
+    "type": "calculation",
+    "question": "A 20-foot tap connects to a feeder protected at 400 amps. It ends in one breaker that limits the load to the tap's ampacity. What is the smallest 75°C copper tap conductor?",
+    "options": [
+      "1 AWG",
+      "1/0 AWG",
+      "2 AWG",
+      "3/0 AWG"
+    ],
+    "answer": 1,
+    "hint": "Look at the rule for taps not over 25 feet.",
+    "explanation": "A tap up to 25 feet long needs at least one third of the feeder device's rating.",
+    "steps": [
+      "400 ÷ 3 = 133.3 amps",
+      "1 AWG is 130 amps, too small",
+      "1/0 AWG is 150 amps"
+    ],
+    "necSection": "240.21(B)(2)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L3-039",
+    "level": 3,
+    "concept": "overcurrent",
+    "type": "lookup",
+    "question": "A feeder is protected by a 1,000-amp breaker. What must the ampacity of its conductors be, at least?",
+    "options": [
+      "801 amps",
+      "900 amps",
+      "950 amps",
+      "1,000 amps"
+    ],
+    "answer": 3,
+    "hint": "The next-size-up rule has a limit.",
+    "explanation": "Rounding up to the next standard device is only allowed to 800 amps. Above that, the conductors must match the device.",
+    "necSection": "240.4(C)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L3-040",
+    "level": 3,
+    "concept": "equipment-grounding",
+    "type": "lookup",
+    "question": "A 400-amp feeder runs in two parallel conduits. Each has its own copper equipment grounding conductor. How large must each one be?",
+    "options": [
+      "6 AWG",
+      "3 AWG",
+      "4 AWG",
+      "8 AWG"
+    ],
+    "answer": 1,
+    "hint": "Does splitting the feeder let you split the grounding conductor?",
+    "explanation": "Each conduit needs a full-size conductor based on the 400-amp device, not half of it.",
+    "necSection": "250.122(F) and Table 250.122",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null,
+    "reviewNote": "The 2017 edition reworded 250.122(F). Confirm it."
+  },
+  {
+    "id": "L3-041",
+    "level": 3,
+    "concept": "equipment-grounding",
+    "type": "calculation",
+    "question": "A 30-amp circuit could use 10 AWG copper, but 6 AWG is run because of voltage drop. What is the smallest copper equipment grounding conductor?",
+    "options": [
+      "6 AWG",
+      "10 AWG",
+      "8 AWG",
+      "12 AWG"
+    ],
+    "answer": 0,
+    "hint": "Compare circular mils in Chapter 9, Table 8.",
+    "explanation": "The grounding conductor grows by the same ratio as the hot conductors.",
+    "steps": [
+      "26,240 ÷ 10,380 = 2.53 times larger",
+      "Normal size for 30 amps: 10 AWG",
+      "10,380 × 2.53 = 26,240, or 6 AWG"
+    ],
+    "necSection": "250.122(B)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
   }
 ]

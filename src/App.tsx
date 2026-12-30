@@ -33,7 +33,7 @@ export function App({ initial, savedSync }: { initial: State; savedSync: Saved }
   const bar = useBarHeight()
   const r = s.round
   const e = s.exam
-  const ticking = !!r && !r.paused && !r.checked && s.view === 'round'
+  const ticking = !!r && !r.paused && s.view === 'round'
   const finishExam = () => act({ do: 'examFinish', id: crypto.randomUUID(), now: Date.now(), date: today(), answers: new Map([...byId].map(([id, q]) => [id, q.answer])) })
 
   useEffect(() => void save(s), [s])
@@ -109,7 +109,7 @@ export function App({ initial, savedSync }: { initial: State; savedSync: Saved }
           )}
           {r && !e && s.tab !== 'study' && (
             <button className="mini" onClick={() => act({ do: 'resume' })}>
-              <span className="grow">{T.questionOf(r.index + 1, r.ids.length)}<small>{timerText(r.elapsedMs, s.settings.timer)}</small></span><b>{T.resume}</b>
+              <span className="grow">{T.questionOf(r.index + 1, r.ids.length)}<small>{timerText(r.elapsedMs, r.limit)}</small></span><b>{T.resume}</b>
             </button>
           )}
           <nav>

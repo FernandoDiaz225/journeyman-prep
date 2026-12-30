@@ -483,5 +483,470 @@
     "status": "draft",
     "verifiedBy": null,
     "verifiedDate": null
+  },
+  {
+    "id": "L6-022",
+    "level": 6,
+    "concept": "motor-current",
+    "type": "lookup",
+    "question": "For sizing conductors, what full-load current is used for a 7 1/2-horsepower, 230-volt, three-phase motor?",
+    "options": [
+      "40 amps",
+      "11 amps",
+      "22 amps",
+      "28 amps"
+    ],
+    "answer": 2,
+    "hint": "There are separate tables for single-phase and three-phase.",
+    "explanation": "40 amps is the single-phase value and 11 amps is the one for 460 volts.",
+    "necSection": "Table 430.250",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L6-023",
+    "level": 6,
+    "concept": "motor-current",
+    "type": "lookup",
+    "question": "What full-load current does the code give for a 3-horsepower, 208-volt, single-phase motor?",
+    "options": [
+      "17 amps",
+      "18.7 amps",
+      "10.6 amps",
+      "19.6 amps"
+    ],
+    "answer": 1,
+    "hint": "Check both the phase and the voltage column.",
+    "explanation": "17 amps is for 230 volts, 19.6 for 200 volts, and 10.6 is the three-phase value.",
+    "necSection": "Table 430.248",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L6-024",
+    "level": 6,
+    "concept": "motor-conductors",
+    "type": "calculation",
+    "question": "What is the smallest 75°C copper conductor for the branch circuit of a 40-horsepower, 460-volt, three-phase motor on continuous duty?",
+    "options": [
+      "8 AWG",
+      "6 AWG",
+      "4 AWG",
+      "3 AWG"
+    ],
+    "answer": 1,
+    "hint": "You need a motor table and an ampacity table.",
+    "explanation": "The conductors need 125% of the table current.",
+    "steps": [
+      "40 horsepower at 460 volts: 52 amps",
+      "52 × 1.25 = 65 amps",
+      "6 AWG is exactly 65 amps"
+    ],
+    "necSection": "430.22 and Table 310.15(B)(16)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L6-025",
+    "level": 6,
+    "concept": "motor-conductors",
+    "type": "calculation",
+    "question": "What is the smallest 75°C copper conductor for the branch circuit of a 50-horsepower, 230-volt, three-phase motor on continuous duty?",
+    "options": [
+      "1/0 AWG",
+      "1 AWG",
+      "2/0 AWG",
+      "3/0 AWG"
+    ],
+    "answer": 2,
+    "hint": "You need a motor table and an ampacity table.",
+    "explanation": "The conductors need 125% of the table current.",
+    "steps": [
+      "50 horsepower at 230 volts: 130 amps",
+      "130 × 1.25 = 162.5 amps",
+      "1/0 is 150 amps, too small. 2/0 is 175"
+    ],
+    "necSection": "430.22 and Table 310.15(B)(16)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L6-026",
+    "level": 6,
+    "concept": "motor-overload",
+    "type": "calculation",
+    "question": "A motor has a nameplate current of 27 amps and a service factor of 1.15. The normal overload setting trips when it starts. What is the highest setting then allowed?",
+    "options": [
+      "37.8 amps",
+      "33.75 amps",
+      "35.1 amps",
+      "40.5 amps"
+    ],
+    "answer": 0,
+    "hint": "There is a second, higher limit in 430.32.",
+    "explanation": "If the 125% setting does not let the motor start, 140% is allowed for a service factor of 1.15 or more.",
+    "steps": [
+      "27 × 1.40 = 37.8 amps"
+    ],
+    "necSection": "430.32(C)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L6-027",
+    "level": 6,
+    "concept": "motor-overload",
+    "type": "lookup",
+    "question": "How many overload units does a three-phase motor need?",
+    "options": [
+      "One, in any phase",
+      "Two, in any two phases",
+      "Three, plus one in the neutral",
+      "Three, one in each phase"
+    ],
+    "answer": 3,
+    "hint": "There is a table for this in Part III of Article 430.",
+    "explanation": "If one phase is lost, the current rises in the others. A unit in each phase catches it.",
+    "necSection": "Table 430.37",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L6-028",
+    "level": 6,
+    "concept": "motor-short-circuit",
+    "type": "calculation",
+    "question": "What is the largest standard inverse-time breaker for a 40-horsepower, 460-volt, three-phase squirrel-cage motor, rounding up if needed?",
+    "options": [
+      "125 amps",
+      "150 amps",
+      "110 amps",
+      "175 amps"
+    ],
+    "answer": 1,
+    "hint": "Find the current, the percentage, then the standard sizes.",
+    "explanation": "An inverse-time breaker may be 250% of the table current, and the next standard size if that is not one.",
+    "steps": [
+      "52 × 2.50 = 130 amps",
+      "Next standard size: 150 amps"
+    ],
+    "necSection": "430.52(C)(1) and Table 430.52",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L6-029",
+    "level": 6,
+    "concept": "motor-short-circuit",
+    "type": "calculation",
+    "question": "What is the largest standard non-time-delay fuse for a 10-horsepower, 460-volt, three-phase squirrel-cage motor, rounding up if needed?",
+    "options": [
+      "45 amps",
+      "40 amps",
+      "50 amps",
+      "35 amps"
+    ],
+    "answer": 0,
+    "hint": "Do not use the column for dual-element fuses.",
+    "explanation": "Non-time-delay fuses may be 300% of the table current, and the next standard size if that is not one.",
+    "steps": [
+      "14 × 3.00 = 42 amps",
+      "Next standard size: 45 amps"
+    ],
+    "necSection": "430.52(C)(1) and Table 430.52",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L6-030",
+    "level": 6,
+    "concept": "motor-feeders",
+    "type": "calculation",
+    "question": "A feeder supplies 460-volt, three-phase motors of 50, 30 and 10 horsepower. What is the smallest 75°C copper conductor for it?",
+    "options": [
+      "1 AWG",
+      "2/0 AWG",
+      "2 AWG",
+      "1/0 AWG"
+    ],
+    "answer": 3,
+    "hint": "Only the largest motor gets the extra 25%.",
+    "explanation": "Take 125% of the largest motor's table current and add the others.",
+    "steps": [
+      "65, 40 and 14 amps from the table",
+      "65 × 1.25 + 40 + 14 = 135.25 amps",
+      "1 AWG is 130, too small. 1/0 is 150"
+    ],
+    "necSection": "430.24 and Table 310.15(B)(16)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L6-031",
+    "level": 6,
+    "concept": "motor-feeders",
+    "type": "calculation",
+    "question": "A feeder supplies 460-volt motors with table currents of 65, 40 and 14 amps. The largest motor has a 175-amp breaker. What is the largest standard feeder breaker?",
+    "options": [
+      "250 amps",
+      "225 amps",
+      "200 amps",
+      "175 amps"
+    ],
+    "answer": 1,
+    "hint": "Can you round up here?",
+    "explanation": "Add the other motors to the largest branch device. A feeder device may not be larger than that, so round down.",
+    "steps": [
+      "175 + 40 + 14 = 229 amps",
+      "Largest standard size not above it: 225 amps"
+    ],
+    "necSection": "430.62(A)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L6-032",
+    "level": 6,
+    "concept": "motor-disconnects",
+    "type": "lookup",
+    "question": "What may serve as the disconnect for a stationary motor of 1/8 horsepower or less?",
+    "options": [
+      "Only a switch rated in horsepower",
+      "Only a cord and plug",
+      "The branch-circuit overcurrent device",
+      "Only a molded case switch"
+    ],
+    "answer": 2,
+    "hint": "Look at the exceptions for small motors in 430.109.",
+    "explanation": "Very small motors do not need a separate motor-rated switch.",
+    "necSection": "430.109(B)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L6-033",
+    "level": 6,
+    "concept": "motor-disconnects",
+    "type": "calculation",
+    "question": "What is the minimum ampere rating of the disconnect for a 40-horsepower, 460-volt, three-phase motor?",
+    "options": [
+      "59.8 amps",
+      "52 amps",
+      "65 amps",
+      "78 amps"
+    ],
+    "answer": 0,
+    "hint": "It is not 125% this time.",
+    "explanation": "A motor disconnect needs at least 115% of the table current.",
+    "steps": [
+      "52 × 1.15 = 59.8 amps"
+    ],
+    "necSection": "430.110(A)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L6-034",
+    "level": 6,
+    "concept": "motor-controllers",
+    "type": "lookup",
+    "question": "Which of these may serve as a motor controller although it is rated only in amps?",
+    "options": [
+      "A dual-element time-delay fuse",
+      "An inverse-time circuit breaker",
+      "A three-phase overload relay",
+      "A momentary push button"
+    ],
+    "answer": 1,
+    "hint": "Look at controller ratings in 430.83.",
+    "explanation": "A branch-circuit inverse-time breaker is allowed as the controller for motors.",
+    "necSection": "430.83(A)(2)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L6-035",
+    "level": 6,
+    "concept": "motor-controllers",
+    "type": "lookup",
+    "question": "A general-use switch controls a stationary 2-horsepower, 240-volt motor. How must its ampere rating compare with the motor's full-load current?",
+    "options": [
+      "At least 115% of it",
+      "At least 125% of it",
+      "At least 150% of it",
+      "At least 200% of it"
+    ],
+    "answer": 3,
+    "hint": "Small motors have their own part of 430.83.",
+    "explanation": "For motors up to 2 horsepower and 300 volts, a general-use switch needs at least twice the motor current.",
+    "necSection": "430.83(C)(1)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L6-036",
+    "level": 6,
+    "concept": "nameplates",
+    "type": "calculation",
+    "question": "A 20-horsepower, 460-volt, three-phase motor has code letter G. What is its highest locked-rotor current, to the nearest amp?",
+    "options": [
+      "158 amps",
+      "141 amps",
+      "273 amps",
+      "91 amps"
+    ],
+    "answer": 0,
+    "hint": "Find the kVA per horsepower for the letter.",
+    "explanation": "Code letter G goes up to 6.29 kVA per horsepower.",
+    "steps": [
+      "20 × 6.29 = 125.8 kVA",
+      "125,800 ÷ (1.732 × 460) = 158 amps"
+    ],
+    "necSection": "Table 430.7(B)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L6-037",
+    "level": 6,
+    "concept": "nameplates",
+    "type": "calculation",
+    "question": "A 4-pole, 60-hertz motor runs at 1,750 rpm. What is its slip, to the nearest tenth of a percent?",
+    "options": [
+      "5.0%",
+      "1.5%",
+      "2.8%",
+      "3.5%"
+    ],
+    "answer": 2,
+    "hint": "Find the synchronous speed first.",
+    "explanation": "Slip is the lost speed divided by the synchronous speed.",
+    "steps": [
+      "120 × 60 ÷ 4 = 1,800 rpm",
+      "50 ÷ 1,800 = 2.8%"
+    ],
+    "necSection": "Theory: motor speed",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L6-038",
+    "level": 6,
+    "concept": "generator-conductors",
+    "type": "calculation",
+    "question": "A 100 kVA, 480-volt, three-phase generator has nothing that prevents overloading. What is the minimum ampacity of the conductors from its terminals to the first overcurrent device, to the nearest tenth?",
+    "options": [
+      "120.3 amps",
+      "150.4 amps",
+      "239.6 amps",
+      "138.3 amps"
+    ],
+    "answer": 3,
+    "hint": "Find the generator current, then the percentage in Article 445.",
+    "explanation": "These conductors need 115% of the nameplate current.",
+    "steps": [
+      "100,000 ÷ (1.732 × 480) = 120.3 amps",
+      "120.3 × 1.15 = 138.3 amps"
+    ],
+    "necSection": "445.13(A)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L6-039",
+    "level": 6,
+    "concept": "generator-conductors",
+    "type": "lookup",
+    "question": "When may the conductors from a generator's terminals be sized at 100% of its nameplate current?",
+    "options": [
+      "When its design prevents overloading",
+      "When they are less than 25 feet long",
+      "When the generator is outdoors",
+      "When it is only used for standby power"
+    ],
+    "answer": 0,
+    "hint": "Look at the exception in 445.13.",
+    "explanation": "If the generator or its controls cannot be overloaded, the extra 15% is not needed.",
+    "necSection": "445.13(A), Exception",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L6-040",
+    "level": 6,
+    "concept": "generator-install",
+    "type": "lookup",
+    "question": "A portable generator supplies only tools plugged into its own receptacles. Does its frame have to be connected to a ground rod?",
+    "options": [
+      "Yes, always",
+      "Yes, if it is over 5 kilowatts",
+      "Yes, if it is used outdoors",
+      "No, the frame may serve instead"
+    ],
+    "answer": 3,
+    "hint": "Look at portable and vehicle-mounted generators in Article 250.",
+    "explanation": "It needs no electrode if it feeds only its own equipment or cord-connected loads, and the metal parts are bonded to the frame.",
+    "necSection": "250.34(A)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L6-041",
+    "level": 6,
+    "concept": "generator-install",
+    "type": "lookup",
+    "question": "A building has an optional standby generator. What must be posted at the service equipment?",
+    "options": [
+      "A copy of the generator manual",
+      "The date of the last test",
+      "A sign with its type and location",
+      "The name of the installer"
+    ],
+    "answer": 2,
+    "hint": "Look for signs in Article 702.",
+    "explanation": "Firefighters and electricians must know that another source can keep parts of the building live.",
+    "necSection": "702.7(A)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
   }
 ]

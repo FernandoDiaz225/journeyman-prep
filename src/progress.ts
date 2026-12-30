@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { questionSchema } from './bank/schema'
-import { ROUND_MINUTES } from './exam'
-import { type Attempt, type Best, type History, type Score, beats, total } from './round'
+import { ROUND_QUESTIONS } from './exam'
+import { type Attempt, type Best, GOOD_PERCENT, type History, type Score, beats, percent, total } from './round'
 
 /**
  * What is kept online and in backups: a list of finished rounds and exams, and the question reviews.
@@ -10,7 +10,8 @@ import { type Attempt, type Best, type History, type Score, beats, total } from 
  */
 const score = z.union([z.literal(0), z.literal(1), z.literal(2)])
 const roundLog = z.object({
-  id: z.string(), at: z.number(), level: z.int().min(1).max(7), ms: z.number(),
+  id: z.string(), at: z.number(), /** 0 is practice. */
+  level: z.int().min(0).max(7), ms: z.number(),
   /** q: question id, null for rounds from before this list existed. c: "level/concept". */
   items: z.array(z.object({ q: z.string().nullable(), c: z.string(), s: score })),
 })
@@ -21,6 +22,10 @@ const examResult = z.object({
 const review = z.object({
   verdict: z.enum(['approved', 'rejected']).nullable(), by: z.string().nullable(), date: z.string().nullable(),
   edited: questionSchema.optional(), at: z.number(),
+  /** What the code book says instead. */
+  note: z.string().optional(),
+  /** Fingerprint of the question that was checked. */
+  of: z.string().optional(),
 })
 export const progressSchema = z.object({
   log: z.array(roundLog), exams: z.array(examResult), reviews: z.record(z.string(), review),
@@ -57,15 +62,18 @@ export interface Derived extends History { best: Record<number, Best>; goodRound
 
 /** Replays the finished rounds. */
 export function replay(log: readonly RoundLog[]): Derived {
-  const d: Derived = { concepts: {}, asked: {}, rounds: {}, best: {}, goodRounds: {} }
+  const d: Derived = { concepts: {}, asked: {}, last: {}, rounds: {}, best: {}, goodRounds: {} }
   ;[...log].sort(byTime).forEach((round, i) => {
-    const mine: Best = { score: total(round.items.map((x) => x.s)), ms: round.ms }
+    const mine: Best = { score: percent(round.items.map((x) => x.s)), ms: round.ms }
     d.rounds[round.level] = (d.rounds[round.level] ?? 0) + 1
-    if (mine.score >= 10) d.goodRounds[round.level] = (d.goodRounds[round.level] ?? 0) + 1
-    if (beats(mine, d.best[round.level])) d.best[round.level] = mine
+    if (mine.score >= GOOD_PERCENT) d.goodRounds[round.level] = (d.goodRounds[round.level] ?? 0) + 1
+    // Rounds had 7 questions until 1.3. They still count for opening levels, but not against full rounds.
+    if (round.level && round.items.length >= ROUND_QUESTIONS && beats(mine, d.best[round.level])) d.best[round.level] = mine
     for (const { q, c, s } of round.items) {
       ;(d.concepts[c] ??= []).push({ s, r: i + 1 })
-      if (q) (d.asked[c] ??= []).push(q)
+      if (!q) continue
+      ;(d.asked[c] ??= []).push(q)
+      d.last[q] = { s, r: i + 1 }
     }
   })
   return d
@@ -84,7 +92,7 @@ export function oldLog(concepts: Record<string, (Attempt | Score)[]>, best: Reco
     const levels = items.map((x) => Number(x.c.split('/')[0]))
     const level = levels.toSorted((a, b) => levels.filter((x) => x === b).length - levels.filter((x) => x === a).length)[0]!
     const points = total(items.map((x) => x.s))
-    const ms = best[level]?.score === points ? best[level].ms : ROUND_MINUTES * 60_000
+    const ms = best[level]?.score === points ? best[level].ms : 20 * 60_000
     return { id: `old-${r}-${level}-${items.map((x) => x.s).join('')}-${ms}`, at: r + 1, level, ms, items }
   })
 }

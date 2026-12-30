@@ -1,4 +1,5 @@
 import { type ReactNode, useEffect, useRef } from 'react'
+import { ROUND_QUESTIONS } from './exam'
 import type { Score } from './round'
 import { T } from './strings'
 
@@ -23,12 +24,12 @@ export function Icon({ name, filled = false }: { name: IconName; filled?: boolea
   )
 }
 
-/** The seven questions as breakers: up is 2 points, middle is 1, down is a miss, empty is still to do. */
-export function Breakers({ scores, count = 7, now = scores.length }: { scores: readonly Score[]; count?: number; now?: number }) {
+/** The questions as breakers: up is 2 points, middle is 1, down is a miss, empty is still to do. */
+export function Breakers({ scores, count = ROUND_QUESTIONS, now = scores.length }: { scores: readonly Score[]; count?: number; now?: number }) {
   const names = [T.breakerMiss, T.breakerHint, T.breakerRight]
   const list = Array.from({ length: count }, (_, i) => scores[i])
   return (
-    <div className="breakers" role="img" aria-label={T.breakers(list.map((s) => (s === undefined ? T.breakerTodo : names[s])).join(', '))}>
+    <div className={count > 7 ? 'breakers many' : 'breakers'} role="img" aria-label={T.breakers(list.map((s) => (s === undefined ? T.breakerTodo : names[s])).join(', '))}>
       {list.map((s, i) => <i key={i} className={`${s === undefined ? '' : `s${s}`} ${i === now ? 'now' : ''}`} />)}
     </div>
   )

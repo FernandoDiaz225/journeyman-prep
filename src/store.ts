@@ -1,23 +1,32 @@
 import { createContext, useContext } from 'react'
 import type { Question } from './bank/schema'
-import { type ExamMode, type ExamRun, endBlock, examRange, examUsed, nextBlock } from './exam'
+import { type ExamMode, type ExamRun, endBlock, examRange, examUsed, keepOldExam, nextBlock } from './exam'
 import { type Derived, type ExamResult, type Progress, type Review, type RoundLog, merge, oldLog, progressSchema, replay, same } from './progress'
 import type { Reviews } from './review'
-import { type Best, type Round, type Score, beats, keyOf, scoreAnswer, total } from './round'
+import { type Best, type Round, type Score, keyOf, scoreAnswer } from './round'
 import type { Sync } from './sync'
 import type { ThemeChoice } from './theme'
 
+export const BREAK_MS = 5 * 60_000
+/** After this much of a round, a break is the first thing offered. */
+export const LONG_ROUND_MS = 15 * 60_000
+
 export type Tab = 'study' | 'progress' | 'exam'
-export interface Result { level: number; ids: string[]; scores: Score[]; ms: number; isBest: boolean; best: Best }
+export interface Result { level: number; ids: string[]; scores: Score[]; ms: number; limit: number; drill?: boolean; isBest: boolean; best: Best | undefined }
 export interface Settings {
-  timer: boolean; theme: ThemeChoice; size: 'normal' | 'large' | 'largest'; font: 'standard' | 'easy'
+  /** Rounds run at exam pace. Off is no clock. */
+  timer: boolean
+  theme: ThemeChoice; size: 'normal' | 'large' | 'largest'; font: 'standard' | 'easy'
   pass: 70 | 75; unlockAll: boolean; examMode: ExamMode
   /** Ask questions nobody has checked yet. They are always labeled. */
   drafts: boolean
+  streak: boolean
 }
 /** concepts, asked, rounds, best and goodRounds are always worked out from the log. */
 export interface State extends Derived {
   tab: Tab
+  /** On a break: when it ends. 0 is no break. */
+  breakUntil: number
   view: 'home' | 'round' | 'result'
   round: Round | null
   result: Result | null
@@ -37,9 +46,9 @@ export interface State extends Derived {
 }
 
 export const INITIAL: State = {
-  tab: 'study', view: 'home', round: null, result: null, log: [], erasedAt: 0, ...replay([]),
+  tab: 'study', breakUntil: 0, view: 'home', round: null, result: null, log: [], erasedAt: 0, ...replay([]),
   exam: null, examShown: null, exams: [], reviews: {}, reviewer: '', search: '', filter: 'all',
-  settings: { timer: true, theme: 'auto', size: 'normal', font: 'standard', pass: 70, unlockAll: false, examMode: 'blocks', drafts: true },
+  settings: { timer: true, theme: 'auto', size: 'normal', font: 'standard', pass: 70, unlockAll: false, examMode: 'blocks', drafts: true, streak: true },
 }
 
 export type Action =
@@ -51,6 +60,8 @@ export type Action =
   | { do: 'next'; questions: Question[]; id: string; at: number }
   | { do: 'merge'; progress: Progress }
   | { do: 'tick'; ms: number }
+  /** until 0 skips or ends the break. */
+  | { do: 'break'; until: number }
   | { do: 'find'; search?: string; filter?: State['filter'] }
   | { do: 'set'; change: Partial<Settings> }
   | { do: 'restore'; state: State }
@@ -83,7 +94,7 @@ export function reduce(s: State, a: Action): State {
       const merged = merge(progressOf(s), a.progress)
       return same(merged, progressOf(s)) ? s : { ...s, ...merged, ...replay(merged.log) }
     }
-    case 'start': return { ...s, tab: 'study', view: 'round', round: a.round, result: null }
+    case 'start': return { ...s, breakUntil: 0, tab: 'study', view: 'round', round: a.round, result: null }
     case 'pick': return r?.checked ? s : patch(s, { picked: a.option })
     case 'check':
       if (!r || r.checked || r.picked === null) return s
@@ -91,17 +102,19 @@ export function reduce(s: State, a: Action): State {
     case 'next': {
       if (!r?.checked) return s
       if (r.index + 1 < r.ids.length) return patch(s, { index: r.index + 1, picked: null, hint: false, checked: false })
-      const mine: Best = { score: total(r.scores), ms: r.elapsedMs }
-      const isBest = beats(mine, s.best[r.level])
-      const best = isBest ? mine : s.best[r.level]!
       const items = a.questions.map((q, i) => ({ q: q.id, c: keyOf(q), s: r.scores[i]! }))
       const log = [...s.log, { id: a.id, at: a.at, level: r.level, ms: r.elapsedMs, items }]
+      const now = replay(log)
+      const best = now.best[r.level]
+      const isBest = !!best && (best.score !== s.best[r.level]?.score || best.ms !== s.best[r.level]?.ms)
       return {
-        ...s, view: 'result', round: null, log, ...replay(log),
-        result: { level: r.level, ids: r.ids, scores: r.scores, ms: mine.ms, isBest, best },
+        ...s, view: 'result', round: null, log, ...now,
+        result: { level: r.level, ids: r.ids, scores: r.scores, ms: r.elapsedMs, limit: r.limit, drill: r.drill, isBest, best },
       }
     }
+    // The clock stops while an answer is on screen.
     case 'tick': return r && !r.paused && !r.checked ? patch(s, { elapsedMs: r.elapsedMs + a.ms }) : s
+    case 'break': return { ...s, view: 'home', breakUntil: a.until }
     case 'find': return { ...s, search: a.search ?? s.search, filter: a.filter ?? s.filter }
     case 'set': return { ...s, settings: { ...s.settings, ...a.change } }
     case 'restore': return a.state
@@ -152,6 +165,10 @@ export function repair(saved: unknown, knownIds: ReadonlySet<string>): State {
   if (!known(s.result)) s.result = null
   if (!known(s.exam)) s.exam = null
   if (!known(s.examShown)) s.examShown = null
+  if (s.exam) s.exam = keepOldExam(s.exam, Date.now())
+  // A round saved before 1.3 keeps its 20 minutes.
+  if (s.round) s.round = { ...s.round, limit: s.round.limit ?? (s.settings.timer ? 20 : 0) }
+  if (s.result) s.result = { ...s.result, limit: s.result.limit ?? 0, best: s.best[s.result.level] }
   if ((s.view === 'round' && !s.round) || (s.view === 'result' && !s.result)) s.view = 'home'
   return patch(s, { paused: true })
 }

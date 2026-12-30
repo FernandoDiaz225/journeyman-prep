@@ -464,5 +464,453 @@
     "status": "draft",
     "verifiedBy": null,
     "verifiedDate": null
+  },
+  {
+    "id": "L4-022",
+    "level": 4,
+    "concept": "raceway-fill",
+    "type": "calculation",
+    "question": "What is the smallest EMT for three 3/0 AWG and one 6 AWG copper THHN conductors?",
+    "options": [
+      "1 1/2 inch",
+      "1 1/4 inch",
+      "2 1/2 inch",
+      "2 inch"
+    ],
+    "answer": 3,
+    "hint": "You need Tables 1, 4 and 5 in Chapter 9.",
+    "explanation": "Add the areas of the wires, then find the first EMT with that much space at 40%.",
+    "steps": [
+      "3 × 0.2679 + 0.0507 = 0.854 square inch",
+      "1 1/2 inch EMT allows 0.814, too small",
+      "2 inch EMT allows 1.342"
+    ],
+    "necSection": "Chapter 9, Tables 1, 4 and 5",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L4-023",
+    "level": 4,
+    "concept": "raceway-fill",
+    "type": "calculation",
+    "question": "How many 10 AWG copper THHN conductors fit in 1-inch EMT?",
+    "options": [
+      "16",
+      "14",
+      "20",
+      "26"
+    ],
+    "answer": 0,
+    "hint": "Use Chapter 9, or the EMT table in Annex C.",
+    "explanation": "1-inch EMT allows 0.346 square inch at 40%, and each wire takes 0.0211.",
+    "steps": [
+      "0.346 ÷ 0.0211 = 16.4",
+      "Round down to 16"
+    ],
+    "necSection": "Chapter 9, Tables 1, 4 and 5",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L4-024",
+    "level": 4,
+    "concept": "metal-raceways",
+    "type": "lookup",
+    "question": "A straight run of 2-inch rigid metal conduit has threaded couplings. What is the greatest spacing between supports?",
+    "options": [
+      "16 feet",
+      "10 feet",
+      "14 feet",
+      "20 feet"
+    ],
+    "answer": 0,
+    "hint": "Larger rigid conduit has its own support table.",
+    "explanation": "Straight runs with threaded couplings may use the longer distances in the table. For 2-inch it is 16 feet.",
+    "necSection": "Table 344.30(B)(2)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L4-025",
+    "level": 4,
+    "concept": "metal-raceways",
+    "type": "lookup",
+    "question": "How must flexible metal conduit normally be fastened?",
+    "options": [
+      "Within 3 feet of each box and every 10 feet",
+      "Within 12 inches of each box and every 6 feet",
+      "Within 12 inches of each box and every 4 1/2 feet",
+      "Within 6 inches of each box and every 3 feet"
+    ],
+    "answer": 2,
+    "hint": "Look in Article 348.",
+    "explanation": "These are also the distances for NM cable. EMT is the one with 3 and 10 feet.",
+    "necSection": "348.30(A)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L4-026",
+    "level": 4,
+    "concept": "nonmetallic-raceways",
+    "type": "calculation",
+    "question": "A 100-foot run of PVC conduit is outdoors, where the temperature changes by 100°F. How much does its length change?",
+    "options": [
+      "2.03 inches",
+      "8.11 inches",
+      "1.22 inches",
+      "4.06 inches"
+    ],
+    "answer": 3,
+    "hint": "There is a table for this in Article 352.",
+    "explanation": "PVC moves about 4 inches per 100 feet for a 100-degree change, so it needs an expansion fitting.",
+    "steps": [
+      "Table value for 100°F: 4.06 inches per 100 feet",
+      "100 ÷ 100 × 4.06 = 4.06 inches"
+    ],
+    "necSection": "Table 352.44",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L4-027",
+    "level": 4,
+    "concept": "nonmetallic-raceways",
+    "type": "lookup",
+    "question": "How close to each box must rigid PVC conduit be fastened?",
+    "options": [
+      "Within 12 inches",
+      "Within 3 feet",
+      "Within 5 feet",
+      "Within 8 inches"
+    ],
+    "answer": 1,
+    "hint": "Look at securing and supporting in Article 352.",
+    "explanation": "PVC is fastened within 3 feet of each box or fitting. The spacing after that depends on the size.",
+    "necSection": "352.30(A)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L4-028",
+    "level": 4,
+    "concept": "cable-assemblies",
+    "type": "lookup",
+    "question": "In an office building, may NM cable be run openly above a suspended ceiling?",
+    "options": [
+      "Yes, if it is supported every 4 1/2 feet",
+      "No, not in that kind of building",
+      "Yes, if the ceiling tiles lift out",
+      "Yes, if the circuit is 20 amps or less"
+    ],
+    "answer": 1,
+    "hint": "Look at uses not permitted in Article 334.",
+    "explanation": "Exposed NM cable in dropped ceilings is only allowed in one-family, two-family and multifamily dwellings.",
+    "necSection": "334.12(A)(2)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L4-029",
+    "level": 4,
+    "concept": "cable-assemblies",
+    "type": "lookup",
+    "question": "From which temperature column is the final ampacity of NM cable taken?",
+    "options": [
+      "75°C",
+      "90°C",
+      "105°C",
+      "60°C"
+    ],
+    "answer": 3,
+    "hint": "Look for ampacity in Article 334.",
+    "explanation": "The conductors inside are rated 90°C, and that rating may be used for corrections. The final result may not be higher than the 60°C value.",
+    "necSection": "334.80",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L4-030",
+    "level": 4,
+    "concept": "physical-protection",
+    "type": "lookup",
+    "question": "Cable is run under a metal-corrugated roof deck. How far must it be from the lowest surface of the decking?",
+    "options": [
+      "1 1/2 inches",
+      "1 1/4 inches",
+      "1 inch",
+      "3 inches"
+    ],
+    "answer": 0,
+    "hint": "Look for roof decking in 300.4.",
+    "explanation": "Roofing screws come through the deck, so cables, raceways and boxes stay 1 1/2 inches below it.",
+    "necSection": "300.4(E)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L4-031",
+    "level": 4,
+    "concept": "physical-protection",
+    "type": "lookup",
+    "question": "Direct-buried cable comes up out of the ground on a pole. To what height above grade must it be protected?",
+    "options": [
+      "6 feet",
+      "8 feet",
+      "10 feet",
+      "12 feet"
+    ],
+    "answer": 1,
+    "hint": "Look at protection from damage in 300.5.",
+    "explanation": "Protection starts at the required burial depth, but not more than 18 inches down, and goes to 8 feet above grade.",
+    "necSection": "300.5(D)(1)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L4-032",
+    "level": 4,
+    "concept": "underground",
+    "type": "lookup",
+    "question": "What is the minimum cover for rigid metal conduit under a lawn?",
+    "options": [
+      "12 inches",
+      "6 inches",
+      "18 inches",
+      "24 inches"
+    ],
+    "answer": 1,
+    "hint": "Each wiring method has its own column.",
+    "explanation": "Rigid and intermediate metal conduit are strong enough for 6 inches. PVC needs 18.",
+    "necSection": "Table 300.5",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L4-033",
+    "level": 4,
+    "concept": "underground",
+    "type": "lookup",
+    "question": "PVC conduit crosses under a public street. What is the minimum cover?",
+    "options": [
+      "24 inches",
+      "18 inches",
+      "12 inches",
+      "36 inches"
+    ],
+    "answer": 0,
+    "hint": "The location row matters more than the wiring method here.",
+    "explanation": "Under streets, roads, alleys and parking lots every column asks for 24 inches.",
+    "necSection": "Table 300.5",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L4-034",
+    "level": 4,
+    "concept": "box-fill",
+    "type": "calculation",
+    "question": "A 4-inch square box, 1 1/2 inches deep, holds only 12 AWG conductors and no devices or clamps. How many are allowed?",
+    "options": [
+      "8",
+      "10",
+      "9",
+      "13"
+    ],
+    "answer": 2,
+    "hint": "Find the volume of the box in Article 314.",
+    "explanation": "The box has 21.0 cubic inches and each 12 AWG conductor needs 2.25.",
+    "steps": [
+      "21.0 ÷ 2.25 = 9.3",
+      "Round down to 9"
+    ],
+    "necSection": "Table 314.16(A)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L4-035",
+    "level": 4,
+    "concept": "box-fill",
+    "type": "calculation",
+    "question": "A box has internal clamps, two duplex receptacles and three 12/2 NM cables with grounds. What is the minimum box volume?",
+    "options": [
+      "27.0 cubic inches",
+      "22.5 cubic inches",
+      "24.75 cubic inches",
+      "31.5 cubic inches"
+    ],
+    "answer": 0,
+    "hint": "Count everything as conductors first.",
+    "explanation": "All grounds together count once, all clamps once, and each device counts twice.",
+    "steps": [
+      "6 wires + 1 ground + 1 clamp + 4 for two devices = 12",
+      "12 × 2.25 = 27.0 cubic inches"
+    ],
+    "necSection": "314.16(B)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L4-036",
+    "level": 4,
+    "concept": "pull-boxes",
+    "type": "calculation",
+    "question": "Two 3-inch conduits enter the same wall of a pull box, and the same 4/0 AWG conductors go in one and out the other. How far apart must they be?",
+    "options": [
+      "24 inches",
+      "12 inches",
+      "9 inches",
+      "18 inches"
+    ],
+    "answer": 3,
+    "hint": "The rule is in the part on angle and U pulls.",
+    "explanation": "Raceways with the same conductors must be six times the larger size apart.",
+    "steps": [
+      "6 × 3 = 18 inches"
+    ],
+    "necSection": "314.28(A)(2)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L4-037",
+    "level": 4,
+    "concept": "pull-boxes",
+    "type": "calculation",
+    "question": "A straight-pull box has one 4-inch and two 2-inch conduits on each end, all with 4/0 AWG conductors. What is the minimum length?",
+    "options": [
+      "36 inches",
+      "32 inches",
+      "24 inches",
+      "64 inches"
+    ],
+    "answer": 1,
+    "hint": "Do you add the smaller conduits for a straight pull?",
+    "explanation": "A straight pull needs eight times the largest conduit. The others are only added for angle pulls.",
+    "steps": [
+      "8 × 4 = 32 inches"
+    ],
+    "necSection": "314.28(A)(1)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L4-038",
+    "level": 4,
+    "concept": "panelboards",
+    "type": "lookup",
+    "question": "A plug-in breaker is backfed and used as the main of a panelboard. What extra does it need?",
+    "options": [
+      "A handle with a red marking",
+      "A built-in GFCI device",
+      "A second handle tie on the breaker",
+      "A fastener that holds it in place"
+    ],
+    "answer": 3,
+    "hint": "Look for back-fed devices in 408.36.",
+    "explanation": "A backfed breaker stays live on its terminals when pulled out, so it needs a fastener besides the normal pull.",
+    "necSection": "408.36(D)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L4-039",
+    "level": 4,
+    "concept": "panelboards",
+    "type": "lookup",
+    "question": "A panelboard is fed by a three-phase, four-wire delta system. Which bus must be the one with the higher voltage to ground?",
+    "options": [
+      "A phase",
+      "C phase",
+      "B phase",
+      "Any phase that is marked"
+    ],
+    "answer": 2,
+    "hint": "Look at phase arrangement in Article 408.",
+    "explanation": "The high leg goes on B, and its conductors are marked orange.",
+    "necSection": "408.3(E)(1)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L4-040",
+    "level": 4,
+    "concept": "flexible-cords",
+    "type": "lookup",
+    "question": "A 12 AWG, three-conductor SOOW cord feeds a 120-volt tool, so only two of its wires carry current. What is its ampacity?",
+    "options": [
+      "20 amps",
+      "30 amps",
+      "25 amps",
+      "15 amps"
+    ],
+    "answer": 2,
+    "hint": "The cord ampacity table has two columns.",
+    "explanation": "With two current-carrying conductors use Column B. With three, Column A gives 20 amps.",
+    "necSection": "Table 400.5(A)(1)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null,
+    "reviewNote": "Confirm the column letters."
+  },
+  {
+    "id": "L4-041",
+    "level": 4,
+    "concept": "flexible-cords",
+    "type": "lookup",
+    "question": "What color may mark the equipment grounding conductor in a flexible cord?",
+    "options": [
+      "White, or white with a green stripe",
+      "Gray, or gray with a yellow stripe",
+      "Green, or green with a yellow stripe",
+      "Black, or black with a green stripe"
+    ],
+    "answer": 2,
+    "hint": "It matches the rule for building wire.",
+    "explanation": "White and gray are for the grounded conductor.",
+    "necSection": "400.23",
+    "difficulty": 1,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
   }
 ]

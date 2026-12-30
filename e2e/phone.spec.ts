@@ -18,8 +18,8 @@ test.beforeEach(async ({ page }) => { await page.goto('/'); await expect(main(pa
 
 test('plays a round to the results and updates progress', async ({ page }) => {
   await main(page, 'Start round').click()
-  for (let i = 0; i < 7; i++) {
-    await expect(page.locator('.round .meta').first()).toContainText(`Question ${i + 1} of 7`)
+  for (let i = 0; i < 14; i++) {
+    await expect(page.locator('.round .meta').first()).toContainText(`Question ${i + 1} of 14`)
     await expect(main(page, 'Pick an answer')).toBeDisabled()
     if (i === 0) { await page.getByRole('button', { name: /Show hint/ }).click(); await page.screenshot({ path: 'test-results/q.png' }) }
     await page.locator('.options button').first().click()
@@ -27,9 +27,9 @@ test('plays a round to the results and updates progress', async ({ page }) => {
     await expect(page.locator('.options .good')).toHaveCount(1)
     if (i === 1) await page.screenshot({ path: 'test-results/answer.png' })
     await fits(page)
-    await main(page, i < 6 ? 'Next question' : 'See results').click()
+    await main(page, i < 13 ? 'Next question' : 'See results').click()
   }
-  await expect(page.getByText('out of 14')).toBeVisible()
+  await expect(page.getByText('of 28 points')).toBeVisible()
   await page.screenshot({ path: 'test-results/result.png' })
   await main(page, 'Progress').click()
   await expect(page.locator('.status:not(.untested)').first()).toBeVisible()
@@ -56,7 +56,7 @@ test('comes back paused where it left off after the app closes', async ({ page }
 test('search ignores accents and survives switching tabs', async ({ page }) => {
   await main(page, 'Progress').click()
   await page.getByRole('searchbox').fill('BÓX')
-  await expect(page.locator('.pane[data-on=true] .rows .row')).toHaveText([/Box fill/, /junction boxes/])
+  await expect(page.locator('.pane[data-on=true] section .rows .row')).toHaveText([/Box fill/, /junction boxes/])
   await main(page, 'Study').click()
   await main(page, 'Progress').click()
   await expect(page.getByRole('searchbox')).toHaveValue('BÓX')
@@ -79,6 +79,132 @@ test('works at the largest text size, and tap areas are at least 44px', async ({
   }
 })
 
+test('checks a question after answering, then sends it', async ({ page, context, browserName }) => {
+  await main(page, 'Start round').click()
+  await page.locator('.options button').first().click()
+  await main(page, 'Check answer').click()
+  await main(page, 'Yes, it agrees').click()
+  await expect(main(page, 'Save')).toBeDisabled()
+  await page.getByLabel('Your name').fill('Test Person')
+  await main(page, 'Save').click()
+  await expect(page.getByText('You checked this one')).toBeVisible()
+  await main(page, 'Next question').click()
+  await page.locator('.options button').first().click()
+  await main(page, 'Check answer').click()
+  await page.locator('.check').scrollIntoViewIfNeeded()
+  await page.screenshot({ path: 'test-results/check.png' })
+  await main(page, 'Something is off').click()
+  await page.getByLabel('What does the book say?').fill('It says 6 feet')
+  await page.screenshot({ path: 'test-results/off.png' })
+  await main(page, 'Save').click()
+  await expect(page.getByText('You marked this one as off')).toBeVisible()
+  await main(page, 'Back to levels').click()
+  const send = page.locator('.pane[data-on=true]').getByRole('button', { name: /Send your checks/ })
+  await expect(send).toContainText('1 agree, 1 off')
+  if (browserName !== 'chromium') return
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+  await page.evaluate(() => Object.defineProperty(navigator, 'share', { value: undefined }))
+  await send.click()
+  await expect(page.getByText('Copied')).toBeVisible()
+  const text = await page.evaluate(() => navigator.clipboard.readText())
+  expect(text).toMatch(/^Journeyman Prep checks\n/)
+  expect(text).toMatch(/OK L1-\d{3} \w+ \d{4}-\d\d-\d\d Test Person/)
+  expect(text).toContain('Test Person: It says 6 feet')
+})
+
+test('counts a streak and lists the code books', async ({ page }) => {
+  await page.getByRole('button', { name: /Start a streak/ }).click()
+  await expect(page.locator('.week li')).toHaveCount(7)
+  await main(page, 'Close').click()
+  await main(page, 'Start round').click()
+  for (let i = 0; i < 14; i++) {
+    await page.locator('.options button').first().click()
+    await main(page, 'Check answer').click()
+    await main(page, i < 13 ? 'Next question' : 'See results').click()
+  }
+  await main(page, 'Back to levels').first().click()
+  await page.screenshot({ path: 'test-results/streakhome.png' })
+  await page.getByRole('button', { name: /1 day streak/ }).click()
+  await expect(page.locator('.week .done')).toHaveCount(1)
+  await page.screenshot({ path: 'test-results/streak.png' })
+  await main(page, 'Close').click()
+  await main(page, 'Settings').click()
+  await page.getByRole('button', { name: /^Code books/ }).click()
+  await expect(page.getByText('For ICC exam R17')).toBeVisible()
+  await page.screenshot({ path: 'test-results/books.png' })
+  await main(page, 'Close').last().click()
+  await page.getByRole('switch', { name: /Show streak/ }).click()
+  await main(page, 'Close').click()
+  await expect(page.getByRole('button', { name: /day streak/ })).toHaveCount(0)
+})
+
+test('asks for 42 minutes or unlimited before a round', async ({ page }) => {
+  await page.screenshot({ path: 'test-results/choice.png' })
+  await main(page, 'Unlimited').click()
+  await main(page, 'Start round').click()
+  await expect(page.getByRole('timer')).toContainText('so far')
+  await main(page, 'Back to levels').click()
+  await main(page, 'Discard round').click()
+  await main(page, '42 minutes').click()
+  await main(page, 'Start round').click()
+  await expect(page.getByRole('timer')).toContainText(/(42:00|41:5\d) left/)
+})
+
+test('offers a break after a full length round, which counts down', async ({ page }) => {
+  await page.clock.install()
+  await main(page, 'Start round').click()
+  for (let i = 0; i < 14; i++) {
+    await page.locator('.options button').first().click()
+    await page.clock.runFor(2 * 60_000)
+    await main(page, 'Check answer').click()
+    await page.clock.runFor(1000)
+    await main(page, i < 13 ? 'Next question' : 'See results').click()
+  }
+  await expect(page.getByText(/Finished in 2[78]:/)).toBeVisible()
+  await page.screenshot({ path: 'test-results/focus.png' })
+  await main(page, 'Take a 5 minute break').click()
+  await expect(page.locator('.countdown')).toHaveText('5:00')
+  await page.screenshot({ path: 'test-results/rest.png' })
+  await page.clock.runFor(5 * 60_000 + 1000)
+  await expect(page.getByText('Break is over')).toBeVisible()
+  await main(page, 'Back to it').click()
+  await expect(main(page, 'Start round')).toBeVisible()
+})
+
+test('practices misses and quick drills from the Progress tab', async ({ page }) => {
+  await main(page, 'Start round').click()
+  for (let i = 0; i < 14; i++) {
+    // A hint counts as something to go over, so every round leaves at least one.
+    if (i === 0) await page.getByRole('button', { name: /Show hint/ }).click()
+    await page.locator('.options button').first().click()
+    await main(page, 'Check answer').click()
+    await main(page, i < 13 ? 'Next question' : 'See results').click()
+  }
+  const missed = await page.locator('.round .rows .row').count()
+  await main(page, 'Back to levels').first().click()
+  await main(page, 'Progress').click()
+  await page.screenshot({ path: 'test-results/practice.png' })
+  await page.getByRole('button', { name: /Practice your misses/ }).click()
+  await expect(page.locator('dialog .rows .row')).toHaveCount(missed)
+  await page.screenshot({ path: 'test-results/misses.png' })
+  await page.getByRole('button', { name: /^Practice \d/ }).click()
+  const asked = Math.min(missed, 7)
+  for (let i = 0; i < asked; i++) {
+    await expect(page.locator('.round .meta').first()).toContainText(`Question ${i + 1} of ${asked}`)
+    await page.locator('.options button').first().click()
+    await main(page, 'Check answer').click()
+    await main(page, i < asked - 1 ? 'Next question' : 'See results').click()
+  }
+  await expect(page.getByText(`of ${asked * 2} points`)).toBeVisible()
+  await page.screenshot({ path: 'test-results/missresult.png' })
+  await main(page, 'Back to levels').first().click()
+  await main(page, 'Progress').click()
+  await page.getByRole('button', { name: /Quick drill/ }).click()
+  await main(page, 'Start drill').click()
+  await expect(page.getByRole('timer')).toContainText(/(5:00|4:5\d) left/)
+  await expect(page.locator('.round .meta').first()).toContainText('Question 1 of 7')
+})
+
 test('erasing progress can be undone', async ({ page }) => {
   await main(page, 'Start round').click()
   await main(page, 'Back to levels').click()
@@ -92,11 +218,11 @@ test('erasing progress can be undone', async ({ page }) => {
 test('runs an exam block, a break and an early finish', async ({ page }) => {
   await main(page, 'Exam').click()
   await main(page, 'Start exam').click()
-  for (let i = 0; i < 7; i++) {
+  for (let i = 0; i < 14; i++) {
     await expect(page.locator('.round .meta')).toContainText(`Question ${i + 1} of 80`)
     if (i !== 2) await page.locator('.options button').first().click()
     if (i === 2) await main(page, 'Flag this question').click()
-    if (i < 6) await main(page, 'Next').click()
+    if (i < 13) await main(page, 'Next').click()
   }
   await page.screenshot({ path: 'test-results/examrun.png' })
   await main(page, 'Review and finish').click()
@@ -105,11 +231,11 @@ test('runs an exam block, a break and an early finish', async ({ page }) => {
   // The real clock keeps going after a reload, and answers are kept.
   await page.reload()
   await main(page, 'All questions').click()
-  await expect(page.locator('.numbers .done')).toHaveCount(6)
+  await expect(page.locator('.numbers .done')).toHaveCount(13)
   await main(page, 'End this block').click()
   await expect(page.getByText('Take a break')).toBeVisible()
   await main(page, 'Start block 2').click()
-  await expect(page.locator('.round .meta')).toContainText('Question 8 of 80')
+  await expect(page.locator('.round .meta')).toContainText('Question 15 of 80')
   await main(page, 'Study').click()
   await expect(page.locator('.mini')).toContainText('Exam in progress')
   await page.locator('.mini').click()
@@ -172,7 +298,7 @@ test('works with no internet after the first load', async ({ page, context, brow
   await context.setOffline(true)
   await page.reload()
   await main(page, 'Start round').click()
-  await expect(page.locator('.round .meta').first()).toContainText('Question 1 of 7')
+  await expect(page.locator('.round .meta').first()).toContainText('Question 1 of 14')
   await main(page, 'Back to levels').click()
   await main(page, 'Settings').click()
   await page.getByRole('button', { name: /^Review questions/ }).click()

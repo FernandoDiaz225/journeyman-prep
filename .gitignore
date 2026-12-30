@@ -3,3 +3,4 @@ dist
 dist-preview
 .wrangler
 test-results
+checks.txt

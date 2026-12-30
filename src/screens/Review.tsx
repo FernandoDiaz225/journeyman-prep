@@ -2,10 +2,12 @@ import { useState } from 'react'
 import { BANK } from '../bank'
 import { type Question, questionSchema } from '../bank/schema'
 import { download, today } from '../db'
+import { current, fingerprint } from '../checks'
 import { exportFiles, hasReview } from '../review'
 import { useApp } from '../store'
 import { T } from '../strings'
 import { Icon, Segments, Sheet } from '../ui'
+import { BookLink, SendChecks } from './Extras'
 import { cite, conceptName } from './Round'
 
 const DRAFTS = BANK.filter((q) => q.status === 'draft')
@@ -18,7 +20,9 @@ export default function Review({ startId, onClose }: { startId: string | null; o
   const [editing, setEditing] = useState(false)
   const [exporting, setExporting] = useState(false)
 
-  const verdict = (q: Question) => s.reviews[q.id]?.verdict ?? null
+  const original = (id: string) => BANK.find((x) => x.id === id)!
+  const saved = (q: Question) => current(original(q.id), s.reviews[q.id])
+  const verdict = (q: Question) => saved(q)?.verdict ?? null
   const matches = DRAFTS.filter((q) => q.level === level && (verdict(q) ?? 'toCheck') === show)
   const q = id ? byId.get(id) : undefined
   const back = () => { setEditing(false); if (id && !startId) setId(null); else onClose() }
@@ -27,7 +31,7 @@ export default function Review({ startId, onClose }: { startId: string | null; o
     if (!q) return
     if (choice === 'approved' && !s.reviewer.trim()) return toast({ text: T.nameNeeded })
     const before = s.reviews[q.id] ?? null
-    act({ do: 'review', id: q.id, review: { ...before, verdict: choice, by: s.reviewer.trim() || null, date: today() }, at: Date.now() })
+    act({ do: 'review', id: q.id, review: { ...saved(q), verdict: choice, by: s.reviewer.trim() || null, date: today(), of: fingerprint(original(q.id)) }, at: Date.now() })
     toast({ text: choice === 'approved' ? T.approved : T.rejected, label: T.undo, run: () => act({ do: 'review', id: q.id, review: before, at: Date.now() }) })
     if (startId) return onClose()
     setId(matches[matches.findIndex((x) => x.id === q.id) + 1]?.id ?? null)
@@ -43,6 +47,7 @@ export default function Review({ startId, onClose }: { startId: string | null; o
       {!q ? (
         <div className="round-body">
           <p>{T.reviewIntro}</p>
+          <SendChecks />
           <Segments label={T.filterLevel} value={level} options={[1, 2, 3, 4, 5, 6, 7].map((n) => [n, String(n)])} onPick={setLevel} />
           <Segments label={T.review} value={show} options={[['toCheck', T.toCheck], ['approved', T.approved], ['rejected', T.rejected]]} onPick={setShow} />
           {matches.length === 0 && <p className="empty">{T.noneToReview}</p>}
@@ -51,20 +56,21 @@ export default function Review({ startId, onClose }: { startId: string | null; o
           </ul>
         </div>
       ) : editing ? (
-        <Editor q={q} onCancel={() => setEditing(false)} onSave={(edited) => { act({ do: 'review', id: q.id, review: { verdict: null, by: null, date: null, edited }, at: Date.now() }); setEditing(false) }} />
+        <Editor q={q} onCancel={() => setEditing(false)} onSave={(edited) => { act({ do: 'review', id: q.id, review: { verdict: null, by: null, date: null, edited, of: fingerprint(original(q.id)) }, at: Date.now() }); setEditing(false) }} />
       ) : (
         <>
           <div className="round-body" key={q.id}>
             <p className="meta">{q.id} · {conceptName(q)}</p>
             <h1>{q.question}</h1>
             <ul className="options">{q.options.map((o, i) => <li key={o} className={i === q.answer ? 'good' : ''}><span className="grow">{o}</span>{i === q.answer && <b>{T.rightAnswer}<Icon name="check" /></b>}</li>)}</ul>
-            <h3>{T.lookIn}</h3><p>{cite(q)}</p>
+            <h3>{T.lookIn}</h3><p>{cite(q)}</p><BookLink />
+            {saved(q)?.note && <><h3>{T.whatBookSays}</h3><p>{saved(q)!.note}</p></>}
             {q.reviewNote && <><h3>{T.lookFor}</h3><p>{q.reviewNote}</p></>}
             <h3>{T.explanation}</h3><p>{q.explanation}</p>
             {q.steps && <ol className="steps">{q.steps.map((x) => <li key={x}>{x}</li>)}</ol>}
             <h3>{T.hint}</h3><p>{q.hint}</p>
             {q.status === 'verified' && <p className="note">{T.approvedBy(q.verifiedBy ?? '', q.verifiedDate ?? '')}</p>}
-            {hasReview(s.reviews[q.id])
+            {hasReview(saved(q))
               ? <button className="text" onClick={() => act({ do: 'review', id: q.id, review: null, at: Date.now() })}>{T.undoVerdict}</button>
               : <label className="field">{T.yourName}<input id="reviewer" value={s.reviewer} autoComplete="name" onChange={(e) => act({ do: 'reviewer', name: e.target.value })} /></label>}
           </div>

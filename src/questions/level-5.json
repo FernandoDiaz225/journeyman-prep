@@ -454,5 +454,448 @@
     "status": "draft",
     "verifiedBy": null,
     "verifiedDate": null
+  },
+  {
+    "id": "L5-022",
+    "level": 5,
+    "concept": "luminaires",
+    "type": "calculation",
+    "question": "A store has 20 feet of lighting track. What load does it add to the feeder calculation, before any factor for continuous load?",
+    "options": [
+      "3,000 volt-amps",
+      "1,800 volt-amps",
+      "750 volt-amps",
+      "1,500 volt-amps"
+    ],
+    "answer": 3,
+    "hint": "Look at specific lighting loads in Article 220.",
+    "explanation": "Outside of dwellings, every 2 feet of track counts as 150 volt-amps.",
+    "steps": [
+      "20 ÷ 2 = 10",
+      "10 × 150 = 1,500 volt-amps"
+    ],
+    "necSection": "220.43(B)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L5-023",
+    "level": 5,
+    "concept": "luminaires",
+    "type": "lookup",
+    "question": "A ceiling box is listed for paddle fans but has no weight marked on it. What is the heaviest fan it may support?",
+    "options": [
+      "50 pounds",
+      "35 pounds",
+      "70 pounds",
+      "25 pounds"
+    ],
+    "answer": 1,
+    "hint": "Look for ceiling fans in 314.27.",
+    "explanation": "A listed fan box may hold up to 70 pounds, but above 35 pounds the weight must be marked on it.",
+    "necSection": "314.27(C)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L5-024",
+    "level": 5,
+    "concept": "recessed-closet",
+    "type": "lookup",
+    "question": "A surface-mounted LED luminaire with an enclosed light source is on a closet ceiling. How far must it be from the storage space?",
+    "options": [
+      "12 inches",
+      "6 inches",
+      "3 inches",
+      "24 inches"
+    ],
+    "answer": 0,
+    "hint": "Closets have their own section in Article 410.",
+    "explanation": "Surface-mounted enclosed LED and incandescent types need 12 inches. Fluorescent and recessed types need 6.",
+    "necSection": "410.16(C)(1)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L5-025",
+    "level": 5,
+    "concept": "recessed-closet",
+    "type": "lookup",
+    "question": "A recessed LED luminaire with an enclosed light source is in a clothes closet. How far must it be from the storage space?",
+    "options": [
+      "12 inches",
+      "3 inches",
+      "No distance is required",
+      "6 inches"
+    ],
+    "answer": 3,
+    "hint": "Compare surface-mounted and recessed types.",
+    "explanation": "Recessed luminaires put less heat into the closet, so 6 inches is enough.",
+    "necSection": "410.16(C)(3)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L5-026",
+    "level": 5,
+    "concept": "receptacles",
+    "type": "lookup",
+    "question": "The outdoor receptacle at the front of a one-family house may be no higher than how far above grade to count as the required one?",
+    "options": [
+      "6 1/2 feet",
+      "4 feet",
+      "5 1/2 feet",
+      "8 feet"
+    ],
+    "answer": 0,
+    "hint": "Look at outdoor outlets in 210.52.",
+    "explanation": "One is needed at the front and one at the back, reachable from grade and not over 6 1/2 feet high.",
+    "necSection": "210.52(E)(1)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L5-027",
+    "level": 5,
+    "concept": "receptacles",
+    "type": "lookup",
+    "question": "How is an isolated ground receptacle identified?",
+    "options": [
+      "By a green dot on its face",
+      "By an orange triangle on its face",
+      "By a red cover plate",
+      "By the letters GFCI"
+    ],
+    "answer": 1,
+    "hint": "Look in 406.3.",
+    "explanation": "The orange triangle shows that its ground contact is insulated from the mounting strap. A green dot means hospital grade.",
+    "necSection": "406.3(D)",
+    "difficulty": 1,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L5-028",
+    "level": 5,
+    "concept": "switches",
+    "type": "lookup",
+    "question": "Three-way and four-way switches must be wired so that all the switching is done in which conductor?",
+    "options": [
+      "The grounded one",
+      "The equipment grounding one",
+      "The ungrounded one",
+      "Either one, if the box is grounded"
+    ],
+    "answer": 2,
+    "hint": "Look at switch connections in 404.2.",
+    "explanation": "Switching the neutral would leave the lampholder live with the light off.",
+    "necSection": "404.2(A)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L5-029",
+    "level": 5,
+    "concept": "switches",
+    "type": "lookup",
+    "question": "Switches are ganged in one box with no barriers between them. What is the highest voltage allowed between adjacent devices?",
+    "options": [
+      "120 volts",
+      "277 volts",
+      "300 volts",
+      "600 volts"
+    ],
+    "answer": 2,
+    "hint": "Think of two 277-volt switches on different phases.",
+    "explanation": "Two phases of a 480Y/277-volt system have 480 volts between them, so they need a barrier.",
+    "necSection": "404.8(B)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L5-030",
+    "level": 5,
+    "concept": "appliances",
+    "type": "lookup",
+    "question": "A permanently connected appliance is rated over 300 volt-amps. When may its branch-circuit breaker serve as the disconnect?",
+    "options": [
+      "If it is in sight or can be locked open",
+      "If it is on the same floor",
+      "Only if it is a two-pole breaker",
+      "If the breaker is marked for HACR use"
+    ],
+    "answer": 0,
+    "hint": "Look at Part III of Article 422.",
+    "explanation": "The person working on the appliance must be able to see the breaker or lock it.",
+    "necSection": "422.31(B)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L5-031",
+    "level": 5,
+    "concept": "appliances",
+    "type": "lookup",
+    "question": "What kind of branch circuit does central heating equipment, such as a gas furnace, need?",
+    "options": [
+      "A 20-amp small-appliance circuit",
+      "An individual branch circuit",
+      "Any general lighting circuit",
+      "A circuit with GFCI protection"
+    ],
+    "answer": 1,
+    "hint": "Look at Part II of Article 422.",
+    "explanation": "A problem on another load must not shut off the heat. Pumps, humidifiers and the like that belong to the furnace may share it.",
+    "necSection": "422.12",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L5-032",
+    "level": 5,
+    "concept": "water-heaters",
+    "type": "calculation",
+    "question": "A 50-gallon water heater is rated 5,500 watts at 240 volts. What is the smallest standard breaker that meets the continuous load rule?",
+    "options": [
+      "25 amps",
+      "35 amps",
+      "40 amps",
+      "30 amps"
+    ],
+    "answer": 3,
+    "hint": "Water heaters up to a certain size count as continuous.",
+    "explanation": "Take 125% of the current, then the next standard size.",
+    "steps": [
+      "5,500 ÷ 240 = 22.9 amps",
+      "22.9 × 1.25 = 28.6 amps",
+      "Next standard size: 30 amps"
+    ],
+    "necSection": "422.13",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L5-033",
+    "level": 5,
+    "concept": "water-heaters",
+    "type": "calculation",
+    "question": "A 4,500-watt, 240-volt water heater has no breaker size on its nameplate. What is the largest standard breaker allowed for it?",
+    "options": [
+      "30 amps",
+      "20 amps",
+      "25 amps",
+      "40 amps"
+    ],
+    "answer": 0,
+    "hint": "Look at single non-motor-operated appliances in 422.11.",
+    "explanation": "The limit is 150% of the rated current. If that is not standard, the next size up is allowed.",
+    "steps": [
+      "4,500 ÷ 240 = 18.75 amps",
+      "18.75 × 1.50 = 28.1 amps",
+      "Next standard size: 30 amps"
+    ],
+    "necSection": "422.11(E)(3)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L5-034",
+    "level": 5,
+    "concept": "space-heating",
+    "type": "calculation",
+    "question": "Four 2,000-watt, 240-volt baseboard heaters are on one branch circuit. What is the minimum ampacity of its conductors, to the nearest tenth?",
+    "options": [
+      "33.3 amps",
+      "26.7 amps",
+      "41.7 amps",
+      "50.0 amps"
+    ],
+    "answer": 2,
+    "hint": "Fixed electric space heating is treated as continuous.",
+    "explanation": "Add the watts, find the current and take 125%.",
+    "steps": [
+      "4 × 2,000 = 8,000 watts",
+      "8,000 ÷ 240 = 33.3 amps",
+      "33.3 × 1.25 = 41.7 amps"
+    ],
+    "necSection": "424.3(B)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L5-035",
+    "level": 5,
+    "concept": "space-heating",
+    "type": "lookup",
+    "question": "A permanent baseboard heater has factory-installed receptacles. How may they be used in a living room?",
+    "options": [
+      "As the required ones, on the heater circuit",
+      "Only as extras, never as the required ones",
+      "Only for appliances under 300 watts",
+      "As the required ones, but not on the heater circuit"
+    ],
+    "answer": 3,
+    "hint": "Look in 424.9, or at the start of 210.52.",
+    "explanation": "They may count for the wall space the heater covers, but they must be on another circuit.",
+    "necSection": "424.9",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L5-036",
+    "level": 5,
+    "concept": "air-conditioning",
+    "type": "calculation",
+    "question": "An air conditioner's compressor has a rated-load current of 18 amps. What is the largest standard breaker allowed at first, before the unit has trouble starting?",
+    "options": [
+      "35 amps",
+      "40 amps",
+      "30 amps",
+      "45 amps"
+    ],
+    "answer": 2,
+    "hint": "Read whether 440.22 lets you round up.",
+    "explanation": "The device may not exceed 175%, so round down. Only if it will not start may you go up to 225%.",
+    "steps": [
+      "18 × 1.75 = 31.5 amps",
+      "Largest standard size not above it: 30 amps"
+    ],
+    "necSection": "440.22(A)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L5-037",
+    "level": 5,
+    "concept": "air-conditioning",
+    "type": "lookup",
+    "question": "A cord-and-plug room air conditioner is alone on its branch circuit. What part of the circuit rating may it use at most?",
+    "options": [
+      "50%",
+      "100%",
+      "80%",
+      "125%"
+    ],
+    "answer": 2,
+    "hint": "Look at Part VII of Article 440.",
+    "explanation": "It is 80% on its own circuit, and 50% if the circuit also supplies lights or other loads.",
+    "necSection": "440.62(B)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L5-038",
+    "level": 5,
+    "concept": "disconnects",
+    "type": "lookup",
+    "question": "An outdoor air conditioner has a disconnect mounted on the unit. Where on the unit may it not be?",
+    "options": [
+      "On the side that faces the house",
+      "On a panel that opens for service",
+      "Within 3 feet of the ground",
+      "On a surface that is painted"
+    ],
+    "answer": 1,
+    "hint": "Look at the location rule in Article 440.",
+    "explanation": "It must not be on a panel that has to come off to reach the equipment, and it must not cover the nameplate.",
+    "necSection": "440.14",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L5-039",
+    "level": 5,
+    "concept": "disconnects",
+    "type": "lookup",
+    "question": "The code says a disconnect must be lockable in the open position. What must be true of the part that holds the lock?",
+    "options": [
+      "It is taken off after each use of the lock",
+      "It stays in place with or without the lock",
+      "It is painted red so that it can be seen",
+      "It is kept at the main service panel"
+    ],
+    "answer": 1,
+    "hint": "One section in Article 110 covers all such disconnects.",
+    "explanation": "A loose clamp that a worker has to bring does not count.",
+    "necSection": "110.25",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L5-040",
+    "level": 5,
+    "concept": "controllers",
+    "type": "lookup",
+    "question": "What is the largest overcurrent device allowed for an 18 AWG Class 1 control circuit conductor?",
+    "options": [
+      "7 amps",
+      "5 amps",
+      "10 amps",
+      "15 amps"
+    ],
+    "answer": 0,
+    "hint": "Look at Class 1 circuits in Article 725.",
+    "explanation": "18 AWG is limited to 7 amps and 16 AWG to 10. From 14 AWG up, the normal ampacity rules apply.",
+    "necSection": "725.43",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L5-041",
+    "level": 5,
+    "concept": "controllers",
+    "type": "theory",
+    "question": "How are the normally closed contacts of a motor overload relay connected?",
+    "options": [
+      "In parallel with the contactor coil",
+      "In series with the motor leads",
+      "Across the Start button",
+      "In series with the contactor coil"
+    ],
+    "answer": 3,
+    "hint": "What has to happen to the coil when the motor overheats?",
+    "explanation": "When the relay trips, its contacts open and cut power to the coil. The contactor drops out and stops the motor.",
+    "necSection": "Theory: motor control",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
   }
 ]

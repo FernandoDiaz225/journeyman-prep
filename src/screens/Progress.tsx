@@ -4,6 +4,7 @@ import { type Status, conceptStatus, fold } from '../round'
 import { useApp } from '../store'
 import { T } from '../strings'
 import { Icon, Sheet } from '../ui'
+import { Practice } from './Practice'
 
 const INFO: Record<Status, [string, string]> = {
   untested: [T.untested, T.statusUntested], needsWork: [T.needsWork, T.statusNeedsWork],
@@ -22,6 +23,7 @@ export function Progress() {
   const found = all.filter((c) => (s.filter === 'all' || c.status === s.filter) && words.every((w) => fold(c.name).includes(w)))
   return (
     <>
+      <Practice />
       <h2>{T.masteredCount(mastered, all.length)}</h2>
       <div className="meter"><i style={{ width: `${(mastered / all.length) * 100}%` }} /></div>
       <p className="meta">{T.masteredHow}</p>

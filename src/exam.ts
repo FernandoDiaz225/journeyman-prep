@@ -4,10 +4,17 @@ import { groupByConcept, shuffle } from './round'
 
 export const EXAM_QUESTIONS = 80
 export const EXAM_MINUTES = 240
-export const ROUND_QUESTIONS = 7
-export const ROUND_MINUTES = 20
+/** The exam gives 3 minutes per question. A study round runs at the same pace: 14 questions in 42 minutes. */
+export const MINUTES_PER_QUESTION = EXAM_MINUTES / EXAM_QUESTIONS
+export const ROUND_QUESTIONS = 14
+export const ROUND_MINUTES = ROUND_QUESTIONS * MINUTES_PER_QUESTION
+/** A quick drill, for when there is no time for a round. */
+export const DRILL_QUESTIONS = 7
+export const DRILL_MINUTES = 5
+/** One block of the practice exam, about the size of a study round. */
+export const BLOCK_MINUTES = 40
 export const BREAK_MINUTES = 5
-export const EXAM_BLOCKS = EXAM_MINUTES / ROUND_MINUTES
+export const EXAM_BLOCKS = EXAM_MINUTES / BLOCK_MINUTES
 /** Once a level has this many usable questions, every fourth one is kept for the final only. */
 export const HOLD_BACK_FROM = 70
 
@@ -20,7 +27,7 @@ export function examQuestionsPerLevel(total = EXAM_QUESTIONS): number[] {
   return parts.map((p) => p.count)
 }
 
-/** Splits the final into 20-minute blocks as evenly as possible: 8 blocks of 7, then 4 of 6. */
+/** Splits the final into 40-minute blocks as evenly as possible: 2 blocks of 14, then 4 of 13. */
 export function examBlocks(total = EXAM_QUESTIONS, blocks = EXAM_BLOCKS): number[] {
   return Array.from({ length: blocks }, (_, i) => Math.floor(total / blocks) + (i < total % blocks ? 1 : 0))
 }
@@ -52,6 +59,8 @@ export function pickExam(bank: readonly Question[], random = Math.random): Quest
 export type ExamMode = 'straight' | 'blocks'
 export interface ExamRun {
   mode: ExamMode
+  /** How many blocks it was split into. */
+  blocks: number
   ids: string[]
   optionOrder: number[][]
   answers: (number | null)[]
@@ -67,12 +76,12 @@ export interface ExamRun {
 }
 
 const minutes = (n: number) => n * 60_000
-const allotted = (mode: ExamMode) => minutes(mode === 'straight' ? EXAM_MINUTES : ROUND_MINUTES)
+const allotted = (mode: ExamMode) => minutes(mode === 'straight' ? EXAM_MINUTES : BLOCK_MINUTES)
 
 export function startExam(bank: readonly Question[], mode: ExamMode, now: number, random = Math.random): ExamRun {
   const ids = pickExam(bank, random).map((q) => q.id)
   return {
-    mode, ids, optionOrder: ids.map(() => shuffle([0, 1, 2, 3], random)), answers: ids.map(() => null), flags: ids.map(() => false),
+    mode, blocks: EXAM_BLOCKS, ids, optionOrder: ids.map(() => shuffle([0, 1, 2, 3], random)), answers: ids.map(() => null), flags: ids.map(() => false),
     index: 0, block: 0, endsAt: now + allotted(mode), breakUntil: null, usedMs: 0,
   }
 }
@@ -84,6 +93,10 @@ export function examRange(e: Pick<ExamRun, 'mode' | 'block' | 'ids'>): [number, 
   const from = sizes.slice(0, e.block).reduce((n, s) => n + s, 0)
   return [from, from + sizes[e.block]!]
 }
+
+/** Until 1.3 there were 12 blocks of 20 minutes. One of those that is still running carries on as one clock with the time it had left. */
+export const keepOldExam = (e: ExamRun, now: number): ExamRun =>
+  e.mode === 'straight' || e.blocks === EXAM_BLOCKS ? { ...e, blocks: EXAM_BLOCKS } : { ...e, mode: 'straight', blocks: EXAM_BLOCKS, block: 0, breakUntil: null, endsAt: now + minutes(EXAM_MINUTES) - e.usedMs, usedMs: 0 }
 
 export const isLastBlock = (e: ExamRun) => e.mode === 'straight' || e.block === EXAM_BLOCKS - 1
 

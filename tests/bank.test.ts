@@ -44,3 +44,13 @@ describe('hints', () => {
     for (const q of BANK) expect(q.hint.toLowerCase()).not.toContain(q.options[q.answer]!.toLowerCase())
   })
 })
+
+describe('the whole bank', () => {
+  it('asks nothing twice', () => expect(new Set(BANK.map((q) => q.question.toLowerCase())).size).toBe(BANK.length))
+  it('has at least 4 questions on every concept', () => {
+    for (const l of LEVELS) for (const c of Object.keys(l.concepts)) expect(BANK.filter((q) => q.level === l.number && q.concept === c).length, `${l.number}/${c}`).toBeGreaterThanOrEqual(4)
+  })
+  it('spreads the right answers over the four places', () => {
+    for (const i of [0, 1, 2, 3]) expect(Math.abs(BANK.filter((q) => q.answer === i).length / BANK.length - 0.25)).toBeLessThan(0.06)
+  })
+})

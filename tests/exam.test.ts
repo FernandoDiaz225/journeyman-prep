@@ -1,15 +1,15 @@
 import { describe, expect, it } from 'vitest'
 import { BANK } from '../src/bank'
 import type { Question } from '../src/bank/schema'
-import { EXAM_BLOCKS, canTakeExam, endBlock, examBlocks, examQuestionsPerLevel, examRange, examUsed, heldBack, nextBlock, passCount, pickExam, startExam } from '../src/exam'
+import { EXAM_BLOCKS, canTakeExam, endBlock, examBlocks, examQuestionsPerLevel, examRange, examUsed, heldBack, keepOldExam, nextBlock, passCount, pickExam, startExam } from '../src/exam'
 import { INITIAL, reduce } from '../src/store'
 
 const MIN = 60_000
 
 it('splits 80 questions by exam share', () => expect(examQuestionsPerLevel()).toEqual([5, 9, 18, 21, 13, 5, 9]))
-it('splits the final into twelve 20-minute blocks', () => {
-  expect(EXAM_BLOCKS).toBe(12)
-  expect(examBlocks()).toEqual([7, 7, 7, 7, 7, 7, 7, 7, 6, 6, 6, 6])
+it('splits the final into six 40-minute blocks', () => {
+  expect(EXAM_BLOCKS).toBe(6)
+  expect(examBlocks()).toEqual([14, 14, 13, 13, 13, 13])
 })
 it('passes at 56 for 70% and 60 for 75%', () => expect([passCount(70), passCount(75)]).toEqual([56, 60]))
 
@@ -21,11 +21,11 @@ describe('picking the exam', () => {
   })
   it('is not offered without enough questions', () => {
     expect(canTakeExam(BANK)).toBe(true)
-    expect(canTakeExam(BANK.filter((q) => q.id !== 'L4-001'))).toBe(false)
+    expect(canTakeExam(BANK.filter((q) => q.level !== 4 || Number(q.id.slice(3)) <= 20))).toBe(false)
   })
   it('holds questions back at 70 in a level, and the final uses them first', () => {
     expect(heldBack(BANK).size).toBe(0)
-    const more: Question[] = Array.from({ length: 49 }, (_, i) => ({ ...BANK.find((q) => q.level === 1)!, id: `L1-${200 + i}` }))
+    const more: Question[] = Array.from({ length: 70 - BANK.filter((q) => q.level === 1).length }, (_, i) => ({ ...BANK.find((q) => q.level === 1)!, id: `L1-${200 + i}` }))
     const big = [...BANK, ...more]
     const held = heldBack(big)
     expect(held.size).toBe(17)
@@ -46,13 +46,21 @@ describe('the exam clock', () => {
     expect(e.breakUntil).toBe(20 * MIN)
     expect(examUsed(e, 60 * MIN)).toBe(15 * MIN)
     e = nextBlock(e, 60 * MIN)
-    expect(e).toMatchObject({ block: 1, index: 7, endsAt: 80 * MIN })
-    expect(examRange(e)).toEqual([7, 14])
-    expect(examRange({ ...e, block: 11 })).toEqual([74, 80])
+    expect(e).toMatchObject({ block: 1, index: 14, endsAt: 100 * MIN })
+    expect(examRange(e)).toEqual([14, 28])
+    expect(examRange({ ...e, block: 5 })).toEqual([67, 80])
   })
   it('keeps the player inside the current block', () => {
     const s = reduce(INITIAL, { do: 'examStart', exam: startExam(BANK, 'blocks', 0) })
-    expect(reduce(s, { do: 'examGo', index: 50 }).exam!.index).toBe(6)
+    expect(reduce(s, { do: 'examGo', index: 50 }).exam!.index).toBe(13)
+  })
+  it('carries on an exam started with the old 20-minute blocks, as one clock with the time left', () => {
+    const old = { ...startExam(BANK, 'blocks', 0), blocks: undefined as unknown as number, block: 9, index: 65, usedMs: 180 * MIN, breakUntil: 5 }
+    const e = keepOldExam(old, 1000 * MIN)
+    expect(e).toMatchObject({ mode: 'straight', index: 65, breakUntil: null, endsAt: 1060 * MIN })
+    expect(examUsed(e, 1010 * MIN)).toBe(190 * MIN)
+    const fresh = startExam(BANK, 'blocks', 0)
+    expect(keepOldExam(fresh, 9)).toEqual(fresh)
   })
 })
 

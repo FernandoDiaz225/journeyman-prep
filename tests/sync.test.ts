@@ -34,7 +34,7 @@ describe('combining phones', () => {
     const { concepts, goodRounds, best } = replay(merge(progress({ log: [round('1', 1)] }), progress({ log: [round('2', 2)] })).log)
     expect(conceptStatus(concepts['1/a'])).toBe('mastered')
     expect(goodRounds[1]).toBe(2)
-    expect(best[1]).toEqual({ score: 14, ms: 1000 })
+    expect(best[1]).toBeUndefined() // Only full rounds of 14 set one.
   })
   it('changes nothing in the app when there is nothing new', () => {
     const s = reduce(INITIAL, { do: 'merge', progress: phoneA })
@@ -52,7 +52,7 @@ it('keeps progress saved by the version before sync', () => {
     reviews: { 'L1-001': { verdict: 'rejected', by: null, date: '2026-12-28' } },
   }
   const s = repair(saved, new Set(BANK.map((q) => q.id)))
-  expect(s).toMatchObject({ rounds: { 1: 2 }, goodRounds: { 1: 2 }, best: { 1: { score: 14, ms: 5000 } } })
+  expect(s).toMatchObject({ rounds: { 1: 2 }, goodRounds: { 1: 2 } })
   expect(conceptStatus(s.concepts['1/a'])).toBe('mastered')
   expect(s.exams).toHaveLength(1)
   expect(s.reviews['L1-001']!.verdict).toBe('rejected')

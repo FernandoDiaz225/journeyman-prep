@@ -459,5 +459,469 @@
     "status": "draft",
     "verifiedBy": null,
     "verifiedDate": null
+  },
+  {
+    "id": "L2-022",
+    "level": 2,
+    "concept": "service-conductors",
+    "type": "calculation",
+    "question": "A one-family house has a 150-amp, 120/240-volt single-phase service that carries the whole load. No correction factors apply. What is the smallest 75°C copper conductor allowed?",
+    "options": [
+      "2 AWG",
+      "1 AWG",
+      "1/0 AWG",
+      "3 AWG"
+    ],
+    "answer": 1,
+    "hint": "Dwelling services get a reduced ampacity. Find the percentage in 310.15(B).",
+    "explanation": "The conductors need 83% of the service rating. Then go to the ampacity table.",
+    "steps": [
+      "150 × 0.83 = 124.5 amps",
+      "2 AWG is 115 amps, too small",
+      "1 AWG is 130 amps"
+    ],
+    "necSection": "310.15(B)(7) and Table 310.15(B)(16)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L2-023",
+    "level": 2,
+    "concept": "service-conductors",
+    "type": "calculation",
+    "question": "A one-family house has a 200-amp, 120/240-volt single-phase service that carries the whole load. No correction factors apply. What is the smallest 75°C aluminum conductor allowed?",
+    "options": [
+      "3/0 AWG",
+      "2/0 AWG",
+      "250 kcmil",
+      "4/0 AWG"
+    ],
+    "answer": 3,
+    "hint": "Use 83% of the rating and the aluminum side of the table.",
+    "explanation": "The conductors need 166 amps. 3/0 aluminum is only 155, so 4/0 is the first that fits.",
+    "steps": [
+      "200 × 0.83 = 166 amps",
+      "3/0 aluminum is 155 amps, too small",
+      "4/0 aluminum is 180 amps"
+    ],
+    "necSection": "310.15(B)(7) and Table 310.15(B)(16)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L2-024",
+    "level": 2,
+    "concept": "service-clearances",
+    "type": "lookup",
+    "question": "Overhead service conductors without an overall jacket pass beside a window that opens. How far must they be kept from it?",
+    "options": [
+      "18 inches",
+      "5 feet",
+      "3 feet",
+      "10 feet"
+    ],
+    "answer": 2,
+    "hint": "Look at clearances on buildings in Article 230.",
+    "explanation": "They need 3 feet from windows that open, doors, porches and similar places. Conductors above the top of the window are allowed closer.",
+    "necSection": "230.9(A)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L2-025",
+    "level": 2,
+    "concept": "service-clearances",
+    "type": "lookup",
+    "question": "What is the lowest height allowed for the point where a service drop attaches to a building?",
+    "options": [
+      "10 feet",
+      "8 feet",
+      "12 feet",
+      "15 feet"
+    ],
+    "answer": 0,
+    "hint": "Look for point of attachment in Article 230.",
+    "explanation": "It must give the clearances the code asks for, and never be lower than 10 feet above finished grade.",
+    "necSection": "230.26",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L2-026",
+    "level": 2,
+    "concept": "service-disconnect",
+    "type": "lookup",
+    "question": "A service supplies only one limited load on a single branch circuit. What is the smallest rating allowed for its disconnect?",
+    "options": [
+      "15 amps",
+      "30 amps",
+      "60 amps",
+      "100 amps"
+    ],
+    "answer": 0,
+    "hint": "Section 230.79 lists four cases.",
+    "explanation": "A one-circuit installation needs 15 amps, two circuits need 30, a one-family house 100, and others 60.",
+    "necSection": "230.79(A)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L2-027",
+    "level": 2,
+    "concept": "service-disconnect",
+    "type": "lookup",
+    "question": "A solidly grounded 480Y/277-volt service needs ground-fault protection of equipment when its disconnect is rated how much?",
+    "options": [
+      "600 amps or more",
+      "800 amps or more",
+      "1,200 amps or more",
+      "1,000 amps or more"
+    ],
+    "answer": 3,
+    "hint": "Look near the end of Article 230, Part VII.",
+    "explanation": "Arcing ground faults can destroy large equipment at this voltage without tripping the main device.",
+    "necSection": "230.95",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L2-028",
+    "level": 2,
+    "concept": "service-load",
+    "type": "calculation",
+    "question": "A 2,400 square foot house has two small-appliance circuits, one laundry circuit, a 12 kW range, a 5 kW dryer, a 4.5 kW water heater and a 10 kW central electric furnace. There is no air conditioning. What is the service load by the optional method?",
+    "options": [
+      "25,780 volt-amps",
+      "29,280 volt-amps",
+      "19,280 volt-amps",
+      "43,200 volt-amps"
+    ],
+    "answer": 0,
+    "hint": "Heating is figured apart from the general loads.",
+    "explanation": "The first 10 kVA of general load counts in full and the rest at 40%. Central electric heat counts at 65%.",
+    "steps": [
+      "2,400 × 3 = 7,200, plus 3 × 1,500 = 4,500",
+      "7,200 + 4,500 + 12,000 + 5,000 + 4,500 = 33,200",
+      "10,000 + 0.40 × 23,200 = 19,280",
+      "19,280 + 0.65 × 10,000 = 25,780"
+    ],
+    "necSection": "220.82",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null,
+    "reviewNote": "Confirm the 65% for central electric space heating."
+  },
+  {
+    "id": "L2-029",
+    "level": 2,
+    "concept": "service-load",
+    "type": "calculation",
+    "question": "A 2,800 square foot house has two small-appliance circuits and one laundry circuit. What is the lighting, small-appliance and laundry load after demand factors, by the standard method?",
+    "options": [
+      "6,465 volt-amps",
+      "12,900 volt-amps",
+      "4,515 volt-amps",
+      "5,940 volt-amps"
+    ],
+    "answer": 0,
+    "hint": "Add the 1,500 volt-amp circuits before you use the demand table.",
+    "explanation": "The first 3,000 volt-amps count in full and the rest at 35%.",
+    "steps": [
+      "2,800 × 3 + 3 × 1,500 = 12,900",
+      "3,000 + 0.35 × 9,900 = 6,465"
+    ],
+    "necSection": "220.52 and Table 220.42",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L2-030",
+    "level": 2,
+    "concept": "fault-current",
+    "type": "calculation",
+    "question": "A 75 kVA, three-phase transformer has a 208-volt secondary and 3% impedance. About how much fault current can it deliver at its terminals, if the utility supply is unlimited?",
+    "options": [
+      "208 amps",
+      "2,310 amps",
+      "6,940 amps",
+      "12,020 amps"
+    ],
+    "answer": 2,
+    "hint": "Find the full-load current first, then use the impedance.",
+    "explanation": "Divide the full-load current by the impedance as a decimal.",
+    "steps": [
+      "75,000 ÷ (1.732 × 208) = 208.2 amps",
+      "208.2 ÷ 0.03 = 6,940 amps"
+    ],
+    "necSection": "Theory: transformer fault current",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L2-031",
+    "level": 2,
+    "concept": "fault-current",
+    "type": "lookup",
+    "question": "Breakers in a panel are rated 10,000 amps interrupting. The available fault current there is 14,000 amps. What would make this allowed?",
+    "options": [
+      "A larger enclosure with more air space",
+      "Breakers that are marked for switching duty",
+      "An equipment grounding conductor one size larger",
+      "A series rating with the device ahead of them"
+    ],
+    "answer": 3,
+    "hint": "Look for series ratings in Article 240, Part VII.",
+    "explanation": "A tested or engineered series combination lets the device ahead help clear the fault. The equipment must be marked for it.",
+    "necSection": "240.86",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L2-032",
+    "level": 2,
+    "concept": "electrode-system",
+    "type": "lookup",
+    "question": "Bare copper wire in the bottom of a footing is used as a concrete-encased electrode. How much is needed, at least?",
+    "options": [
+      "20 feet of 4 AWG",
+      "10 feet of 4 AWG",
+      "20 feet of 6 AWG",
+      "25 feet of 2 AWG"
+    ],
+    "answer": 0,
+    "hint": "Look at the list of electrodes in 250.52(A).",
+    "explanation": "It takes 20 feet of bare copper not smaller than 4 AWG, or 20 feet of rebar at least 1/2 inch thick, in at least 2 inches of concrete.",
+    "necSection": "250.52(A)(3)",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L2-033",
+    "level": 2,
+    "concept": "electrode-system",
+    "type": "lookup",
+    "question": "A second ground rod is added because one was not enough. How far from the first one must it be?",
+    "options": [
+      "At least 3 feet",
+      "At least 6 feet",
+      "At least 8 feet",
+      "At least 10 feet"
+    ],
+    "answer": 1,
+    "hint": "Look at supplemental electrodes in 250.53.",
+    "explanation": "Rods too close together share the same soil, so the second one hardly helps.",
+    "necSection": "250.53(A)(3)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L2-034",
+    "level": 2,
+    "concept": "electrode-conductor",
+    "type": "calculation",
+    "question": "Each phase of a service has two parallel 3/0 AWG copper conductors. What is the smallest copper grounding electrode conductor to a metal water pipe?",
+    "options": [
+      "4 AWG",
+      "1/0 AWG",
+      "2 AWG",
+      "6 AWG"
+    ],
+    "answer": 2,
+    "hint": "Add the circular mils of the parallel conductors.",
+    "explanation": "Parallel conductors count as one with their total area. That falls in the row from over 3/0 to 350 kcmil.",
+    "steps": [
+      "3/0 AWG is 167,800 circular mils",
+      "2 × 167,800 = 335,600",
+      "Over 3/0 through 350 kcmil: 2 AWG"
+    ],
+    "necSection": "Table 250.66",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L2-035",
+    "level": 2,
+    "concept": "electrode-conductor",
+    "type": "lookup",
+    "question": "A grounding electrode conductor goes only to a concrete-encased electrode. What is the largest copper size the code ever requires for it?",
+    "options": [
+      "6 AWG",
+      "2 AWG",
+      "4 AWG",
+      "1/0 AWG"
+    ],
+    "answer": 2,
+    "hint": "250.66 has special rules for three kinds of electrodes.",
+    "explanation": "For ground rods the limit is 6 AWG, and for concrete-encased electrodes it is 4 AWG.",
+    "necSection": "250.66(B)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L2-036",
+    "level": 2,
+    "concept": "service-bonding",
+    "type": "calculation",
+    "question": "Each phase of a service has three parallel 500 kcmil copper conductors. What is the smallest standard copper main bonding jumper?",
+    "options": [
+      "3/0 AWG",
+      "2/0 AWG",
+      "250 kcmil",
+      "4/0 AWG"
+    ],
+    "answer": 3,
+    "hint": "The table stops at 1,100 kcmil. Read its note.",
+    "explanation": "Above 1,100 kcmil the jumper needs 12 1/2% of the total area.",
+    "steps": [
+      "3 × 500 = 1,500 kcmil",
+      "1,500 × 0.125 = 187.5 kcmil",
+      "3/0 is 167.8, too small. 4/0 is 211.6"
+    ],
+    "necSection": "Table 250.102(C)(1), Note 1",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L2-037",
+    "level": 2,
+    "concept": "service-bonding",
+    "type": "lookup",
+    "question": "A house gets an intersystem bonding termination for phone, cable and antenna grounds. For how many of these conductors must it have room, at least?",
+    "options": [
+      "One",
+      "Two",
+      "Six",
+      "Three"
+    ],
+    "answer": 3,
+    "hint": "Look in 250.94.",
+    "explanation": "It must accept at least three intersystem bonding conductors and stay accessible.",
+    "necSection": "250.94(A)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L2-038",
+    "level": 2,
+    "concept": "transformers",
+    "type": "calculation",
+    "question": "A 45 kVA transformer has a 480-volt, three-phase primary and protection on the primary side only. What is the largest standard breaker allowed?",
+    "options": [
+      "60 amps",
+      "70 amps",
+      "90 amps",
+      "125 amps"
+    ],
+    "answer": 1,
+    "hint": "Find the primary current, then read the table and its Note 1.",
+    "explanation": "Primary-only protection is limited to 125%. If that is not a standard size, the next one up is allowed.",
+    "steps": [
+      "45,000 ÷ (1.732 × 480) = 54.1 amps",
+      "54.1 × 1.25 = 67.7 amps",
+      "Next standard size: 70 amps"
+    ],
+    "necSection": "Table 450.3(B), Note 1",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L2-039",
+    "level": 2,
+    "concept": "transformers",
+    "type": "calculation",
+    "question": "What is the full-load secondary current of a 112.5 kVA, three-phase transformer at 208 volts, to the nearest amp?",
+    "options": [
+      "541 amps",
+      "312 amps",
+      "135 amps",
+      "234 amps"
+    ],
+    "answer": 1,
+    "hint": "Volt-amps divided by 1.732 and the voltage.",
+    "explanation": "Use the voltage of the side you are asked about.",
+    "steps": [
+      "1.732 × 208 = 360.3",
+      "112,500 ÷ 360.3 = 312 amps"
+    ],
+    "necSection": "Theory: transformers",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L2-040",
+    "level": 2,
+    "concept": "temporary-service",
+    "type": "lookup",
+    "question": "When must temporary wiring for construction be taken out?",
+    "options": [
+      "Within 90 days after the work ends",
+      "As soon as the construction is finished",
+      "Within 30 days after the final inspection",
+      "Before the building gets its first tenant"
+    ],
+    "answer": 1,
+    "hint": "Look at time constraints in Article 590.",
+    "explanation": "The 90-day limit is for holiday lighting. Construction wiring goes as soon as the work is done.",
+    "necSection": "590.3(D)",
+    "difficulty": 1,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L2-041",
+    "level": 2,
+    "concept": "temporary-service",
+    "type": "lookup",
+    "question": "What must be done with general lighting lamps in temporary wiring?",
+    "options": [
+      "Mount them at least 12 feet above the floor",
+      "Limit each of them to 60 watts",
+      "Protect them with a fixture or a guard",
+      "Supply them only from a GFCI breaker"
+    ],
+    "answer": 2,
+    "hint": "Look for lamp protection in 590.4.",
+    "explanation": "Lamps must be protected from contact or breakage by a suitable luminaire or a lampholder with a guard.",
+    "necSection": "590.4(F)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
   }
 ]

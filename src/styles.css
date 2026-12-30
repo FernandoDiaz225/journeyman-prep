@@ -48,7 +48,7 @@ nav [aria-current] span { background: var(--accent); color: var(--onAccent); }
 .main:disabled { background: var(--raised); color: var(--dim); }
 .text { display: block; width: 100%; min-height: 44px; margin-top: 4px; text-align: center; font-weight: 600; }
 
-/* Seven breakers. The handle's position carries the score, so color is never the only sign. */
+/* One breaker per question. The handle's position carries the score, so color is never the only sign. */
 .breakers { display: flex; gap: 6px; }
 .breakers i { flex: 1; height: 44px; border-radius: 6px; border: 2px solid var(--line); position: relative; }
 .breakers i::after { content: ''; position: absolute; inset-inline: 4px; height: 12px; border-radius: 3px; }
@@ -57,6 +57,10 @@ nav [aria-current] span { background: var(--accent); color: var(--onAccent); }
 .breakers .s2::after { top: 4px; background: var(--onAccent); }
 .breakers .s1::after { top: 14px; background: var(--accent); }
 .breakers .s0::after { bottom: 4px; background: var(--line); }
+
+.breakers.many { gap: 3px; }
+.breakers.many i { border-radius: 4px; }
+.breakers.many i::after { inset-inline: 2px; border-radius: 2px; }
 
 .rows > li + li { border-top: 1px solid var(--raised); }
 .row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 62px; padding: 6px 0; font-weight: 600; line-height: 1.3; }
@@ -167,3 +171,15 @@ ul.options li { display: flex; align-items: center; gap: 12px; padding: 10px 14p
 .error { color: var(--warn); font-weight: 600; }
 .code { margin: 12px 0; padding: 14px; border-radius: 12px; background: var(--raised); text-align: center; font: 700 1.25rem/1.5 var(--title); letter-spacing: .04em; word-break: keep-all; user-select: all; -webkit-user-select: all; }
 .wide { display: block; width: 100%; margin-top: 10px; }
+
+a.row { color: inherit; text-decoration: none; }
+a.link { display: inline-flex; align-items: center; color: inherit; padding-inline-start: 0; }
+.streak { margin-top: 12px; }
+.week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin: 8px 0 16px; text-align: center; }
+.week i { display: grid; place-items: center; height: 44px; border: 2px solid var(--line); border-radius: 10px; }
+.week .done i { background: var(--accent); color: var(--onAccent); border-color: var(--accent); }
+.week small { color: var(--dim); }
+.check { margin-top: 18px; padding-top: 6px; border-top: 1px solid var(--line); }
+.check .pair { margin: 10px 0 4px; }
+.hero .segments { color: var(--ink); margin: 0 0 12px; }
+.hero .countdown { font: 700 3.5rem/1.1 var(--title); font-variant-numeric: tabular-nums; color: var(--onHero); margin: 8px 0 16px; }

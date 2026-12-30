@@ -484,5 +484,482 @@
     "status": "draft",
     "verifiedBy": null,
     "verifiedDate": null
+  },
+  {
+    "id": "L1-022",
+    "level": 1,
+    "concept": "ohms-law",
+    "type": "calculation",
+    "question": "A heater is rated 9,600 watts at 480 volts, single-phase. It is connected to 240 volts by mistake. How much power does it use?",
+    "options": [
+      "4,800 watts",
+      "2,400 watts",
+      "9,600 watts",
+      "1,200 watts"
+    ],
+    "answer": 1,
+    "hint": "Find the resistance first. It stays the same.",
+    "explanation": "Half the voltage pushes half the current, so the power drops to one quarter.",
+    "steps": [
+      "480 × 480 ÷ 9,600 = 24 ohms",
+      "240 × 240 ÷ 24 = 2,400 watts"
+    ],
+    "necSection": "Theory: Ohm's law",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L1-023",
+    "level": 1,
+    "concept": "ohms-law",
+    "type": "calculation",
+    "question": "A 1,500-watt, 120-volt heater runs on only 112 volts at the end of a long circuit. What current does it draw, to the nearest tenth?",
+    "options": [
+      "13.4 amps",
+      "12.5 amps",
+      "10.9 amps",
+      "11.7 amps"
+    ],
+    "answer": 3,
+    "hint": "The rated watts only apply at the rated voltage.",
+    "explanation": "A heater is a fixed resistance. Lower voltage means lower current, not higher.",
+    "steps": [
+      "120 × 120 ÷ 1,500 = 9.6 ohms",
+      "112 ÷ 9.6 = 11.7 amps"
+    ],
+    "necSection": "Theory: Ohm's law",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L1-024",
+    "level": 1,
+    "concept": "power-energy",
+    "type": "calculation",
+    "question": "A motor delivers 10 horsepower and is 85% efficient. How much electrical power does it take in, to the nearest watt?",
+    "options": [
+      "6,341 watts",
+      "7,460 watts",
+      "8,206 watts",
+      "8,776 watts"
+    ],
+    "answer": 3,
+    "hint": "One horsepower is 746 watts. Input is larger than output.",
+    "explanation": "The input must cover the output and the losses, so divide by the efficiency.",
+    "steps": [
+      "10 × 746 = 7,460 watts out",
+      "7,460 ÷ 0.85 = 8,776 watts in"
+    ],
+    "necSection": "Theory: power and efficiency",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L1-025",
+    "level": 1,
+    "concept": "power-energy",
+    "type": "calculation",
+    "question": "A shop swaps forty 400-watt luminaires for forty 150-watt ones. They run 10 hours a day, 250 days a year, and power costs $0.12 per kilowatt-hour. How much is saved in a year?",
+    "options": [
+      "$1,800",
+      "$4,800",
+      "$3,000",
+      "$300"
+    ],
+    "answer": 2,
+    "hint": "Work with the watts saved, not the watts used.",
+    "explanation": "Each luminaire saves 250 watts. Multiply by the number of lights and the hours.",
+    "steps": [
+      "40 × 250 watts = 10 kilowatts saved",
+      "10 × 10 × 250 = 25,000 kilowatt-hours",
+      "25,000 × $0.12 = $3,000"
+    ],
+    "necSection": "Theory: energy",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L1-026",
+    "level": 1,
+    "concept": "series-parallel",
+    "type": "calculation",
+    "question": "Resistors of 10, 20 and 20 ohms are connected in parallel across 120 volts. What is the total current?",
+    "options": [
+      "2.4 amps",
+      "12 amps",
+      "18 amps",
+      "24 amps"
+    ],
+    "answer": 3,
+    "hint": "Each branch sees the full voltage.",
+    "explanation": "In parallel, find the current in each branch and add them.",
+    "steps": [
+      "120 ÷ 10 = 12 amps",
+      "120 ÷ 20 = 6 amps, twice",
+      "12 + 6 + 6 = 24 amps"
+    ],
+    "necSection": "Theory: parallel circuits",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L1-027",
+    "level": 1,
+    "concept": "series-parallel",
+    "type": "calculation",
+    "question": "A 10-ohm resistor is in series with two 20-ohm resistors that are in parallel with each other. The circuit is fed at 240 volts. What is the voltage across the parallel pair?",
+    "options": [
+      "80 volts",
+      "160 volts",
+      "120 volts",
+      "240 volts"
+    ],
+    "answer": 2,
+    "hint": "Turn the pair into one resistor first.",
+    "explanation": "The pair acts like one 10-ohm resistor, equal to the other one, so they share the voltage equally.",
+    "steps": [
+      "20 ÷ 2 = 10 ohms for the pair",
+      "240 ÷ 20 = 12 amps",
+      "12 × 10 = 120 volts"
+    ],
+    "necSection": "Theory: series and parallel circuits",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L1-028",
+    "level": 1,
+    "concept": "three-phase",
+    "type": "calculation",
+    "question": "A balanced 480-volt, three-phase load draws 60 amps at 85% power factor. What is its true power, to the nearest tenth?",
+    "options": [
+      "49.9 kilowatts",
+      "24.5 kilowatts",
+      "58.7 kilowatts",
+      "42.4 kilowatts"
+    ],
+    "answer": 3,
+    "hint": "Use 1.732, and do not forget the power factor.",
+    "explanation": "True power is volts times amps times 1.732 times the power factor.",
+    "steps": [
+      "1.732 × 480 × 60 = 49,882 volt-amps",
+      "49,882 × 0.85 = 42,399 watts"
+    ],
+    "necSection": "Theory: three-phase power",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L1-029",
+    "level": 1,
+    "concept": "three-phase",
+    "type": "calculation",
+    "question": "Three 5-kilowatt, 208-volt, single-phase heaters are balanced across a 208-volt, three-phase supply. What is the line current, to the nearest amp?",
+    "options": [
+      "24 amps",
+      "72 amps",
+      "14 amps",
+      "42 amps"
+    ],
+    "answer": 3,
+    "hint": "Add up the kilowatts and treat it as one three-phase load.",
+    "explanation": "Balanced single-phase loads make one three-phase load of 15 kilowatts.",
+    "steps": [
+      "3 × 5,000 = 15,000 watts",
+      "15,000 ÷ (1.732 × 208) = 41.6 amps"
+    ],
+    "necSection": "Theory: three-phase power",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L1-030",
+    "level": 1,
+    "concept": "load-basics",
+    "type": "calculation",
+    "question": "An office building measures 80 by 125 feet on the outside. What general lighting load does the 2017 code require, before any factor for continuous load?",
+    "options": [
+      "30,000 volt-amps",
+      "20,000 volt-amps",
+      "35,000 volt-amps",
+      "43,750 volt-amps"
+    ],
+    "answer": 2,
+    "hint": "Find the unit load for offices in Article 220.",
+    "explanation": "The floor area uses the outside dimensions. Offices are figured at 3 1/2 volt-amps per square foot.",
+    "steps": [
+      "80 × 125 = 10,000 square feet",
+      "10,000 × 3.5 = 35,000 volt-amps"
+    ],
+    "necSection": "Table 220.12",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null,
+    "reviewNote": "Confirm the unit load for office buildings and its footnotes."
+  },
+  {
+    "id": "L1-031",
+    "level": 1,
+    "concept": "load-basics",
+    "type": "calculation",
+    "question": "A store has 30 feet of show window. What lighting load must the feeder calculation include for it, before any factor for continuous load?",
+    "options": [
+      "6,000 volt-amps",
+      "5,400 volt-amps",
+      "4,500 volt-amps",
+      "3,000 volt-amps"
+    ],
+    "answer": 0,
+    "hint": "Look in Article 220, Part III.",
+    "explanation": "Show windows are figured by the foot, at 200 volt-amps for each linear foot.",
+    "steps": [
+      "30 × 200 = 6,000 volt-amps"
+    ],
+    "necSection": "220.43(A)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L1-032",
+    "level": 1,
+    "concept": "voltage-drop",
+    "type": "calculation",
+    "question": "A 480-volt, three-phase load draws 80 amps, 250 feet from the panel, on 3 AWG copper. Use K = 12.9 and 52,620 circular mils. What is the voltage drop, to the nearest tenth?",
+    "options": [
+      "9.8 volts",
+      "8.5 volts",
+      "4.9 volts",
+      "14.7 volts"
+    ],
+    "answer": 1,
+    "hint": "Three-phase uses 1.732 where single-phase uses 2.",
+    "explanation": "Multiply 1.732 by K, amps and feet, then divide by circular mils.",
+    "steps": [
+      "1.732 × 12.9 × 80 × 250 = 446,856",
+      "446,856 ÷ 52,620 = 8.5 volts"
+    ],
+    "necSection": "Theory: voltage drop",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L1-033",
+    "level": 1,
+    "concept": "voltage-drop",
+    "type": "calculation",
+    "question": "A 120-volt, single-phase load draws 16 amps, 150 feet from the panel. What is the smallest copper conductor that keeps the drop to 3%? Use K = 12.9.",
+    "options": [
+      "8 AWG",
+      "6 AWG",
+      "10 AWG",
+      "4 AWG"
+    ],
+    "answer": 1,
+    "hint": "Solve for circular mils, then find the size in Chapter 9.",
+    "explanation": "The wire needs at least 17,200 circular mils. 8 AWG has only 16,510, so go up to 6 AWG.",
+    "steps": [
+      "120 × 0.03 = 3.6 volts allowed",
+      "2 × 12.9 × 16 × 150 ÷ 3.6 = 17,200 circular mils",
+      "6 AWG has 26,240"
+    ],
+    "necSection": "Chapter 9, Table 8",
+    "difficulty": 3,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L1-034",
+    "level": 1,
+    "concept": "definitions",
+    "type": "lookup",
+    "question": "Wiring runs above a drop ceiling with panels that lift out. How does the code class that wiring?",
+    "options": [
+      "Exposed",
+      "Concealed",
+      "Isolated",
+      "Guarded"
+    ],
+    "answer": 0,
+    "hint": "Look in Article 100, at terms applied to wiring methods.",
+    "explanation": "Wiring behind panels designed to allow access counts as exposed. Concealed means the building itself makes it inaccessible.",
+    "necSection": "Article 100, Exposed (as applied to wiring methods)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L1-035",
+    "level": 1,
+    "concept": "definitions",
+    "type": "lookup",
+    "question": "Two hot conductors with 240 volts between them share one neutral, with 120 volts from each hot to the neutral. What is this circuit called?",
+    "options": [
+      "A multiwire branch circuit",
+      "An individual branch circuit",
+      "A general-purpose branch circuit",
+      "A separately derived system"
+    ],
+    "answer": 0,
+    "hint": "Look under Branch Circuit in Article 100.",
+    "explanation": "The neutral carries only the difference between the two hots. The hots must be opened together.",
+    "necSection": "Article 100, Branch Circuit, Multiwire",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L1-036",
+    "level": 1,
+    "concept": "plan-reading",
+    "type": "calculation",
+    "question": "A floor plan uses 1/8 inch = 1 foot. A room measures 4 1/2 by 3 inches on the plan. What is its floor area?",
+    "options": [
+      "432 square feet",
+      "864 square feet",
+      "1,728 square feet",
+      "216 square feet"
+    ],
+    "answer": 1,
+    "hint": "Convert each side to feet before you multiply.",
+    "explanation": "Each inch stands for 8 feet, so the room is 36 by 24 feet.",
+    "steps": [
+      "4.5 × 8 = 36 feet",
+      "3 × 8 = 24 feet",
+      "36 × 24 = 864 square feet"
+    ],
+    "necSection": "Theory: plan reading",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L1-037",
+    "level": 1,
+    "concept": "plan-reading",
+    "type": "theory",
+    "question": "On an electrical plan, what does a switch marked S with a small 3 mean?",
+    "options": [
+      "A switch with three speeds",
+      "Three switches in one box",
+      "A three-way switch",
+      "A switch on circuit 3"
+    ],
+    "answer": 2,
+    "hint": "Think of a light you can control from two places.",
+    "explanation": "S3 is a three-way switch. They are used in pairs to control a light from two places.",
+    "necSection": "Theory: plan reading",
+    "difficulty": 1,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L1-038",
+    "level": 1,
+    "concept": "code-navigation",
+    "type": "lookup",
+    "question": "In which chapter are the tables for conduit fill and conductor properties?",
+    "options": [
+      "Chapter 3",
+      "Chapter 9",
+      "Chapter 4",
+      "Chapter 8"
+    ],
+    "answer": 1,
+    "hint": "Section 90.3 explains how the chapters are arranged.",
+    "explanation": "Chapter 9 holds the tables. Chapter 3 has the rules for wiring methods and refers to them.",
+    "necSection": "90.3",
+    "difficulty": 1,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L1-039",
+    "level": 1,
+    "concept": "code-navigation",
+    "type": "lookup",
+    "question": "When do the rules in Chapters 1 through 7 apply to communications systems in Chapter 8?",
+    "options": [
+      "Only where Chapter 8 refers to them",
+      "Always, because they are general rules",
+      "Never, because Chapter 8 is only advice",
+      "Only in buildings that are open to the public"
+    ],
+    "answer": 0,
+    "hint": "Look at the arrangement of the code in Article 90.",
+    "explanation": "Chapter 8 stands on its own. Another rule applies only if Chapter 8 points to it.",
+    "necSection": "90.3",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L1-040",
+    "level": 1,
+    "concept": "installation-basics",
+    "type": "lookup",
+    "question": "Two 480Y/277-volt switchboards face each other across an aisle. Both have exposed live parts when serviced. What is the minimum clear depth between them?",
+    "options": [
+      "4 feet",
+      "3 feet",
+      "3 1/2 feet",
+      "5 feet"
+    ],
+    "answer": 0,
+    "hint": "Pick the condition with live parts on both sides.",
+    "explanation": "Live parts on both sides is Condition 3. At 151 to 600 volts to ground it needs 4 feet.",
+    "necSection": "Table 110.26(A)(1)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "L1-041",
+    "level": 1,
+    "concept": "installation-basics",
+    "type": "lookup",
+    "question": "What is the minimum height of the working space at a new panelboard that is 6 feet tall?",
+    "options": [
+      "6 feet",
+      "7 feet",
+      "6 1/2 feet",
+      "8 feet"
+    ],
+    "answer": 2,
+    "hint": "Look at the three dimensions of working space in 110.26.",
+    "explanation": "The space must be 6 1/2 feet high, or as high as the equipment if that is taller.",
+    "necSection": "110.26(A)(3)",
+    "difficulty": 2,
+    "status": "draft",
+    "verifiedBy": null,
+    "verifiedDate": null
   }
 ]

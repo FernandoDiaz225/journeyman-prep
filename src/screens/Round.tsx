@@ -1,18 +1,19 @@
 import { useEffect, useRef } from 'react'
 import { LEVELS } from '../bank/levels'
 import type { Question } from '../bank/schema'
-import { ROUND_MINUTES } from '../exam'
-import { clock, total } from '../round'
-import { type Result, useApp } from '../store'
+import { DRILL_QUESTIONS, MINUTES_PER_QUESTION } from '../exam'
+import { PRACTICE, clock, percent, total } from '../round'
+import { BREAK_MS, LONG_ROUND_MS, type Result, useApp } from '../store'
 import { T } from '../strings'
 import { Breakers, Icon } from '../ui'
+import { CheckIt } from './Extras'
 import { timerText, useRounds } from './Study'
 
 export const conceptName = (q: Question) => LEVELS[q.level - 1]!.concepts[q.concept]!
 export const cite = (q: Question) => (q.necSection.startsWith('Theory: ') ? q.necSection : T.codeSection(q.necSection))
 
 export function RoundScreen() {
-  const { s, act, byId, openReview } = useApp()
+  const { s, act, byId } = useApp()
   const r = s.round!
   const q = byId.get(r.ids[r.index]!)!
   const body = useRef<HTMLDivElement>(null)
@@ -33,7 +34,7 @@ export function RoundScreen() {
     <div className="round">
       <div className="top">
         <button className="round-button" aria-label={T.back} onClick={() => act({ do: 'home' })}><Icon name="back" /></button>
-        <span className="time" role="timer">{timerText(r.elapsedMs, s.settings.timer)}</span>
+        <span className="time" role="timer">{timerText(r.elapsedMs, r.limit)}</span>
         <button className="round-button" aria-label={T.pause} disabled={r.paused} onClick={() => act({ do: 'pause' })}><Icon name="pause" /></button>
       </div>
       <Breakers scores={r.scores} count={r.ids.length} now={r.index} />
@@ -71,7 +72,7 @@ export function RoundScreen() {
                   {q.steps && <ol>{q.steps.map((step) => <li key={step}>{step}</li>)}</ol>}
                   <p className="cite">{cite(q)}</p>
                   <p className="meta">{T.clockStopped}</p>
-                  {q.status === 'draft' && <button className="row" onClick={() => openReview(q.id)}><span className="grow">{T.reportIt}<small>{T.reportText}</small></span><Icon name="next" /></button>}
+                  <CheckIt q={q} />
                 </div>
               )}
             </div>
@@ -88,9 +89,15 @@ export function RoundScreen() {
 }
 
 export function ResultScreen({ result }: { result: Result }) {
-  const { s, act, byId, start } = useRounds()
+  const { act, byId, misses, start, startMisses, startDrill } = useRounds()
+  const practice = result.level === PRACTICE
   const missed = result.ids.map((id) => byId.get(id)!).filter((_, i) => result.scores[i]! < 2)
-  const over = s.settings.timer && result.ms > ROUND_MINUTES * 60_000
+  const over = result.limit > 0 && result.ms > result.limit * 60_000
+  const long = !practice && result.ms >= LONG_ROUND_MS
+  const examMinutes = result.ids.length * MINUTES_PER_QUESTION
+  const best = result.best
+  const again = !practice || result.drill || misses.length > 0
+  const breakButton = !practice && <button className={long ? 'main' : 'text'} onClick={() => act({ do: 'break', until: Date.now() + BREAK_MS })}>{T.takeBreak}</button>
   return (
     <div className="round">
       <div className="top">
@@ -100,21 +107,24 @@ export function ResultScreen({ result }: { result: Result }) {
       </div>
       <div className="round-body">
         <section className="hero score">
-          <p>{result.isBest ? T.newBest : T.bestToBeat + `: ${result.best.score}, ${clock(result.best.ms)}`}</p>
-          <h1><strong>{total(result.scores)}</strong> {T.outOf14}</h1>
+          <p>{practice ? T.practiceLeft(misses.length) : result.isBest || !best ? T.newBest : T.best(best.score, clock(best.ms))}</p>
+          <h1><strong>{percent(result.scores)}%</strong> {T.pointsOf(total(result.scores), result.ids.length * 2)}</h1>
           <Breakers scores={result.scores} count={result.ids.length} />
-          <p>{over ? T.overtime(clock(result.ms)) : T.finishedIn(clock(result.ms))}</p>
+          <p>{over ? T.overtime(clock(result.ms), result.limit) : T.finishedIn(clock(result.ms))}</p>
         </section>
+        {!practice && !long && missed.length > 0 && <p className="gap">{T.useTheTime(examMinutes)}</p>}
         {missed.length ? (
           <>
             <h2>{T.reread}</h2>
             <ul className="rows">{missed.map((q) => <li key={q.id} className="row"><span className="grow">{conceptName(q)}<small>{cite(q)}</small></span></li>)}</ul>
           </>
-        ) : <p>{T.cleanRound}</p>}
+        ) : <p className="gap">{T.cleanRound}</p>}
       </div>
       <div className="actions">
-        <button className="main" onClick={() => start(result.level)}>{T.playAgain}</button>
-        <button className="text" onClick={() => act({ do: 'home' })}>{T.toLevels}</button>
+        {long && breakButton}
+        {again && <button className={long ? 'text' : 'main'} onClick={() => (!practice ? start(result.level) : result.drill ? startDrill() : startMisses())}>{!practice || result.drill ? T.playAgain : T.startPractice(Math.min(misses.length, DRILL_QUESTIONS))}</button>}
+        {!long && breakButton}
+        {practice && <button className={again ? 'text' : 'main'} onClick={() => act({ do: 'home' })}>{T.toLevels}</button>}
       </div>
     </div>
   )

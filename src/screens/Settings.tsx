@@ -4,6 +4,7 @@ import { backupText, download, readBackup, today } from '../db'
 import { checkForUpdate } from '../pwa'
 import { type Settings as Values, useApp } from '../store'
 import { T } from '../strings'
+import { Books } from './Extras'
 import { SyncSheet, syncText } from './Sync'
 import { Icon, Segments, Sheet, Switch } from '../ui'
 
@@ -11,6 +12,7 @@ export function Settings({ onClose }: { onClose: () => void }) {
   const { s, act, toast, openReview, sync } = useApp()
   const [syncing, setSyncing] = useState(false)
   const [install, setInstall] = useState(false)
+  const [books, setBooks] = useState(false)
   const file = useRef<HTMLInputElement>(null)
   const v = s.settings
   const set = (change: Partial<Values>) => act({ do: 'set', change })
@@ -25,6 +27,7 @@ export function Settings({ onClose }: { onClose: () => void }) {
     toast({ text: T.restored, label: T.undo, run: () => act({ do: 'restore', state: before }) })
   }
   const more: [string, string, () => void][] = [
+    [T.books, T.booksText, () => setBooks(true)],
     [T.install, T.installText, () => setInstall(true)],
     [T.backup, T.backupText, () => { download(`journeyman-prep-${today()}.json`, backupText(s)); done(T.backupSaved) }],
     [T.restore, T.restoreText, () => file.current?.click()],
@@ -34,9 +37,9 @@ export function Settings({ onClose }: { onClose: () => void }) {
   return (
     <Sheet title={T.settings} onClose={onClose}>
       <button className="row" onClick={() => setSyncing(true)}><span className="grow">{T.sync}<small>{syncText(sync.status, sync.at)}</small></span><Icon name="next" /></button>
-      <Switch label={T.timerMode} text={T.timerModeText} on={v.timer} onFlip={() => set({ timer: !v.timer })} />
       <Switch label={T.unlockAll} text={T.unlockAllText} on={v.unlockAll} onFlip={() => set({ unlockAll: !v.unlockAll })} />
       <Switch label={T.draftsOn} text={T.draftsText} on={v.drafts} onFlip={() => set({ drafts: !v.drafts })} />
+      <Switch label={T.streakOn} text={T.streakOnText} on={v.streak} onFlip={() => set({ streak: !v.streak })} />
       <h3>{T.passScore}</h3>
       <Segments label={T.passScore} value={v.pass} options={[[70, '70%'], [75, '75%']]} onPick={(pass) => set({ pass })} />
       <h3>{T.appearance}</h3>
@@ -52,6 +55,7 @@ export function Settings({ onClose }: { onClose: () => void }) {
         <li><button className="row warn" onClick={() => { const before = s; act({ do: 'erase', at: Date.now() }); onClose(); toast({ text: T.erased, label: T.undo, run: () => act({ do: 'restore', state: before }) }) }}>{T.erase}</button></li>
       </ul>
       {syncing && <SyncSheet onClose={() => setSyncing(false)} />}
+      {books && <Books onClose={() => setBooks(false)} />}
       {install && (
         <Sheet title={T.install} onClose={() => setInstall(false)}>
           <h3>{T.installIphone}</h3>
