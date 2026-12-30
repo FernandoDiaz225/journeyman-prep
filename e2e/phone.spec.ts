@@ -5,6 +5,15 @@ async function fits(page: Page) {
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
 }
 
+/** Saving takes a moment. Waits until the picked answer is in the phone's database, so a reload cannot beat it. */
+const answerSaved = (page: Page) => expect.poll(() => page.evaluate(() => new Promise<boolean>((done) => {
+  const open = indexedDB.open('journeyman-prep')
+  open.onsuccess = () => {
+    const get = open.result.transaction('saves').objectStore('saves').get('current')
+    get.onsuccess = () => { open.result.close(); done(typeof get.result?.state.round?.picked === 'number') }
+  }
+}))).toBe(true)
+
 test.beforeEach(async ({ page }) => { await page.goto('/'); await expect(main(page, 'Start round')).toBeVisible() })
 
 test('plays a round to the results and updates progress', async ({ page }) => {
@@ -31,6 +40,7 @@ test('comes back paused where it left off after the app closes', async ({ page }
   await main(page, 'Start round').click()
   const question = await page.locator('h1:visible').first().textContent()
   await page.locator('.options button').nth(2).click()
+  await answerSaved(page)
   await page.reload()
   await expect(page.getByText('Paused', { exact: true })).toBeVisible()
   await main(page, 'Resume').click()
